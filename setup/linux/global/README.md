@@ -37,8 +37,10 @@ cd claude-ready/setup/linux/global
 ```
 
 ```bash
-./install.sh
+./install.sh --name "<github user>" --email "<ID+user@users.noreply.github.com>" --signature "<optional>"
 ```
+
+The installer writes your own commit identity and signature into the rules. Without the options it asks for them; a value you leave out stays a `{{placeholder}}` and the agent will ask you for it. The commit address should be your GitHub noreply address (GitHub, Settings, Emails).
 
 The installer backs up any existing file that differs as `<file>.bak.<timestamp>` before replacing it. If you already had a `settings.json`, merge back any keys you still need from the backup.
 
@@ -51,7 +53,7 @@ The installer backs up any existing file that differs as `<file>.bak.<timestamp>
 ## Requirements and notes
 
 - The hooks need `jq` or `python3` to read their input. Without either they allow every call, and the installer warns you.
-- Cloud sessions on claude.ai/code do not read these files. Use the `project/` files for repositories you open there.
+- Cloud sessions on claude.ai/code do not read these files. Use the `project/_REPO_/` files for repositories you open there.
 - The em dash hook can be bypassed for one session with `CLAUDE_ALLOW_EM_DASH=1`, for example when editing a third-party file you must not change.
 - The attribution hook also blocks commits whose author or committer email is not a GitHub noreply address. For a repository that needs another address, bypass it for one session with `CLAUDE_ALLOW_ANY_EMAIL=1`.
 - The build reminder hook only adds context and never blocks. Turn it off for one session with `CLAUDE_SKIP_BUILD_REMINDER=1`.

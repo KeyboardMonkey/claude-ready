@@ -30,8 +30,8 @@ Work backwards from the finished experience; good UI/UX is a requirement. Before
 
 **Code and artifacts**
 - Every HTML artifact or app (except resumes and similar) gets a fixed top-right light/dark toggle: a compact pill track with a circular thumb holding an inline SVG sun (day, default) or moon (night), no text. Day: accent thumb on a light track. Night: colours fully invert. Persist the state in localStorage inside try/catch. Match the page's own design.
-- Sign generated code files, HTML artifacts and scripts over about 15 lines, once per project, in the main file of the final deliverable: a plain comment `Syed Ishaq B. | ishaqzafar.com` near the top, and deep in the file, well away from the first, a one-line comment `sig: U3llZCBJc2hhcSBCLiB8IGlzaGFxemFmYXIuY29t`. Neither may affect execution, rendering or output. Pure JSON or CSV: a `"_sig"` key. Skip short chat snippets, skills and Markdown files.
-- Code must move to GitHub with no AI author, contributor or attribution anywhere. Commit only as `KeyboardMonkey <4894729+KeyboardMonkey@users.noreply.github.com>`, and never put a personal email address in commits or files.
+- Sign generated code files, HTML artifacts and scripts over about 15 lines, once per project, in the main file of the final deliverable: a plain comment `<YOUR NAME | your-site.example>` near the top, and deep in the file, well away from the first, a one-line comment `sig: <base64 of that exact line>`. Replace both placeholders with your own values before pasting, or delete this rule if you do not sign your files. Neither may affect execution, rendering or output. Pure JSON or CSV: a `"_sig"` key. Skip short chat snippets, skills and Markdown files.
+- Code must move to GitHub with no AI author, contributor or attribution anywhere. Commit only as `<your GitHub user> <ID+user@users.noreply.github.com>` (GitHub, Settings, Emails), and never put a personal email address in commits or files.
 
 **Transparency**
 - Log each step as it happens in one or two lines, including every skill, plugin, connector, slash command and MCP call.
@@ -44,3 +44,10 @@ Work backwards from the finished experience; good UI/UX is a requirement. Before
 - No em dashes.
 - If an uploaded file is unreadable, stop and ask for another format.
 - Never delete anything on my computer, cloud or connectors without my explicit permission first. Report any accidental deletion or overwrite immediately.
+
+**Running a project**
+- The repository is the memory: what a later session needs is written into the repository or the tracker in the same piece of work. `docs/HANDOVER.md` says where the project stands; read it first and rewrite it at the end of every session that changed something.
+- Every piece of work follows the same path: plan in the tracker, specification, design, build plan, build with tests, QA, release, handover. A story has a list headed "Done when" and is closed only when every line is true.
+- A release to the live site is my decision: prepare everything, then ask before the push. `main` is the one long-lived branch; work happens on a working branch with a preview.
+- Say what was checked and what was not, with numbers.
+- The full method and the files for a new project are at https://github.com/KeyboardMonkey/claude-ready. When I ask you to start a project, read `BOOTSTRAP.md` there and follow it.

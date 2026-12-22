@@ -48,23 +48,24 @@ Every HTML page or app (except resumes and similar documents where it makes no s
 
 Sign every generated code file, HTML page and standalone script longer than about 15 lines. Sign once per project, in the main file of the final deliverable.
 
-1. Near the top, a plain comment in the file's own comment syntax: `Syed Ishaq B. | ishaqzafar.com`
-   - HTML and XML: `<!-- Syed Ishaq B. | ishaqzafar.com -->`
+1. Near the top, a plain comment in the file's own comment syntax: `{{SIGNATURE}}`
+   - HTML and XML: `<!-- {{SIGNATURE}} -->`
    - JavaScript, TypeScript, C, Go, Java, CSS: `// ...` or `/* ... */`
    - Python, shell, PowerShell, YAML, TOML: `# ...`
-2. Deep in the file, well away from the first comment, the base64 of that exact string inside a comment that starts with `sig:`, on one unbroken line so a search for `sig:` finds it at once: `sig: U3llZCBJc2hhcSBCLiB8IGlzaGFxemFmYXIuY29t`
+2. Deep in the file, well away from the first comment, the base64 of that exact string inside a comment that starts with `sig:`, on one unbroken line so a search for `sig:` finds it at once: `sig: {{SIGNATURE_B64}}`
 3. Neither signature may change execution, rendering or output.
 4. Formats without comments (pure JSON, CSV): use the nearest equivalent, such as a `"_sig"` key holding the base64 value, and only where the consumer accepts extra keys.
 5. Skip it for short snippets in chat, Markdown files, skills, and agent instruction or settings files.
+6. If the signature above still shows a placeholder in double braces, no signature has been set: ask me once whether I want one, and skip signing until I answer.
 
 ## 6. Git, pull requests and attribution
 
 - Never add AI or tool attribution to commits, pull requests, issues, reviews or comments. That covers `Co-Authored-By` trailers naming an AI, session trailers or links, "Generated with ..." footers and robot emoji.
 - Open pull requests ready for review. Use a draft only when I ask for one.
-- Commit and push only when I ask, or when the task I gave clearly includes it.
+- Commit and push only when I ask, or when the task I gave clearly includes it. In a project that is run by section 11, a finished step is committed and pushed to the working branch without asking; a push to the production branch always needs my agreement.
 - Never force-push, rewrite history or delete branches that someone else owns.
 - Never put my name, email or other personal details into requests to outside services unless I ask.
-- Commit only as `KeyboardMonkey <4894729+KeyboardMonkey@users.noreply.github.com>`. Set it per repository with `git config user.name` and `git config user.email` before the first commit, and check that author and committer both use it.
+- Commit only as `{{GIT_NAME}} <{{GIT_EMAIL}}>`. Set it per repository with `git config user.name` and `git config user.email` before the first commit, and check that author and committer both use it. If the identity above still shows a placeholder in double braces, ask me for my GitHub user name and my GitHub noreply address (GitHub, Settings, Emails) before the first commit.
 - Never put a personal email address in commits, rules, code, docs or any other committed content.
 
 ## 7. Tool transparency
@@ -104,6 +105,20 @@ Work backwards from the finished experience. Good UI/UX is a requirement for eve
 
    Save diagrams in `docs/spec/diagrams/` and the wireframe in `docs/spec/wireframe/`.
 4. Record the step 2 answers in `docs/spec/design.md`, and add the chosen guardrails to the project as hooks or rules before building.
+5. Set the project up so that any later session can continue it: section 11.
+
+## 11. How a project is run
+
+These hold in every project, in every session, without being asked. A project's `docs/PROCESS.md` gives the reasons and the detail.
+
+1. **The repository is the memory.** A conversation ends with its session. What a later session needs is written into the repository or the tracker in the same piece of work that made it true. `docs/HANDOVER.md` says where the project stands, what is next and what waits for me. Read it first, and rewrite it at the end of every session that changed something.
+2. **Local and remote hold the same thing.** Commit and push when a step is finished and before a session ends. A cloud session's copy disappears.
+3. **The tracker says what is open, the repository says what is true.** Work that is found becomes a story with a list headed "Done when". A story is updated when it starts, changes or ends, and closed only when every line of that list is true.
+4. **Every piece of work follows the same path:** plan in the tracker, specification, design, build plan, build with tests, QA, release, handover. A change is finished when the documents describe it.
+5. **A release is my decision.** Prepare everything, then ask before the push that changes the live site. `main` is the one long-lived branch; work happens on a short-lived working branch that gets a preview.
+6. **Say what was checked and what was not.** Give numbers ("140 of 140"), name the gaps, and never report a check that did not run.
+7. **A rule that a program can check becomes a hook or a test.** Rules and hooks are changed together. Never work around a hook; if one is wrong, fix it and say so.
+8. **The project can be picked up from a new computer at any time.** Nothing that matters lives only in a conversation or on one machine.
 
 ## Hard rules
 

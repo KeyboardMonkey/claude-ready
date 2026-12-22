@@ -1,50 +1,68 @@
 # Project files
 
-Copy these into a repository so every agent working in it, including Claude Code cloud sessions, follows your rules and knows the project.
+The folder `_REPO_` holds everything a repository gets, laid out exactly where each file belongs. `_REPO_` stands for the root of your repository.
 
-## Where each file goes
+```
+project/
+  install.sh
+  _REPO_/                         = <repo>
+    AGENTS.md                     the project's specifics and the working rules, for every coding agent
+    CLAUDE.md                     imports AGENTS.md, adds what is specific to Claude Code
+    .env.example                  names of the settings, without values
+    .gitignore
+    .claude/
+      settings.json               attribution off, permissions, the five hooks
+      hooks/
+        session-start.mjs         installs dependencies in a cloud session, prints the state
+        guard-push.mjs            a push to a production branch asks first
+        block-attribution.mjs     blocks AI attribution in commits and pull requests
+        check-text.mjs            reports a house-style violation in a written file
+        stop-check.mjs            reports uncommitted or unpushed work at the end of a turn
+      skills/
+        resume/ sprint/ qa/ release/ handover/ feedback/     each with a SKILL.md
+    docs/
+      HANDOVER.md                 where the project stands, what is next, what waits for the owner
+      PROCESS.md                  how the work is done
+      DEVELOPMENT.md              setup, commands, branches and releases, identifiers
+      QA.md                       what a release has to pass, and the record of every round
+      spec/
+        spec.md                   what the product must do
+        design.md                 how it is built and why
+        build-plan.md             the milestones
+```
 
-| File here | Goes to | Read by |
-| --- | --- | --- |
-| `AGENTS.md` | `<repo>/AGENTS.md` | Codex, Cursor, Copilot, Gemini CLI, Aider, Zed, Warp and other AGENTS.md agents |
-| `CLAUDE.md` | `<repo>/CLAUDE.md` | Claude Code (imports `AGENTS.md`) |
-| `settings.json` | `<repo>/.claude/settings.json` | Claude Code (attribution off, permissions, hooks) |
-| block-em-dash.sh, block-attribution.sh, build-workflow-reminder.sh | `<repo>/.claude/hooks/` | Claude Code hooks referenced by `settings.json` |
+These are the files to commit in any repository you open in cloud sessions on claude.ai/code, because cloud sessions read only what is committed.
 
 ## Install
 
 ```bash
-repo=/path/to/your/repo
+./install.sh --dry-run /path/to/your/repo
 ```
 
 ```bash
-cp AGENTS.md CLAUDE.md "$repo"/
+./install.sh /path/to/your/repo
 ```
 
-```bash
-mkdir -p "$repo/.claude/hooks"
-```
-
-```bash
-cp settings.json "$repo/.claude/settings.json"
-```
-
-```bash
-cp block-em-dash.sh block-attribution.sh build-workflow-reminder.sh "$repo/.claude/hooks/" && chmod +x "$repo"/.claude/hooks/*.sh
-```
+The installer never overwrites a file that exists. It reports such files so that you can merge them by hand.
 
 Then:
 
-1. Open `AGENTS.md` and fill in the **Project** section: overview, setup, build and test commands, code style, security, PR rules, do-not-touch list. Delete subsections that do not apply.
-2. Commit all four files.
+1. Fill in every `<...>` placeholder in `AGENTS.md` and under `docs/`.
+2. Replace the `{{GIT_NAME}}`, `{{GIT_EMAIL}}`, `{{SIGNATURE}}` and `{{SIGNATURE_B64}}` placeholders in `AGENTS.md` with your own values.
+3. Put the project's own check commands into the allow list of `.claude/settings.json`.
+4. Test a hook, then commit:
 
-## Other agents
+```bash
+echo '{"tool_input":{"command":"git push origin HEAD:main"}}' | node .claude/hooks/guard-push.mjs
+```
 
-- Gemini CLI reads `GEMINI.md` by default. Point it at `AGENTS.md` with `{"contextFileName": "AGENTS.md"}` in `.gemini/settings.json`.
-- Aider: add `read: AGENTS.md` to `.aider.conf.yml`.
+The plugin does all of this for you: `/ready:build` for a new project, `/ready:adopt` for an existing one.
 
 ## Notes
 
-- With the global files installed too, Claude Code loads the personal rules twice (global and project). That only costs a little context; the text is identical.
+- The hooks are Node scripts registered in exec form, so the files in this folder are the same on Linux, macOS and Windows. Node must be installed.
+- With the user-level files installed too, Claude Code loads the working rules twice. That only costs a little context.
 - In a monorepo, add a smaller `AGENTS.md` in each package. The file closest to the edited code wins.
-- Project `settings.json` applies to everyone who clones the repo. Keep personal-only preferences in the global files.
+- Gemini CLI reads `GEMINI.md` by default. Point it at `AGENTS.md` with `{"contextFileName": "AGENTS.md"}` in `.gemini/settings.json`. Aider: add `read: AGENTS.md` to `.aider.conf.yml`.
+
+These files are written by `scripts/sync.mjs` from `plugins/ready/templates/project`. Change them there.

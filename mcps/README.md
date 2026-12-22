@@ -34,4 +34,10 @@ claude.ai connectors (Settings, Connectors) are managed in the app and are separ
 
 | Server | Type | Config file or connector | What I use it for | Needs | Tested on |
 | --- | --- | --- | --- | --- | --- |
-| _none yet_ | | | | | |
+| Vercel | HTTP, sign-in in the browser | `vercel.mcp.json`, or the Vercel connector | Hosting, previews, production | A Vercel account | Connector, in cloud sessions |
+| Supabase | HTTP, sign-in in the browser | `supabase.mcp.json`, or the Supabase connector | Database, sign-in, security advisor | A Supabase account | Connector, in cloud sessions |
+| Atlassian | HTTP, sign-in in the browser | `atlassian.mcp.json`, or the Atlassian connector | Jira stories, Confluence overview page | An Atlassian site | Connector, in cloud sessions |
+| Cloudflare | HTTP, sign-in in the browser | `cloudflare.mcp.json`, or a Cloudflare connector | Domain and DNS | A Cloudflare account. Older connectors cover Workers and storage only | File not tested; an older connector was used |
+| Context7 | HTTP, API key | `context7.mcp.json`, or the Context7 connector | Current documentation of frameworks and services | `CONTEXT7_API_KEY` for the file | Connector, in cloud sessions |
+
+The addresses were read from each vendor's documentation on 22 December 2026; the sources are listed in `plugins/ready/references/stack.md`. Sign in to a server that uses the browser with `/mcp` inside a session.

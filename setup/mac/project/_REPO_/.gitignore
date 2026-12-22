@@ -1,0 +1,18 @@
+# Settings with values stay out of git; the example lists the names.
+.env
+.env.*
+!.env.example
+
+# Personal Claude Code settings for one computer.
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Dependencies and build output.
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Screenshots and reports of the browser checks.
+scripts/visual/out/

@@ -6,6 +6,7 @@
 | [`mac/`](./mac/) | The same for macOS |
 | [`windows/`](./windows/) | The same for Windows, with PowerShell hooks and `install.ps1` |
 | [`web/`](./web/) | The instruction set to paste into claude.ai (web, desktop and mobile apps) |
-| [`tests/`](./tests/) | `hooks.test.sh`, which pipes sample inputs through the hooks of any `project/` or global `hooks/` folder |
+| [`cloud/`](./cloud/) | What a Claude Code cloud session needs, what it reads and what it cannot do |
+| [`tests/`](./tests/) | `hooks.test.sh` for the user-level hooks (Bash and PowerShell) and `project-hooks.test.mjs` for the project hooks (Node) |
 
-Install the global files once per machine, copy the project files into each repository, and paste the web instructions into claude.ai. Each folder's README has the steps.
+Install the global files once per machine, install the project files into each repository, and paste the web instructions into the chat apps. Each folder's README has the steps. Under `global/` and `project/` the folders mirror the real paths on disk: `_USER_` stands for your user folder, `_REPO_` for a repository.

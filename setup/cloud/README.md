@@ -1,0 +1,35 @@
+# Cloud sessions (Claude Code on the web)
+
+A cloud session runs on a temporary machine that starts from a fresh clone of the repository. It reads only what is committed there. Facts on this page were read from the documentation on 22 December 2026: https://code.claude.com/docs/en/web-quickstart and https://code.claude.com/docs/en/cloud-environments.
+
+## What it needs
+
+| Need | Where it is set up |
+| --- | --- |
+| A paid Claude plan with Claude Code | The Claude account |
+| Access to the repository | Authorise GitHub at https://claude.ai/code and install the Claude GitHub App on the repositories you want to use |
+| The services of the stack | Connectors of the Claude account: https://claude.ai/customize/connectors. Add Vercel, Supabase, Cloudflare and Atlassian there, and a documentation connector |
+| The method's commands | The repository's own `.claude/skills` (copied in by `/ready:build`), or the plugin added to the account: claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready` |
+| Dependencies | The repository's SessionStart hook installs them when the lockfile changed |
+| Network access to other hosts | The environment's network setting. The default allows package registries; other hosts are added in the environment's settings |
+
+## What it reads, and what it does not
+
+| Reads | Does not read |
+| --- | --- |
+| `<repo>/AGENTS.md`, `<repo>/CLAUDE.md` | `~/.claude/CLAUDE.md` and other user-level files |
+| `<repo>/.claude/settings.json` and its hooks | Plugins named in the repository's settings (`enabledPlugins`) |
+| `<repo>/.claude/skills`, `agents`, `commands`, `rules` | MCP servers added at user level on a computer |
+| `<repo>/.mcp.json` | Anything that was never committed |
+
+## What it cannot do
+
+Typically: push tags, delete branches, change repository settings, change the production branch on the hosting. Write the exact clicks for the owner into `docs/HANDOVER.md`. Do not look for a way around.
+
+## What gets lost
+
+Everything that is not committed and pushed when the session ends. The Stop hook of the project template says so once per turn; commit and push when a step is finished.
+
+## Starting a project from a cloud session
+
+A new, empty repository gives the session a working branch of its own. Push `main` first all the same, with the owner's agreement, so that `main` becomes the default branch on GitHub and the production branch on the hosting. A project that starts on the session branch needs both settings repaired by hand later.
