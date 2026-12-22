@@ -23,12 +23,12 @@ Last updated: 22 December 2026, the session that turned the kit into a reusable 
 - The project template carries `.github/workflows/checks.yml`, which runs the check commands on every push (action versions read from their README on 22 December 2026; the same workflow passed its first run in the first project).
 - Added installers for the project files, the cloud page, MCP entries for the stack, and `scripts/sync.mjs`, which writes every copy from its one source.
 - This repository now uses its own rules and hooks (`AGENTS.md`, `CLAUDE.md`, `.claude/`).
+- The private playbook that had been uploaded to the repository root was removed on the owner's word (22 December 2026). `docs/PLAYBOOK.md` is the one playbook; the removed file remains in the git history.
 
 ## 3. Waiting for the owner
 
 | # | What | Where |
 | --- | --- | --- |
-| 0 | Decide about `PLAYBOOK.md` at the repository root. You uploaded it on 22 December 2026; it is the private version and names the first project, a tracker project and a wiki space (8 mentions). `docs/PLAYBOOK.md` is the same method without those names and is the one the README and the plugin point to. Removing the root file from the tree needs your yes; it would remain in the git history | Answer in a session, or delete it on github.com |
 | 1 | Confirm the plugin name `ready`. The name `claude-ready` is refused by the validator because names beginning with "claude-" are reserved. Renaming means the folder `plugins/ready`, `name` in `plugin.json`, both marketplace files and the command names in the documents | Answer in a session |
 | 2 | Choose a licence. The plugin directory refuses a plugin without one, and without a licence nobody is formally allowed to reuse the kit | A `LICENSE` file at the root, or say which licence |
 | 3 | Run it once on Windows and once on macOS: `install.ps1 -DryRun`, then install, `/hooks`, one test edit; and the project hooks in a repository | The computers |
