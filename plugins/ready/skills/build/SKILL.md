@@ -17,6 +17,20 @@ Files you will need, all inside this plugin (this file sits in `skills/build/`; 
 
 If you cannot read those folders (for example in a chat without file access), read them from the public repository instead: `https://github.com/KeyboardMonkey/claude-ready`, folder `plugins/ready`.
 
+## In a chat without a shell
+
+You cannot run commands, commit or test a hook there. Do steps 1 to 4 and 6 as written; in step 1 the doctor's checks for a chat apply. For step 5 produce the files for download in the same folder layout with the placeholders filled, and give the owner the commands to run: `git init -b main`, the hook test, the commit, the push. Leave `{{SIGNATURE_B64}}` standing and give the owner the command that produces it:
+
+```bash
+printf '%s' '<the signature line>' | base64
+```
+
+```powershell
+[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('<the signature line>'))
+```
+
+For step 7 give the clicks. Step 8 needs a session with a shell; say so. In step 9 write `docs/HANDOVER.md` for download and say that nothing was run.
+
 ## Step 1: preflight
 
 Run the `doctor` skill of this plugin (`/ready:doctor`) or follow its file `skills/doctor/SKILL.md`. It finds out where you are running and checks every tool, connector, plugin and skill the method uses.
@@ -33,13 +47,15 @@ Ask, as multiple choice where a choice exists:
 
 1. The Git identity for commits: the GitHub user name and the GitHub noreply address (GitHub, Settings, Emails; it has the form `ID+USERNAME@users.noreply.github.com`). Commits use this identity and never a personal address.
 2. Whether generated files carry a signature, and its text. Optional.
-3. Whether the user-level rules are installed on this computer (`~/.claude/AGENTS.md` and `~/.claude/CLAUDE.md`). If not and this is a local session, offer to install them from `templates/global/AGENTS.md` with the placeholders filled in. A cloud session has no user-level files; skip this there.
+3. Whether the user-level rules are installed on this computer (`~/.claude/AGENTS.md` and `~/.claude/CLAUDE.md`). If they are missing and this is a local session, offer the installer of the claude-ready repository (`setup/<system>/global/`, see its README): it also installs the `CLAUDE.md` that imports the rules, the settings and the hooks. Without a clone, write `~/.claude/AGENTS.md` from `templates/global/AGENTS.md` with the placeholders filled, and `~/.claude/CLAUDE.md` with the one line `@AGENTS.md` if no such file exists. A cloud session has no user-level files; skip this there.
+
+Skip the questions of this step that were already answered, for example when the installer was run a moment ago.
 
 Keep these values out of every request to an outside service unless that service needs them (GitHub needs the commit identity).
 
 ## Step 3: intake
 
-Ask at least ten questions, each as a choice between named options with the recommended one first. One decision per question. Cover:
+Ask the fourteen questions below, each as a choice between named options with the recommended one first. One decision per question. Never fewer than ten.
 
 1. What it is, for whom, and the one thing it must do well.
 2. The core jobs a user comes to do.
@@ -53,6 +69,8 @@ Ask at least ten questions, each as a choice between named options with the reco
 10. Limits: budget, time, things that must not happen.
 11. Private or public repository. Default: private.
 12. The short name. It becomes the repository name, the tracker label `app-<name>`, the story prefix and the title of the overview page.
+13. Where the work is tracked: which Jira project (list the existing ones, or offer to create one) and which Confluence space and parent page for the overview page. Without a tracker: `docs/BACKLOG.md`.
+14. Whether the project is personal and non-commercial or commercial. The answer weighs on fair use and licences, and it is recorded in the specification as an owner decision.
 
 Then ask:
 
@@ -64,7 +82,7 @@ Do not assume an answer. If the user says "you decide", decide, say what you cho
 
 ## Step 4: tracker and overview page
 
-With the Atlassian connector (see `references/stack.md`, Atlassian):
+With the Atlassian connector (see `references/stack.md`, Atlassian), in the Jira project and the Confluence space the owner named in question 13:
 
 1. Create the overview page in Confluence with these parts: page properties (status, for, priority, type, data, epic, repository, live address), a summary panel, problem and audience, what is built, out of scope, data and security, stack, where it stands, the story table, the kickoff prompt for a new session, the decision log.
 2. Create one epic in Jira for the project and the first stories under it. Summary `<PREFIX> <n> · <Title>`. Labels `app-<name>`, one of `area-app`, `area-setup`, `area-deploy`, and `agent-ready` or `needs-spec`. Description in Markdown with why, what, and a list headed **Done when**.
@@ -75,22 +93,25 @@ Nothing secret goes into either tool.
 
 ## Step 5: repository
 
-1. Create the repository (GitHub connector or `gh repo create`), private unless decided otherwise. If neither is available, give the user the clicks and wait.
-2. **Make the first commit on `main` and push `main` first.** The Git host takes the first pushed branch as default, and the hosting takes the default as production. A project that starts on a session branch needs a manual repair of both settings later. In a cloud session that was given its own working branch, say so and ask the owner to confirm that pushing `main` first is allowed.
-3. Copy everything from `templates/project/` into the repository. Rename `gitignore` to `.gitignore`. Keep the folder layout exactly: `AGENTS.md` and `CLAUDE.md` at the root, `.claude/settings.json`, `.claude/hooks/`, `.claude/skills/`, `docs/`, `docs/spec/`.
-4. Fill in every `<...>` placeholder you can from the intake and every `{{...}}` placeholder from step 2. Leave none standing that you have an answer for; list the rest in the handover.
-5. Adapt `.claude/settings.json`: the allow list gets this project's own check commands. Put the same commands into `.github/workflows/checks.yml`, which runs them on the Git host for every push; after the first push, look at its run and fix what fails. Adapt `PRODUCTION` in `.claude/hooks/guard-push.mjs` if the production branch is not `main`.
-6. Test each hook by piping a sample event into it before the first commit, for example:
+1. Create the repository (GitHub connector or `gh repo create`), private unless decided otherwise. If neither is available, give the user the clicks and wait. In a cloud session the repository has to exist before the session and be the one the session was started on. If this session runs on another repository or on none, stop here: give the owner the clicks to create an empty private repository, to give the Claude GitHub App access to it and to start a new session on it. Write the intake answers into the overview page first so that nothing is lost; without a tracker, give them to the owner as text for the new session.
+2. Start on `main`: `git init -b main` in a new folder, or check out `main` in a clone of the empty repository. Never make the first commit on a session branch.
+3. Copy everything from `templates/project/` into the repository. Rename `gitignore` to `.gitignore`. Keep the folder layout exactly: `AGENTS.md` and `CLAUDE.md` at the root, `.claude/settings.json`, `.claude/hooks/`, `.claude/skills/`, `docs/`, `docs/spec/`. Write a `README.md` of a few lines: what the project is, how to run it, and that `docs/HANDOVER.md` is read first.
+4. Fill in every `<...>` placeholder you can from the intake and every `{{...}}` placeholder from step 2. Leave none standing that you have an answer for; list the rest in the handover. If the owner wants no signature, replace the text under the heading `### Signature` in `AGENTS.md` with the one line "This project carries no signature." so that no later session asks again. Then remove the sentence that begins "Replace every `<...>` placeholder" from the first paragraph of `AGENTS.md`: it is an instruction for this step and would be read as an order in every later session.
+5. Adapt `.claude/settings.json`: the allow list gets this project's own check commands. Put the same commands into `.github/workflows/checks.yml`, which runs them on the Git host for every push. Adapt `PRODUCTION` in `.claude/hooks/guard-push.mjs` if the production branch is not `main`.
+6. Test each hook by piping a sample event into it, for example:
 
 ```bash
 echo '{"tool_input":{"command":"git push origin HEAD:main"}}' | node .claude/hooks/guard-push.mjs
 ```
 
-7. Commit with the identity from step 2, set on the command itself:
+7. Commit with the identity from step 2, set on the command itself. This is the first commit, and it holds the whole skeleton:
 
 ```bash
-git -c user.name=<user> -c user.email=<noreply address> commit -m "Set up the project skeleton"
+git -c user.name="<user>" -c user.email="<noreply address>" commit -m "Set up the project skeleton"
 ```
+
+8. **Push `main` first.** The Git host takes the first pushed branch as default, and the hosting takes the default as production. A project that starts on a session branch needs a manual repair of both settings later. In a cloud session that was given its own working branch, say so and ask the owner to confirm that pushing `main` first is allowed.
+9. Look at the first run of the workflow on the Git host and fix what fails.
 
 No reference to an AI tool as author or contributor, anywhere.
 
@@ -102,7 +123,7 @@ Make these, show them, and wait for the owner's feedback on each. This is where 
 2. A dataflow and architecture diagram covering app, infrastructure and networking, saved in `docs/spec/diagrams/`.
 3. A low-fidelity, clickable wireframe of the main screens: one self-contained HTML file at `docs/spec/wireframe/index.html`, greyscale boxes, working navigation. Change it with the owner's feedback until they say it is right.
 
-Write the intake into `docs/spec/spec.md` (numbered requirements, owner decisions with their date), the choices into `docs/spec/design.md`, and the milestones into `docs/spec/build-plan.md`, smallest releasable version first.
+Write the intake into `docs/spec/spec.md` (numbered requirements, owner decisions with their date, among them the answer to question 14), the choices into `docs/spec/design.md`, and the milestones into `docs/spec/build-plan.md`, smallest releasable version first.
 
 ## Step 7: hosting, data, domain
 
@@ -117,7 +138,7 @@ What a session cannot reach (repository settings, production branch, DNS, mailbo
 
 ## Step 8: first sprint
 
-Run the `sprint` skill on the first milestone of the build plan. A sprint ends with QA, a release the owner agreed to, and a handover.
+Mark the milestones that steps 5 to 7 completed as done in `docs/spec/build-plan.md`. Run the `sprint` skill on the first milestone that is still open, normally "First version". A sprint ends with QA, a release the owner agreed to, and a handover.
 
 ## Step 9: hand over
 

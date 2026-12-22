@@ -40,9 +40,25 @@ cd claude-ready/setup/linux/global
 ./install.sh --name "<github user>" --email "<ID+user@users.noreply.github.com>" --signature "<optional>"
 ```
 
-The installer writes your own commit identity and signature into the rules. Without the options it asks for them; a value you leave out stays a `{{placeholder}}` and the agent will ask you for it. The commit address should be your GitHub noreply address (GitHub, Settings, Emails).
+The installer writes your own commit identity and signature into the rules. Without the options it asks for them when it runs in a terminal; a value you leave out stays a `{{placeholder}}` and the agent will ask you for it. A signature given as an empty text (`--signature ""`) records that you want none, and no session asks again. The commit address should be your GitHub noreply address (GitHub, Settings, Emails).
 
-The installer backs up any existing file that differs as `<file>.bak.<timestamp>` before replacing it. If you already had a `settings.json`, merge back any keys you still need from the backup.
+### Files you already have
+
+The installer does not replace your own settings without saying so. The dry run names for each file what would happen, and changes nothing.
+
+| The dry run says | What the installer then does |
+| --- | --- |
+| `would install` | The file does not exist yet. It is written. |
+| `would replace (backup kept)` | `AGENTS.md` or a hook exists and differs. The previous file stays beside it as `<file>.bak.<timestamp>`, and the kit's file takes its place. |
+| `would keep yours and write settings.claude-ready.json` | You have a `settings.json` of your own. It stays untouched. The kit's settings are written beside it as `~/.claude/settings.claude-ready.json`. |
+| `would append to yours (backup kept)` | You have a `CLAUDE.md` of your own. Your text stays, and the kit's text is added below it under one marker line. A second run does not add it again. The previous file is kept as a backup. |
+| `unchanged` | The file already holds the kit's content. |
+
+When the installer kept your `settings.json`, merge the side file into it: add the keys it lacks (`attribution`, the entries of `permissions.deny` and `permissions.ask`, the three hooks) and remove none of your own, for example `enabledPlugins`. The hooks work once your `settings.json` holds them. An assistant can do the merge for you; `BOOTSTRAP.md`, step 4, tells it how.
+
+To replace your `settings.json` with the kit's version, run the installer with `--replace-settings`. It keeps a backup.
+
+An option the installer does not know stops it with status 2 before anything is changed.
 
 ## Verify
 

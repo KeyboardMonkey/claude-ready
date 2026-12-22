@@ -237,10 +237,10 @@ claude plugin install ready@claude-ready</pre></div>
 <tr><td><code>/ready:handover</code></td><td>Ends a session so that the next one can continue on any computer.</td></tr>
 <tr><td><code>/ready:feedback</code></td><td>Turns a bug report, a screenshot or an idea into a story and checked work.</td></tr>
 </tbody></table></div>
-<h4>2. On claude.ai, for cloud sessions and chat</h4>
-<p>Open claude.ai and go to Customize, Plugins, Add, Add marketplace. Enter:</p>
+<h4>2. On claude.ai, for cloud sessions</h4>
+<p>Create an empty repository for the project first. Then open claude.ai and go to Customize, Plugins, Add, Add marketplace. Enter:</p>
 <div class="cb" data-l="Marketplace"><pre>KeyboardMonkey/claude-ready</pre></div>
-<p>Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, its hooks and its rules. For that reason <code>/ready:build</code> copies six skills into each project. Inside the project they are typed without a prefix:</p>
+<p>Start a new session on that repository and type <code>/ready:build</code>. Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, its hooks and its rules. For that reason <code>/ready:build</code> copies six skills into each project. Inside the project they are typed without a prefix:</p>
 <div class="cb" data-l="Skills inside a project"><pre>/resume
 /sprint
 /qa
@@ -248,14 +248,14 @@ claude plugin install ready@claude-ready</pre></div>
 /handover
 /feedback</pre></div>
 <h4>3. Without any plugin, with any assistant</h4>
-<p>This works in Claude, in ChatGPT and in other assistants that can read a web page. Tell the assistant:</p>
+<p>This works in a chat in the Claude apps, in ChatGPT and in other assistants that can read a web page. The kit does not rely on the plugin reaching a chat. Where the Claude app offers it, single skills from <code>plugins/ready/skills/</code> can be uploaded as well. Tell the assistant:</p>
 <div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.</pre></div>
 <h3>A project from idea to release</h3>
 <p>This is the order <code>/ready:build</code> works in. Each step has its own section in this guide.</p>
 <ol>
   <li><strong>Preflight.</strong> The doctor checks tools, connectors, rules and hooks. Nothing is created before it is settled. See <a href="#setup">Setup by environment</a>.</li>
   <li><strong>Who the owner is.</strong> The commit identity, an optional signature, the user-level rules.</li>
-  <li><strong>Intake.</strong> At least ten questions, each a choice between named options. See <a href="#planning">Ideation and planning</a>.</li>
+  <li><strong>Intake.</strong> Fourteen questions and three more, each a choice between named options. See <a href="#planning">Ideation and planning</a>.</li>
   <li><strong>Tracker and overview page.</strong> One epic, the first stories, one page. See <a href="#management">Project management</a>.</li>
   <li><strong>Repository.</strong> The first commit on <code>main</code>, with rules, settings, hooks, skills and documents. See <a href="#development">Development</a>.</li>
   <li><strong>Show before building.</strong> A journey flowchart, an architecture diagram, a clickable wireframe. See <a href="#design">Design</a> and <a href="#prototyping">Evolutionary prototyping</a>.</li>
@@ -284,7 +284,7 @@ claude plugin install ready@claude-ready</pre></div>
 <h2><span class="n">Section 2</span>Ideation and planning</h2>
 <p class="intro">Clarify before anything is created. The intake is a conversation with the owner. Its answers become the specification, the overview page, the first stories and the build plan.</p>
 <h3>The intake questions</h3>
-<p>The session asks at least ten questions. Each is a choice between named options, with the recommended one first. The session does not assume an answer. If the owner says "you decide", the session decides, says what it chose and why, and records it as its own choice.</p>
+<p>The session asks fourteen questions, and never fewer than ten. Each is a choice between named options, with the recommended one first. The session does not assume an answer. If the owner says "you decide", the session decides, says what it chose and why, and records it as its own choice.</p>
 <ol>
   <li>What is it, for whom, and what is the one thing it must do well?</li>
   <li>Which core jobs does a user come to do?</li>
@@ -298,6 +298,8 @@ claude plugin install ready@claude-ready</pre></div>
   <li>Limits: budget, time, things that must not happen.</li>
   <li>Private or public repository? Default: private.</li>
   <li>The short name. It becomes the repository name, the tracker label <code>app-&lt;name&gt;</code>, the story prefix and the title of the overview page.</li>
+  <li>Where is the work tracked? Which Jira project (the session lists the existing ones, or offers to create one), and which Confluence space and parent page for the overview page. Without a tracker: <code>docs/BACKLOG.md</code>.</li>
+  <li>Is the project personal and non-commercial, or commercial? The answer weighs on fair use and licences, and it is recorded in the specification as an owner decision.</li>
 </ol>
 <p>Three more questions follow the list:</p>
 <ul>
@@ -322,6 +324,8 @@ Cover:
 10. Limits: budget, time, things that must not happen.
 11. Private or public repository.
 12. The short name for the repository, the tracker label and the story prefix.
+13. Where the work is tracked: which Jira project and which Confluence space and parent page, or docs/BACKLOG.md without a tracker.
+14. Whether the project is personal and non-commercial or commercial.
 
 Then ask: which existing apps feel the way this one should and what I like about each; which guardrails to enforce as hooks or rules; which skills and plugins to use in this project's sessions.
 
@@ -409,8 +413,8 @@ Labels:  app-&lt;name&gt;, area-app | area-setup | area-deploy, agent-ready | ne
 <p>Milestones are listed in the order they are built, the smallest version worth releasing first. Each milestone ends with something the owner can look at.</p>
 <div class="cb" data-l="docs/spec/build-plan.md"><pre>| # | Milestone | What the owner can see | Stories | Status |
 | --- | --- | --- | --- | --- |
-| 0 | Skeleton | Repository, hosting and database exist; an empty page is live on the preview address | &lt;keys&gt; | &lt;open, done&gt; |
-| 1 | Wireframe | A clickable low-fidelity wireframe of the main screens | &lt;keys&gt; | |
+| 0 | Wireframe | A clickable low-fidelity wireframe of the main screens | &lt;keys&gt; | &lt;open, done&gt; |
+| 1 | Skeleton | Repository, hosting and database exist; an empty page is live on the preview address | &lt;keys&gt; | |
 | 2 | First version | The one thing it must do well, end to end | &lt;keys&gt; | |
 | 3 | Prototype of the next step | A high-fidelity prototype before advanced features | &lt;keys&gt; | |</pre></div>
 <p>One sprint is worked per milestone. The owner's feedback on what they see decides the next milestone. The plan is changed in this file when it changes.</p>
@@ -457,7 +461,7 @@ These hold in every session, without being asked. `docs/PROCESS.md` gives the re
 3. **The project can be picked up from a new computer at any time.** Whatever a later session needs is in the repository or the tracker, written in the same piece of work that made it true.
 4. **Every piece of work follows the same path:** plan, specification, design, build plan, build with tests, QA, release, handover. A change is finished when the documents describe it.
 5. **The handover is rewritten at the end of every session that changed something.**
-6. **Rules and hooks evolve together.** A new rule goes into this file. If a program can check it, it also becomes a hook in `.claude/hooks`, registered in `.claude/settings.json` and listed in `docs/PROCESS.md`.</pre></div>
+6. **Rules and hooks evolve together.** A new rule goes into this file. If a program can check it, it also becomes a hook in `.claude/hooks`, registered in `.claude/settings.json` and listed in the hooks tables of `CLAUDE.md` and `docs/PROCESS.md`.</pre></div>
 <h3>The four handshakes</h3>
 <p>A handshake is the fixed exchange at a point where work changes hands.</p>
 <h4>1. Start of a session</h4>
@@ -475,7 +479,7 @@ These hold in every session, without being asked. `docs/PROCESS.md` gives the re
   <li><strong>A blocker</strong> is access denied, a tool that fails, a rule that forbids the next step, or an unclear path. The session stops, states it, gives two or three options with a recommendation, and waits. There is no silent change of plan and no workaround.</li>
   <li><strong>A question</strong> is asked as a choice between named options, one decision per question, with the consequences of each, the recommended one first.</li>
   <li><strong>A refusal by the permission system</strong> counts as a blocker. The session finishes what does not depend on it, then asks.</li>
-  <li><strong>In an unattended run</strong> the session takes the safest reversible option, writes the blocker at the top of the handover, and continues with work that does not depend on it. It takes no destructive or outward-facing action. It never works around a hook or an access limit.</li>
+  <li><strong>In an unattended run</strong> (the owner said beforehand that they are away, or the run was started without a person) the session takes the safest reversible option, writes the blocker at the top of the handover, and continues with work that does not depend on it. Silence alone does not make a run unattended. It takes no destructive or outward-facing action. The one exception is a release under a standing approval that the owner gave for a stated time. It never works around a hook or an access limit.</li>
 </ul>
 <h4>3. The working agreement during a session</h4>
 <p>The six points above. In practice: commit and push after each finished step, turn found work into a story at once, record each owner decision with its date, and change rules and hooks in the same commit.</p>
@@ -716,14 +720,17 @@ The project specifics and the working rules live in `AGENTS.md` at the repositor
 <p>They are short, because they are read into every session. The project section of <code>AGENTS.md</code> has this order:</p>
 <ol>
   <li><strong>Read first:</strong> <code>docs/HANDOVER.md</code>, then <code>docs/DEVELOPMENT.md</code>, and one line on what each other document is for.</li>
-  <li><strong>First steps in a new session:</strong> what the session-start hook does, where the open work is, and which connector it needs.</li>
+  <li><strong>Overview:</strong> what it is, and where the open work and the overview page are.</li>
   <li><strong>Working agreement:</strong> the six points listed in <a href="#management">Project management</a>.</li>
-  <li><strong>Rules of this repository:</strong> commit identity with the exact command, no reference to an AI tool as author, the house style, ask before deleting, ask before releasing.</li>
-  <li><strong>Hooks:</strong> a table of what each does, and the sentence "Do not work around a hook. If one is wrong, fix the hook and say so."</li>
-  <li><strong>Before calling something done:</strong> the check commands, and what applies to visible changes and to content changes.</li>
+  <li><strong>Setup commands:</strong> install and start.</li>
+  <li><strong>Before calling something done:</strong> the check commands, and what applies to visible changes and before a release.</li>
+  <li><strong>Branches and releases:</strong> ask before releasing, ask before deleting.</li>
+  <li><strong>Code style.</strong></li>
+  <li><strong>Security considerations.</strong></li>
   <li><strong>Where things are:</strong> a table of paths.</li>
+  <li><strong>Do not touch.</strong></li>
 </ol>
-<p>Everything longer than a rule and its one-line reason belongs in <code>docs/PROCESS.md</code>. <code>CLAUDE.md</code> adds the hooks table, the list of skills in the repository and the rules that concern Claude Code alone.</p>
+<p>The working rules follow below the project section. The commit identity with its exact command is in their section 6. Everything longer than a rule and its one-line reason belongs in <code>docs/PROCESS.md</code>. <code>CLAUDE.md</code> adds the hooks table with the sentence "Do not work around a hook. If one is wrong, fix the hook and say so.", the list of skills in the repository and the rules that concern Claude Code alone.</p>
 <h3>Rules for the code and the text</h3>
 <ul>
   <li><strong>Commit identity.</strong> Every commit is made as the owner's GitHub user with the noreply address GitHub issues for it. It is set on the command itself, so that no machine setting matters.</li>
@@ -772,7 +779,10 @@ npm run build</pre></div>
   ],
   "deny": [
     "Read(./.env)",
-    "Read(./.env.*)",
+    "Read(./.env.local)",
+    "Read(./.env.*.local)",
+    "Read(./.env.development)",
+    "Read(./.env.production)",
     "Read(./**/*.pem)",
     "Read(./secrets/**)"
   ],
@@ -815,7 +825,7 @@ npm run build</pre></div>
   <li><strong>Test it before registering it,</strong> by piping a sample event into it.</li>
   <li>Register it in <code>.claude/settings.json</code> and check that the file is still valid JSON.</li>
   <li>Prove once that it fires in a running session.</li>
-  <li>List it in <code>CLAUDE.md</code> and in <code>docs/PROCESS.md</code>, in the same commit.</li>
+  <li>List it in the hooks tables of <code>CLAUDE.md</code> and <code>docs/PROCESS.md</code>, in the same commit.</li>
 </ol>
 <div class="cb" data-l="Terminal, test a hook by pipe"><pre>echo '{"tool_input":{"command":"git push origin HEAD:main"}}' | node .claude/hooks/guard-push.mjs</pre></div>
 <p>The guard answers with a JSON object whose <code>permissionDecision</code> is <code>ask</code>. A command that is no push to production produces no output.</p>
@@ -1039,7 +1049,7 @@ Findings: &lt;numbered, each with what was done: fixed in commit, or story key a
   <li><strong>Only the owner:</strong> the production branch setting, where the session's access cannot change it. Plan and billing.</li>
 </ul>
 <p>A session reaches Vercel through the connector of the Claude account, through a local MCP server, or through the signed-in CLI.</p>
-<div class="cb" data-l="Terminal, MCP server"><pre>claude mcp add --transport http vercel https://mcp.vercel.com</pre></div>
+<div class="cb" data-l="Terminal, MCP server"><pre>claude mcp add --scope project --transport http vercel https://mcp.vercel.com</pre></div>
 <div class="cb" data-l="Terminal, CLI"><pre>vercel login
 vercel link</pre></div>
 <p class="read-on">Sources: https://vercel.com/docs/agent-resources/vercel-mcp, https://vercel.com/docs/cli, https://vercel.com/docs/git.</p>
@@ -1102,7 +1112,7 @@ supabase link --project-ref &lt;id&gt;</pre></div>
   <li>Stories closed, each with a comment on what was done and how every line of "Done when" was shown.</li>
   <li>The overview page has the version, the date, what was checked and what was not.</li>
   <li>The handover is rewritten.</li>
-  <li>The working branch is removed and a release tag is set. A session that cannot do either writes the exact clicks into the handover for the owner.</li>
+  <li>The session asks the owner whether the working branch may be removed and whether to set a release tag. On a yes it does both. A session that cannot delete a branch or push a tag writes the exact clicks into the handover for the owner.</li>
 </ul>
 <div class="cb" data-l="docs/DEVELOPMENT.md, releases table"><pre>| Version | Commit | Date | What |
 | --- | --- | --- | --- |
@@ -1116,6 +1126,8 @@ supabase link --project-ref &lt;id&gt;</pre></div>
   <li>While <code>until</code> lies in the future the guard stays silent. The date ends the approval by itself.</li>
   <li>A standing approval exists only when the owner gave one for a stated time.</li>
   <li>A session writes the file only after the owner said so in the chat. It never writes it on its own initiative.</li>
+  <li>The file is committed with the handover. It holds no secret and ends by its date.</li>
+  <li>A release under it still passes every check and the QA plan, and it is listed at the top of the handover.</li>
   <li>A guard is never registered and bypassed in one step.</li>
 </ul>
 <h3>What a cloud session cannot do</h3>
@@ -1140,7 +1152,7 @@ supabase link --project-ref &lt;id&gt;</pre></div>
 <h3>Branches without a purpose</h3>
 <ul>
   <li><code>main</code> is the one long-lived branch. No other branch is kept.</li>
-  <li>After a release the working branch is removed, by the owner if the session cannot.</li>
+  <li>After a release the working branch is removed once the owner has agreed, by the owner if the session cannot.</li>
   <li>A branch without a purpose is listed for the owner to delete.</li>
   <li>A cloud session typically cannot delete branches. It writes the exact clicks into the handover and the story.</li>
 </ul>
@@ -1172,16 +1184,17 @@ Do not delete anything. Give me the list and wait for my yes on each branch. If 
 <div class="cl" data-title="15.2 Audit of an existing project"><ul class="checklist">
 <li><label><input type="checkbox" autocomplete="off"><span>Default branch and production branch are <code>main</code>; no branch without a purpose</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered and fire</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered in <code>.claude/settings.json</code> and answer a piped sample event</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with "Done when"</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The Confluence page names the live version and what was and was not checked</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with a "Done when" list</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>An overview page names the live version and what was and was not checked</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A QA plan exists and has at least one recorded round</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>No secret in the repository or its history</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>Commits carry the owner's identity and no tool attribution</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>No secret in the repository or its history; <code>.env.example</code> lists the names</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Commits carry the owner's identity with a noreply address and no tool attribution</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Identifiers of hosting, database, domain and tracker are recorded in <code>docs/DEVELOPMENT.md</code></span></label></li>
 </ul></div>
-<p>The adopt skill adds two lines: the check commands (lint, test, type check, build) exist and pass, and the identifiers of hosting, database, domain and tracker are recorded in <code>docs/DEVELOPMENT.md</code>.</p>
 <h3>How an audit runs</h3>
 <ol>
   <li><strong>Read.</strong> The README, any <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>.claude/</code> folder, <code>docs/</code>, the package manifest, the CI configuration, the last thirty commits, the branches and the open pull requests.</li>
@@ -1311,7 +1324,7 @@ Stories that start with a specification or a decision: &lt;keys&gt;.
 <tr><th>Reads user-level rules (<code>~/.claude</code>)</th><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
 <tr><th>Reads the repository's <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/</code></th><td>Yes</td><td>Yes</td><td>Yes</td><td>Only if you paste or attach them</td></tr>
 <tr><th>Hooks</th><td>User and project</td><td>User and project</td><td>Project only</td><td>None</td></tr>
-<tr><th>Plugins</th><td>Installed per user or project</td><td>Same settings as the terminal</td><td>From the Claude account (<code>claude.ai/customize</code>). The repository does not supply them.</td><td>Uploaded skills only</td></tr>
+<tr><th>Plugins</th><td>Installed per user or project</td><td>Same settings as the terminal</td><td>From the Claude account (<code>claude.ai/customize</code>). The repository does not supply them.</td><td>Not relied on. The method is read as text (<code>BOOTSTRAP.md</code>). Where the app offers it, single skills can be uploaded.</td></tr>
 <tr><th>Repository skills (<code>.claude/skills</code>)</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
 <tr><th>Services</th><td>MCP servers, connectors, CLIs</td><td>Same</td><td>Connectors, and <code>.mcp.json</code> of the repository</td><td>Connectors</td></tr>
 <tr><th>What survives</th><td>Your disk</td><td>Your disk</td><td>Only what is committed and pushed</td><td>The conversation</td></tr>
@@ -1320,7 +1333,7 @@ Stories that start with a specification or a decision: &lt;keys&gt;.
 <ol>
   <li><strong>Everything a project needs is committed in the project.</strong> Rules, hooks and skills in the repository work in all three places that have a machine. That is why <code>/ready:build</code> copies them in.</li>
   <li><strong>User-level files are a convenience for local work.</strong> They make every project on that computer follow the rules, including ones without the project files.</li>
-  <li><strong>A chat gets the rules as text.</strong> Paste <code>setup/web/instructions.md</code> into the instructions field of the account.</li>
+  <li><strong>A chat gets the rules as text.</strong> Paste the text of <code>setup/web/instructions.md</code> into the instructions field of the account, with your own identity in place of its placeholders. To start a project in a chat, tell the assistant to read <code>BOOTSTRAP.md</code> and follow it.</li>
   <li><strong>A cloud session cannot do everything.</strong> Typically it cannot push tags, delete branches, or change repository or hosting settings. These go into the handover with the exact clicks for the owner.</li>
 </ol>
 <h3>Install Claude Code</h3>
@@ -1346,7 +1359,7 @@ claude doctor</pre></div>
 <p>From a shell:</p>
 <div class="cb" data-l="Terminal"><pre>claude plugin marketplace add KeyboardMonkey/claude-ready
 claude plugin install ready@claude-ready</pre></div>
-<p>For cloud sessions and chat: on claude.ai open Customize, Plugins, Add, Add marketplace, and enter <code>KeyboardMonkey/claude-ready</code>. Then start a new session.</p>
+<p>For cloud sessions: create an empty repository for the project. On claude.ai open Customize, Plugins, Add, Add marketplace, and enter <code>KeyboardMonkey/claude-ready</code>. Then start a new session on that repository. A chat in the Claude apps takes the way of <code>BOOTSTRAP.md</code>: the kit does not rely on the plugin reaching a chat.</p>
 <p>Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, hooks and rules. Inside a project that was set up with <code>/ready:build</code>, the six skills <code>/resume</code>, <code>/sprint</code>, <code>/qa</code>, <code>/release</code>, <code>/handover</code> and <code>/feedback</code> therefore work without the plugin.</p>
 <h3>Check the session</h3>
 <p>The doctor finds out where it runs and checks every tool, connector, rule and hook. It ends with one table: item, state, what to do. It changes nothing by itself.</p>
@@ -1363,7 +1376,7 @@ git config user.name; git config user.email</pre></div>
   <li>The commit address must be a GitHub noreply address.</li>
 </ul>
 <h3>User-level rules on a computer</h3>
-<p>The folder <code>setup/</code> of the repository mirrors the real paths on disk, one folder per system. <code>setup/&lt;os&gt;/global/</code> mirrors the home folder. Its installer takes the commit name, the GitHub noreply address and an optional signature. It backs up every file it replaces, and it has a dry run that changes nothing.</p>
+<p>The folder <code>setup/</code> of the repository mirrors the real paths on disk, one folder per system. <code>setup/&lt;os&gt;/global/</code> mirrors the home folder. Its installer takes the commit name, the GitHub noreply address and an optional signature. Its dry run says for each file what would happen, and changes nothing. An existing <code>settings.json</code> is kept as it is, and the kit's settings are written beside it as <code>settings.claude-ready.json</code>, to be merged. An existing <code>CLAUDE.md</code> keeps its text and gets the kit's text below it, once. Any other file that differs is replaced, and the previous file is kept as a backup. The option <code>--replace-settings</code> (PowerShell: <code>-ReplaceSettings</code>) replaces <code>settings.json</code> and keeps a backup. An option the installer does not know stops it before anything is changed.</p>
 <p>Linux:</p>
 <div class="cb" data-l="Terminal, Linux"><pre>git clone https://github.com/KeyboardMonkey/claude-ready.git
 cd claude-ready/setup/linux/global
@@ -1381,11 +1394,11 @@ cd claude-ready\setup\windows\global
 .\install.ps1 -Name "&lt;github user&gt;" -Email "&lt;ID+user@users.noreply.github.com&gt;" -Signature "&lt;optional&gt;"</pre></div>
 <p>A cloud session has no user-level files. Skip this step there.</p>
 <h3>Project files without the plugin</h3>
-<p><code>setup/&lt;os&gt;/project/_REPO_/</code> mirrors a repository: <code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, settings, hooks and skills under <code>.claude/</code>, documents under <code>docs/</code> and <code>docs/spec/</code>. The project installer copies them into a repository. A file that already exists there is never overwritten. It is reported, and you merge it by hand.</p>
+<p><code>setup/&lt;os&gt;/project/_REPO_/</code> mirrors a repository: <code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, settings, hooks and skills under <code>.claude/</code>, documents under <code>docs/</code> and <code>docs/spec/</code>. The project installer copies them into a repository. A file that already exists there is never overwritten. It is reported, and you merge it by hand. On Linux and macOS <code>--dry-run</code> may stand before or after the path.</p>
 <div class="cb" data-l="Terminal, from the clone, Linux"><pre>setup/linux/project/install.sh --dry-run /path/to/repo
 setup/linux/project/install.sh /path/to/repo</pre></div>
 <p>The macOS folder holds the same installer under <code>setup/mac/project/</code>. On Windows it is <code>setup\windows\project\install.ps1</code>, with <code>-DryRun</code> and <code>-Repo &lt;path to the repository&gt;</code>.</p>
-<p>For a chat assistant, paste the contents of <code>setup/web/instructions.md</code> into the assistant's instruction field.</p>
+<p>For a chat assistant, paste the contents of <code>setup/web/instructions.md</code> into the assistant's instruction field, with your own identity in place of its three placeholders.</p>
 <h3>Paths per system</h3>
 <div class="tw"><table class="wide">
 <thead><tr><th>File</th><th>Linux</th><th>macOS</th><th>Windows</th></tr></thead>
@@ -1407,7 +1420,7 @@ setup/linux/project/install.sh /path/to/repo</pre></div>
 <tr><td>Chat</td><td>Connectors of the account only</td></tr>
 </tbody></table></div>
 <p>Connectors are added at https://claude.ai/customize/connectors (Customize, Connectors). Source: https://support.claude.com/en/articles/11176164.</p>
-<p>The command form for a local MCP server takes <code>--scope local|project|user</code>. The default is <code>local</code>, and <code>project</code> writes <code>.mcp.json</code>. Sign in with <code>/mcp</code> inside a session. Source: https://code.claude.com/docs/en/mcp.</p>
+<p>The command form for a local MCP server takes <code>--scope local|project|user</code>. The default is <code>local</code>, and <code>project</code> writes <code>.mcp.json</code>. For a project that is also worked on in cloud sessions use <code>--scope project</code> for every server, so the entry lands in <code>.mcp.json</code> and is committed. Sign in with <code>/mcp</code> inside a session. Source: https://code.claude.com/docs/en/mcp.</p>
 <div class="cb" data-l="Terminal, command form"><pre>claude mcp add --transport http &lt;name&gt; &lt;url&gt;</pre></div>
 <h3>The stack, service by service</h3>
 <div class="tw"><table class="wide">
@@ -1424,9 +1437,9 @@ setup/linux/project/install.sh /path/to/repo</pre></div>
 <p>A connector that is listed but refuses the call counts as not working. Where the owner does not want a service, the choice is recorded and the fallback is used. The session does not pretend the service exists.</p>
 <p>The commands the vendors document for a local session:</p>
 <div class="cb" data-l="Terminal, GitHub"><pre>gh auth login</pre></div>
-<div class="cb" data-l="Terminal, Vercel"><pre>claude mcp add --transport http vercel https://mcp.vercel.com</pre></div>
+<div class="cb" data-l="Terminal, Vercel"><pre>claude mcp add --scope project --transport http vercel https://mcp.vercel.com</pre></div>
 <div class="cb" data-l="Terminal, Supabase"><pre>claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"</pre></div>
-<div class="cb" data-l="Terminal, Atlassian"><pre>claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp</pre></div>
+<div class="cb" data-l="Terminal, Atlassian"><pre>claude mcp add --scope project --transport http atlassian https://mcp.atlassian.com/v2/mcp</pre></div>
 <div class="cb" data-l="Terminal, list the servers"><pre>claude mcp list</pre></div>
 <p class="read-on">Sources: https://github.com/github/github-mcp-server, https://vercel.com/docs/agent-resources/vercel-mcp, https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/, https://supabase.com/docs/guides/getting-started/mcp, https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/, https://context7.com/docs/resources/all-clients.</p>
 <h3>Skills and plugins worth having</h3>
@@ -1452,9 +1465,8 @@ setup/linux/project/install.sh /path/to/repo</pre></div>
 <p>With the plugin:</p>
 <div class="cb" data-l="Claude Code"><pre>/ready:build</pre></div>
 <p>Without the plugin, with an agent that can read the repository:</p>
-<div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/plugins/ready/references/playbook.md. That file is the playbook.
-Set up a new project "&lt;name&gt;": &lt;one sentence on what it is and for whom&gt;.
-Follow section 3 step by step. Ask me the questions of step 1 as multiple choice before creating anything.</pre></div>
+<div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.
+I want to set up a new project "&lt;name&gt;": &lt;one sentence on what it is and for whom&gt;.</pre></div>
 <h3>Bootstrap: any assistant, no plugin</h3>
 <div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.</pre></div>
 <h3>Adopt: bring an existing repository into line</h3>
@@ -1503,15 +1515,16 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <div class="cb" data-l="Prompt"><pre class="wrap">You may release to the live site without asking each time until &lt;date and time with time zone&gt;, whenever all checks and the QA round pass. Write this approval into .claude/release-approval.json with that end date. After that date, ask me again before every release.</pre></div>
 <h3>Checklist 15.1: new project</h3>
 <div class="cl" data-title="15.1 New project"><ul class="checklist">
-<li><label><input type="checkbox" autocomplete="off"><span>The intake questions are answered</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The intake questions of the <code>build</code> skill, step 3, are answered</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Confluence overview page with page properties, kickoff prompt and decision log</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Jira epic and first stories with labels and "Done when"</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Repository created; first commit on <code>main</code>; <code>main</code> pushed first</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root with their seven parts</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root; the project section of <code>AGENTS.md</code> has its ten parts</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.claude/settings.json</code>: attribution off, allow list, five hooks registered; each hook tested by pipe</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>docs/</code> with HANDOVER, PROCESS, DEVELOPMENT, QA, and <code>docs/spec/</code> with spec, design, build plan</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.claude/skills/</code> with resume, sprint, qa, release, handover, feedback</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.gitignore</code> and <code>.env.example</code></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>.github/workflows/checks.yml</code> with the project's own check commands; its first run passed</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Hosting connected after <code>main</code> existed; production branch is <code>main</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Database in the region the data must stay in, with row-level access rules</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Identifiers recorded in <code>docs/DEVELOPMENT.md</code></span></label></li>
@@ -1520,14 +1533,16 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <div class="cl" data-title="15.2 Audit of an existing project"><ul class="checklist">
 <li><label><input type="checkbox" autocomplete="off"><span>Default branch and production branch are <code>main</code>; no branch without a purpose</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered and fire</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered in <code>.claude/settings.json</code> and answer a piped sample event</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with "Done when"</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The Confluence page names the live version and what was and was not checked</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with a "Done when" list</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>An overview page names the live version and what was and was not checked</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A QA plan exists and has at least one recorded round</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>No secret in the repository or its history</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>Commits carry the owner's identity and no tool attribution</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>No secret in the repository or its history; <code>.env.example</code> lists the names</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Commits carry the owner's identity with a noreply address and no tool attribution</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Identifiers of hosting, database, domain and tracker are recorded in <code>docs/DEVELOPMENT.md</code></span></label></li>
 </ul></div>
 <h3>Checklist 15.3: end of a session</h3>
 <div class="cl" data-title="15.3 End of a session"><ul class="checklist">

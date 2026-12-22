@@ -45,7 +45,7 @@ git config user.name; git config user.email
 
 - Git and Node are required. Node also runs the project hooks.
 - `gh` is optional where a GitHub connector or the session's own GitHub access exists.
-- On Windows, check that Git for Windows is installed; Claude Code uses its Bash.
+- On Windows, check that Git for Windows is installed; Claude Code uses its Bash. The user-level hooks for Windows run in PowerShell 7: check `pwsh --version` before offering to install them.
 - The commit address must be a GitHub noreply address. If it is a personal address, say so and give the fix.
 
 ## 3. Access to the stack
@@ -65,9 +65,9 @@ In a cloud session and in chat, services come as account connectors (settings of
 
 ## 4. Rules, hooks, skills, plugins
 
-- User-level rules (local sessions only): do `~/.claude/CLAUDE.md` and `~/.claude/AGENTS.md` exist? On Windows the folder is `%USERPROFILE%\.claude`. Offer to install them if not.
+- User-level rules (local sessions only): do `~/.claude/CLAUDE.md` and `~/.claude/AGENTS.md` exist? On Windows the folder is `%USERPROFILE%\.claude`. If they are missing, offer to install them as step 2 of the `build` skill says.
 - In a repository: are `AGENTS.md` and `CLAUDE.md` at the root, is `.claude/settings.json` valid JSON, are the five hooks present and registered? Pipe a sample event into `guard-push.mjs` to see that Node runs it.
-- Is this plugin installed (`/plugin` lists `ready@claude-ready`)? In a cloud session plugins come from the user's Claude account, not from the repository; the repository's own `.claude/skills/` are what works there.
+- Is this plugin installed (`claude plugin list` in a shell shows `ready@claude-ready`; in a cloud session look for the `ready:` skills in the session's skill list)? In a cloud session plugins come from the user's Claude account, not from the repository; the repository's own `.claude/skills/` are what works there.
 - Which design, review and document skills are listed in this session. Name the ones the method uses when present: a design skill for wireframes, a code review skill, a browser automation tool for the checks.
 
 ## 5. Report

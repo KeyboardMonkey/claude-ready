@@ -19,8 +19,8 @@ Registered in `.claude/settings.json`, scripts in `.claude/hooks`. They are Node
 | Hook | Event | What it does |
 | --- | --- | --- |
 | `session-start.mjs` | SessionStart | In a cloud session installs the dependencies when the lockfile changed. Everywhere: prints branch, last commit and open changes, and points to the handover. |
-| `guard-push.mjs` | PreToolUse, Bash | A push to a production branch asks the owner first. |
-| `block-attribution.mjs` | PreToolUse, Bash | Blocks a commit or pull request command that carries AI attribution. |
+| `guard-push.mjs` | PreToolUse, Bash | A push to a production branch asks the owner first. A dated approval in `.claude/release-approval.json` lifts this until it expires. |
+| `block-attribution.mjs` | PreToolUse, Bash | Blocks AI attribution in commits, pull requests, issues and releases. |
 | `check-text.mjs` | PostToolUse, Write and Edit | Reports a house-style violation in the file that was just written. |
 | `stop-check.mjs` | Stop | Says once when work is uncommitted or unpushed at the end of a turn. |
 

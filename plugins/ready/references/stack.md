@@ -12,7 +12,7 @@ How a session reaches a service depends on where it runs:
 
 Connectors are added at `https://claude.ai/customize/connectors` (Customize, Connectors). Source: https://support.claude.com/en/articles/11176164
 
-The command form for a local MCP server: `claude mcp add --transport http <name> <url>`, with `--scope local|project|user` (default `local`; `project` writes `.mcp.json`). Sign in with `/mcp` inside a session. Source: https://code.claude.com/docs/en/mcp
+The command form for a local MCP server: `claude mcp add --transport http <name> <url>`, with `--scope local|project|user` (default `local`; `project` writes `.mcp.json`). Sign in with `/mcp` inside a session. For a project that is also worked on in cloud sessions use `--scope project` for every server, so the entry lands in `.mcp.json` and is committed. Source: https://code.claude.com/docs/en/mcp
 
 ## GitHub
 
@@ -26,7 +26,7 @@ The command form for a local MCP server: `claude mcp add --transport http <name>
 ## Vercel
 
 - **For**: hosting. Every push to a branch other than the production branch gets a preview deployment; a push to the production branch releases.
-- **Reach it**: connector, or `claude mcp add --transport http vercel https://mcp.vercel.com` (https://vercel.com/docs/agent-resources/vercel-mcp), or the CLI (`vercel login`, `vercel link`; https://vercel.com/docs/cli).
+- **Reach it**: connector, or `claude mcp add --scope project --transport http vercel https://mcp.vercel.com` (https://vercel.com/docs/agent-resources/vercel-mcp), or the CLI (`vercel login`, `vercel link`; https://vercel.com/docs/cli).
 - **Check**: list the teams or the projects.
 - **Set up**: create the project and connect it to the repository after `main` exists. Confirm the production branch: Project Settings, Environments, Production, Branch Tracking (https://vercel.com/docs/git). Put the settings into Environment Variables.
 - **Domain**: Project Settings, Domains, Add Existing. Vercel shows the record to create; the CNAME target is specific to the project (https://vercel.com/docs/domains/working-with-domains/add-a-domain).
@@ -52,7 +52,7 @@ The command form for a local MCP server: `claude mcp add --transport http <name>
 ## Atlassian (Jira and Confluence)
 
 - **For**: the stories (Jira) and the overview page with its decision log (Confluence).
-- **Reach it**: connector, or `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp` (https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/).
+- **Reach it**: connector, or `claude mcp add --scope project --transport http atlassian https://mcp.atlassian.com/v2/mcp` (https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/).
 - **Check**: list the accessible sites, then one search.
 - **Set up**: one Jira project for all apps, one epic per app, stories under it. One Confluence page per app. The conventions are in `playbook.md`, section 12.
 - **Without it**: `docs/BACKLOG.md` holds the stories, and the overview lives in the README. The method works; the owner loses the view outside the repository.

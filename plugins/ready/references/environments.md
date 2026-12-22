@@ -10,7 +10,7 @@ The method is the same everywhere. What differs is what reads which file, and wh
 | Reads user-level rules (`~/.claude`) | Yes | Yes | No | No |
 | Reads the repository's `AGENTS.md`, `CLAUDE.md`, `.claude/` | Yes | Yes | Yes | Only if you paste or attach them |
 | Hooks | User and project | User and project | Project only | None |
-| Plugins | Installed per user or project | Same settings as the terminal | From the Claude account (`claude.ai/customize`), not from the repository | Uploaded skills only |
+| Plugins | Installed per user or project | Same settings as the terminal | From the Claude account (`claude.ai/customize`), not from the repository | Not relied on. The method is read as text (`BOOTSTRAP.md`); where the app offers it, single skills can be uploaded |
 | Repository skills (`.claude/skills`) | Yes | Yes | Yes | No |
 | Services | MCP servers, connectors, CLIs | Same | Connectors, and `.mcp.json` of the repository | Connectors |
 | What survives | Your disk | Your disk | Only what is committed and pushed | The conversation |
@@ -19,7 +19,7 @@ Consequences:
 
 1. **Everything a project needs is committed in the project.** Rules, hooks and skills in the repository work in all three places that have a machine. That is why `/ready:build` copies them in.
 2. **User-level files are a convenience for local work.** They make every project on that computer follow the rules, including ones without the project files.
-3. **A chat gets the rules as text.** Paste `setup/web/instructions.md` into the instructions field of the account.
+3. **A chat gets the rules as text.** Paste the text of https://github.com/KeyboardMonkey/claude-ready/blob/main/setup/web/instructions.md into the instructions field of the account, with your own identity in place of its placeholders. To start a project in a chat, tell the assistant to read `BOOTSTRAP.md` of that repository and follow it.
 4. **A cloud session cannot do everything.** Typically not: push tags, delete branches, change repository or hosting settings. These go into the handover with the exact clicks for the owner.
 
 ## Installing Claude Code

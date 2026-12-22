@@ -1,6 +1,6 @@
 # Skills
 
-Skills I have trialed and tested, ready to copy into a new Claude Code setup. Add a skill here only after it has worked in real sessions.
+Skills that were tried in real sessions, ready to copy into a new Claude Code setup. Add a skill here only after it has worked in real sessions.
 
 ## Layout
 

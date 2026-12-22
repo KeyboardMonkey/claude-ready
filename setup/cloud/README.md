@@ -32,4 +32,6 @@ Everything that is not committed and pushed when the session ends. The Stop hook
 
 ## Starting a project from a cloud session
 
+The repository has to exist before the session: create an empty private repository, give the Claude GitHub App access to it and start the session on it. A session that runs on another repository, or on none, normally cannot create one or reach it.
+
 A new, empty repository gives the session a working branch of its own. Push `main` first all the same, with the owner's agreement, so that `main` becomes the default branch on GitHub and the production branch on the hosting. A project that starts on the session branch needs both settings repaired by hand later.

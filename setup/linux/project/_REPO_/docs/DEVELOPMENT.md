@@ -51,7 +51,7 @@ Settings: copy `.env.example` to `.env.local` and fill in the values from <where
 - Work happens on a working branch, one per piece of work. The hosting builds a preview for every push to it.
 - A release is a fast-forward of `main` to a commit that passed the checks and the QA plan, with the owner's agreement. Afterwards: check that the deployment is ready and comes from that commit, open the live site, run the main checks against it, add a row below.
 - Rolling back is promoting an earlier deployment on the hosting.
-- After the release the working branch is removed, by the owner if the session cannot.
+- After the release the working branch is removed once the owner has agreed, by the owner if the session cannot.
 
 | Version | Commit | Date | What |
 | --- | --- | --- | --- |

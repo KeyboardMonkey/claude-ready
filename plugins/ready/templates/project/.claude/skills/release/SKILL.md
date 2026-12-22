@@ -18,7 +18,7 @@ A release is the owner's decision, every time. Everything before the push is pre
 
 Tell the owner in a few lines what goes live, what was checked with numbers, what was not checked, and how to roll back. Then ask, as the last paragraph of the message, whether to release. Proceed only on a yes.
 
-A standing approval exists only when the owner gave one for a stated time, and it is written in `.claude/release-approval.json` with its end. It ends by itself. Never write that file on your own initiative, and never register a guard and bypass it in one step.
+A standing approval exists only when the owner gave one for a stated time, and it is written in `.claude/release-approval.json` with its end. It ends by itself. Commit the file with the handover; it holds no secret and ends by its date. Never write that file on your own initiative, and never register a guard and bypass it in one step. A release under a standing approval still passes every check and the QA plan, and it is listed at the top of the handover.
 
 ## Release
 
@@ -38,4 +38,4 @@ git push origin <working-branch>:main
 - [ ] Stories closed, each with a comment on what was done and how every line of "Done when" was shown.
 - [ ] The overview page has the version, the date, what was checked and what was not.
 - [ ] The handover is rewritten.
-- [ ] The working branch and a release tag: a session that cannot delete a branch or push a tag writes the exact clicks into the handover for the owner.
+- [ ] Ask the owner whether the working branch may be removed and whether to set a release tag (`v<version>`). On a yes, do it; a session that cannot delete a branch or push a tag writes the exact clicks into the handover for the owner.

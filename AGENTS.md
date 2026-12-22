@@ -38,10 +38,14 @@ setup/tests/hooks.test.sh setup/linux/global/home/_USER_/.claude/hooks
 ```
 
 ```bash
+node --test setup/tests/installers.test.mjs
+```
+
+```bash
 claude plugin validate ./plugins/ready && claude plugin validate .
 ```
 
-A change to a hook comes with a test case. A change to an installer is run once in a temporary home folder. Say plainly what was not run: nothing here has been run on Windows or macOS itself.
+A change to a hook comes with a test case. A change to a Bash installer comes with a case in `setup/tests/installers.test.mjs`, which runs the installers against temporary home folders and repositories. A change to one Bash installer is made in the Linux and the macOS file alike, and mirrored in the PowerShell installer. Say plainly what was not run: nothing here has been run on Windows or macOS itself, and the PowerShell installers have no test.
 
 ## Rules of this repository
 

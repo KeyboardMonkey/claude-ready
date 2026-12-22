@@ -13,7 +13,7 @@ Source: [Understanding Claude's personalization features](https://support.claude
 
 | Rule | Local and cloud Claude Code | claude.ai |
 | --- | --- | --- |
-| No em dashes, no AI attribution, noreply commit email | Enforced by hooks | Instruction only |
+| No em dashes, no AI attribution, noreply commit email | Local: blocked by the user-level hooks. Cloud: AI attribution blocked, an em dash in a written file reported, the commit address by rule only | Instruction only |
 | Build workflow reminder | Hook adds it when a prompt starts a build | Instruction only |
 | Spec location | `docs/spec/` in the repository | A Claude Project, Docs or artifacts |
 | Running a project | Skills and hooks in the repository | Instruction only; the assistant reads `BOOTSTRAP.md` of this repository when asked to start a project |
@@ -21,11 +21,11 @@ Source: [Understanding Claude's personalization features](https://support.claude
 
 ## Keeping it in sync
 
-`instructions.md` restates `AGENTS.md` sections 1 to 10 and the hard rules in fewer words. When you change a rule in `AGENTS.md`, change it here too, then paste the new text into claude.ai.
+`instructions.md` restates `AGENTS.md` sections 1 to 11 and the hard rules in fewer words. When you change a rule in `AGENTS.md`, change it here too, then paste the new text into claude.ai.
 
 ## Before pasting
 
-Replace the two identity placeholders in `instructions.md` (the signature line and the commit identity) with your own values, or delete those rules.
+Fill your own values into the three identity placeholders of `instructions.md`: `{{SIGNATURE}}`, `{{GIT_NAME}}` and `{{GIT_EMAIL}}`. A placeholder that is left tells the assistant to ask you once. If you do not sign your files, put the line "No signature is set: do not sign files and do not ask again." in place of the signature rule.
 
 ## Other assistants
 

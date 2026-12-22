@@ -8,11 +8,11 @@ It was written from a real project, a learning app built over several weeks in c
 
 **With the plugin.** `/ready:build` starts a new project along this file, `/ready:adopt` audits an existing one against section 15.2, and the skills `resume`, `sprint`, `qa`, `release`, `handover` and `feedback` are the steps of sections 7 to 11.
 
-**Without the plugin.** Give the agent this file and say:
+**Without the plugin.** Say this to the agent:
 
 ```
-Read the playbook. Set up a new project "<name>": <one sentence on what it is and for whom>.
-Follow section 3 step by step. Ask me the questions of step 1 as multiple choice before creating anything.
+Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.
+I want to set up a new project "<name>": <one sentence on what it is and for whom>.
 ```
 
 **During a project.** The project's own `AGENTS.md` and `docs/PROCESS.md` are the working rules. This file is where they came from. A project does not carry a copy of it.
@@ -43,9 +43,11 @@ Words used: the **owner** is the person the project belongs to. A **session** is
 
 ## 3. Starting a project
 
+This section says why. The steps an assistant follows, in order, are in the `build` skill (`plugins/ready/skills/build/SKILL.md` of the claude-ready repository).
+
 ### Step 1: clarify, before anything is created
 
-Ask the owner, each question as a choice between named options. These six are the least; the `build` skill asks twelve and adds the look and feel, the guardrails and the tools:
+Ask the owner, each question as a choice between named options. The full list is in the `build` skill, step 3: fourteen questions and three more on look and feel, guardrails and tools. Never fewer than ten. The six below are the ones that decide the setup:
 
 1. What is it, for whom, and what is the one thing it must do well?
 2. What is out of scope?
@@ -151,12 +153,17 @@ Source: Claude Code documentation, page on memory and project instructions, http
 Short, because they are read into every session. `AGENTS.md` holds the project section and the working rules; `CLAUDE.md` imports it and adds the hooks table and the Claude-specific rules. The project section, in this order:
 
 1. **Read first**: `docs/HANDOVER.md`, then `docs/DEVELOPMENT.md`; one line on what each other document is for.
-2. **First steps in a new session**: what the session-start hook does; where the open work is (Jira project, epic, Confluence page) and which connector it needs.
+2. **Overview**: what it is, where the open work and the overview page are.
 3. **Working agreement**: the six points of section 7.3.
-4. **Rules of this repository**: commit identity with the exact command, no reference to an AI tool as author, the house style, ask before deleting, ask before releasing.
-5. **Hooks**: a table of what each does, and the sentence "Do not work around a hook. If one is wrong, fix the hook and say so."
-6. **Before calling something done**: the check commands, and what applies to visible changes and to content changes.
-7. **Where things are**: a table of paths.
+4. **Setup commands**: install and start.
+5. **Before calling something done**: the check commands, and what applies to visible changes and before a release.
+6. **Branches and releases**: ask before releasing, ask before deleting.
+7. **Code style**.
+8. **Security considerations**.
+9. **Where things are**: a table of paths.
+10. **Do not touch**.
+
+The working rules follow below the project section; the commit identity with its exact command is in their section 6. The hooks table and the list of skills are in `CLAUDE.md`, with the sentence "Do not work around a hook. If one is wrong, fix the hook and say so."
 
 Everything longer than a rule and its one-line reason belongs in `docs/PROCESS.md`.
 
@@ -185,7 +192,7 @@ How a hook is made:
    `echo '{"tool_input":{"command":"git push origin HEAD:main"}}' | node .claude/hooks/guard-push.mjs`
 3. Register it in `.claude/settings.json` and check that the file is still valid JSON.
 4. Prove once that it fires in a running session.
-5. List it in `CLAUDE.md` and in `docs/PROCESS.md`, in the same commit.
+5. List it in the hooks tables of `CLAUDE.md` and `docs/PROCESS.md`, in the same commit.
 
 A hook is never registered and bypassed in one step. When a guard would stop the very action that is about to happen, the right move is to ask the owner.
 
@@ -207,6 +214,7 @@ A handshake is the fixed exchange at a point where work changes hands. There are
 - **A blocker** (access denied, a tool fails, a rule forbids the next step, the path is unclear): stop, state it, give two or three options with a recommendation, wait. No silent change of plan, no workaround.
 - **A question**: one decision per question, as a choice between named options with the consequences of each, the recommended one first. Several questions may share one dialog; a wall of open questions in the chat may not.
 - **A refusal by the permission system** counts as a blocker. Finish what does not depend on it, then ask.
+- **In an unattended run** (the owner said beforehand that they are away, or the run was started without a person): take the safest reversible option, write the blocker at the top of the handover, and go on with work that does not depend on it. Silence alone does not make a run unattended.
 
 ### 7.3 The working agreement during a session
 
@@ -237,7 +245,7 @@ On a computer that has never seen the project: install Claude Code, sign in with
 | 1. Plan | Pick stories from the epic. Each has a "Done when" list. | Jira |
 | 2. Specify | Add or change the numbered requirement. Mark the owner's decisions. | `docs/spec/spec.md` |
 | 3. Design | Say how it will be built and what it touches, before building. A paragraph is enough for a small change; none is skipped. | `docs/spec/design.md` |
-| 4. Development plan | Steps that can each be checked, and how. | The story |
+| 4. Build plan | Steps that can each be checked, and how each is checked. | The story, `docs/spec/build-plan.md` |
 | 5. Build | Small commits on the working branch. Tests are written with the change. | Git |
 | 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | `docs/QA.md` |
 | 7. Release | With the owner's agreement: bring `main` forward, check the deployment, check the live site. | `docs/DEVELOPMENT.md`, releases table |
@@ -323,7 +331,7 @@ Lessons that cost time:
 - **Work happens on a working branch**, short-lived, one per piece of work. A cloud session is given one. The hosting builds a preview for every push to it.
 - **A release** is a fast-forward of `main` to a commit that passed the checks and the QA plan, with the owner's agreement. Then: check that the deployment is ready and comes from that commit, open the live site, run the main checks against it, add a row to the releases table (version, commit, what).
 - **Rolling back** is promoting an earlier deployment on the hosting. The releases table says which commit is which version.
-- **After the release** the working branch is removed, by the owner if the session cannot.
+- **After the release** the working branch is removed once the owner has agreed, by the owner if the session cannot.
 - **No other branch is kept.** A branch without a purpose is listed for the owner to delete.
 - **Dependency updates** proposed by a bot are applied on the working branch, checked like any change, and released with the next release. The bot closes its own pull requests and removes its branches once the base has the versions; tell the owner beforehand, because that is a removal.
 - **Tags** mark releases (`v1.0`). A cloud session cannot push them; the owner does, or a session on a computer.
@@ -365,11 +373,11 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 
 ### 15.1 New project
 
-- [ ] The intake questions of section 3, step 1, are answered
-- [ ] Confluence idea page with page properties, kickoff prompt and decision log
+- [ ] The intake questions of the `build` skill, step 3, are answered
+- [ ] Confluence overview page with page properties, kickoff prompt and decision log
 - [ ] Jira epic and first stories with labels and "Done when"
 - [ ] Repository created; first commit on `main`; `main` pushed first
-- [ ] `AGENTS.md` and `CLAUDE.md` at the root with the parts of section 5
+- [ ] `AGENTS.md` and `CLAUDE.md` at the root; the project section of `AGENTS.md` has its ten parts
 - [ ] `.claude/settings.json`: attribution off, allow list, five hooks registered; each hook tested by pipe
 - [ ] `docs/` with HANDOVER, PROCESS, DEVELOPMENT, QA, and `docs/spec/` with spec, design, build plan
 - [ ] `.claude/skills/` with resume, sprint, qa, release, handover, feedback
@@ -383,13 +391,13 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 
 - [ ] Default branch and production branch are `main`; no branch without a purpose
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root, current, with the working agreement and the hooks table
-- [ ] The five hooks exist, are registered and fire
-- [ ] The documents exist and describe the product as it is today
+- [ ] The five hooks exist, are registered in `.claude/settings.json` and answer a piped sample event
+- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`
 - [ ] A new session could continue from `docs/HANDOVER.md` alone
-- [ ] Every open piece of work is a story with "Done when"
-- [ ] The Confluence page names the live version and what was and was not checked
+- [ ] Every open piece of work is a story with a "Done when" list
+- [ ] An overview page names the live version and what was and was not checked
 - [ ] A QA plan exists and has at least one recorded round
-- [ ] The check commands (lint, test, type check, build) exist and pass
+- [ ] The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push
 - [ ] No secret in the repository or its history; `.env.example` lists the names
 - [ ] Commits carry the owner's identity with a noreply address and no tool attribution
 - [ ] Identifiers of hosting, database, domain and tracker are recorded in `docs/DEVELOPMENT.md`

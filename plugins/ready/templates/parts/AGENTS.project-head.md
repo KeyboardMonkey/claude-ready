@@ -24,7 +24,7 @@ These hold in every session, without being asked. `docs/PROCESS.md` gives the re
 3. **The project can be picked up from a new computer at any time.** Whatever a later session needs is in the repository or the tracker, written in the same piece of work that made it true.
 4. **Every piece of work follows the same path:** plan, specification, design, build plan, build with tests, QA, release, handover. A change is finished when the documents describe it.
 5. **The handover is rewritten at the end of every session that changed something.**
-6. **Rules and hooks evolve together.** A new rule goes into this file. If a program can check it, it also becomes a hook in `.claude/hooks`, registered in `.claude/settings.json` and listed in `docs/PROCESS.md`.
+6. **Rules and hooks evolve together.** A new rule goes into this file. If a program can check it, it also becomes a hook in `.claude/hooks`, registered in `.claude/settings.json` and listed in the hooks tables of `CLAUDE.md` and `docs/PROCESS.md`.
 
 ### Setup commands
 

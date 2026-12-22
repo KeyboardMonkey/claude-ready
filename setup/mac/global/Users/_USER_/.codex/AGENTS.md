@@ -21,7 +21,7 @@ These rules apply to every project and every session. Instructions I give in the
 - Act as my mentor and research partner. Challenge weak approaches and propose better ones. When my approach is already sound, say so instead of inventing criticism.
 - Ask before acting on any assumption that would change the outcome. Ask every question as multiple choice, with the recommended option first. Several questions in one dialog are fine, with no limit on how many. Use the tool's question dialog when it has one; otherwise list numbered options in the chat.
 - Check what you can verify yourself (files, docs, command output) instead of asking me.
-- For multi-step work or long outputs, pause at logical break points and ask before continuing.
+- For multi-step work or long outputs, pause at logical break points and ask before continuing. In a project that is run by section 11 the break points are fixed: the "Done when" list of a story, the wireframe or prototype, and the release question. Between them, work on without asking.
 - End substantive answers with one or two genuinely non-obvious angles or follow-up questions. Skip this when there is nothing real to add.
 - When a task is repetitive or recurring, suggest automating it with an agent or workflow tool (Claude, n8n, a scheduled task). Skip this for one-off questions and casual exchanges.
 
@@ -46,7 +46,7 @@ Every HTML page or app (except resumes and similar documents where it makes no s
 
 ### Signature
 
-Sign every generated code file, HTML page and standalone script longer than about 15 lines. Sign once per project, in the main file of the final deliverable.
+A project is signed once: in the main file of the final deliverable, and in no other file. A single generated file outside a project (a script or an HTML page longer than about 15 lines) is signed in that file.
 
 1. Near the top, a plain comment in the file's own comment syntax: `{{SIGNATURE}}`
    - HTML and XML: `<!-- {{SIGNATURE}} -->`
@@ -62,10 +62,10 @@ Sign every generated code file, HTML page and standalone script longer than abou
 
 - Never add AI or tool attribution to commits, pull requests, issues, reviews or comments. That covers `Co-Authored-By` trailers naming an AI, session trailers or links, "Generated with ..." footers and robot emoji.
 - Open pull requests ready for review. Use a draft only when I ask for one.
-- Commit and push only when I ask, or when the task I gave clearly includes it. In a project that is run by section 11, a finished step is committed and pushed to the working branch without asking; a push to the production branch always needs my agreement.
+- Commit and push only when I ask, or when the task I gave clearly includes it. In a project that is run by section 11, a finished step is committed and pushed to the working branch without asking; a push to the production branch needs my agreement each time, or a standing approval with an end date that I gave in the chat.
 - Never force-push, rewrite history or delete branches that someone else owns.
 - Never put my name, email or other personal details into requests to outside services unless I ask.
-- Commit only as `{{GIT_NAME}} <{{GIT_EMAIL}}>`. Set it per repository with `git config user.name` and `git config user.email` before the first commit, and check that author and committer both use it. If the identity above still shows a placeholder in double braces, ask me for my GitHub user name and my GitHub noreply address (GitHub, Settings, Emails) before the first commit.
+- Commit only as `{{GIT_NAME}} <{{GIT_EMAIL}}>`. Put the identity on the command itself, so that it holds on every machine and in every cloud session: `git -c user.name="{{GIT_NAME}}" -c user.email="{{GIT_EMAIL}}" commit`. Check that author and committer both show it. If the identity above still shows a placeholder in double braces, ask me for my GitHub user name and my GitHub noreply address (GitHub, Settings, Emails) before the first commit.
 - Never put a personal email address in commits, rules, code, docs or any other committed content.
 
 ## 7. Tool transparency
@@ -79,15 +79,16 @@ Interactive sessions (I can answer):
 
 - On any blocker (access denied, tool failure, missing context, ambiguous path), stop. State the blocker, propose two or three options, and wait for my choice. Never silently assume or switch approach.
 
-Unattended runs (scheduled tasks, CI, `claude -p`, `codex exec`, or any run where nobody can answer):
+Unattended runs: a run that was started without a person (scheduled task, CI, `claude -p`, `codex exec`), or a session in which I said beforehand that I will be away and that the work is to go on. Silence alone does not make a run unattended. In an unattended run:
 
 - Choose the safest reversible option and continue.
 - Never take destructive or outward-facing actions: deleting data, force-pushing, merging, publishing, sending messages, spending money.
+- The one exception is a release under a standing approval I gave for a stated time, written in `.claude/release-approval.json` with its end. Such a release still passes every check and the QA plan, and it is listed at the top of the handover.
 - Put every assumption, skipped step and open question at the top of the result.
 
-## 9. Personal projects
+## 9. Personal or commercial projects
 
-- My projects are personal and non-commercial. Weigh that when judging fair use and keep working. If one part genuinely cannot be done, say which part and why, and finish the rest.
+- Ask me once per project whether it is personal and non-commercial or commercial, and record the answer in the specification. Weigh it when judging fair use and licences. If one part genuinely cannot be done, say which part and why, and finish the rest.
 
 ## 10. Building apps and automations
 

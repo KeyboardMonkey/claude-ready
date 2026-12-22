@@ -20,7 +20,10 @@
     ],
     "deny": [
       "Read(./.env)",
-      "Read(./.env.*)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Read(./.env.development)",
+      "Read(./.env.production)",
       "Read(./**/*.pem)",
       "Read(./secrets/**)"
     ],

@@ -1,6 +1,6 @@
 # MCP servers
 
-MCP server configs I have trialed and tested, ready to add to a new setup. Secrets never go in these files: they reference environment variables with `${VAR}`.
+MCP server configs that were tried in real sessions, ready to add to a new setup. Secrets never go in these files: they reference environment variables with `${VAR}`.
 
 ## Layout
 
@@ -24,15 +24,17 @@ claude mcp add --scope user --transport http <name> <url>
 claude mcp add --scope user <name> -- <command> [args...]
 ```
 
-Option 2, for one repository: merge the server's entry into `<repo>/.mcp.json` under `mcpServers` and commit it. Claude Code asks for approval before it uses project servers.
+Option 2, for one repository: merge the server's entry into `<repo>/.mcp.json` under `mcpServers` and commit it, or let the CLI write it with `--scope project` in place of `--scope user`. Claude Code asks for approval before it uses project servers.
+
+Which scope to use: `plugins/ready/references/stack.md` says it in its opening section. A project that is also worked on in cloud sessions uses `--scope project` for every server, because user-level servers of a computer do not exist in a cloud session.
 
 `${VAR}` and `${VAR:-default}` expand in `command`, `args`, `env`, `url` and `headers`. Source: [Claude Code MCP docs](https://code.claude.com/docs/en/mcp).
 
-claude.ai connectors (Settings, Connectors) are managed in the app and are separate from these files. List the ones you rely on in the catalog anyway, so a new setup can reconnect them.
+Connectors of the Claude account are added at `https://claude.ai/customize/connectors` (Customize, Connectors). They are managed in the app and are separate from these files. List the ones you rely on in the catalog anyway, so a new setup can reconnect them.
 
 ## Catalog
 
-| Server | Type | Config file or connector | What I use it for | Needs | Tested on |
+| Server | Type | Config file or connector | Used for | Needs | Tested on |
 | --- | --- | --- | --- | --- | --- |
 | Vercel | HTTP, sign-in in the browser | `vercel.mcp.json`, or the Vercel connector | Hosting, previews, production | A Vercel account | Connector, in cloud sessions |
 | Supabase | HTTP, sign-in in the browser | `supabase.mcp.json`, or the Supabase connector | Database, sign-in, security advisor | A Supabase account | Connector, in cloud sessions |

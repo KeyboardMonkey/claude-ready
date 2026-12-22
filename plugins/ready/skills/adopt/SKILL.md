@@ -38,7 +38,7 @@ Give the owner one table: line, state, evidence, what you propose. Then the orde
 
 On the go-ahead, on a working branch:
 
-1. Add what is missing from the templates. Fill the placeholders from what you read in step 1; write the documents so that they describe the product as it is, not as a template.
+1. Add what is missing from the templates. Fill the placeholders from what you read in step 1; write the documents so that they describe the product as it is, not as a template. When `AGENTS.md` is filled, remove the sentence that begins "Replace every `<...>` placeholder" from its first paragraph.
 2. Where a file exists already, merge: keep the project's own content, add the missing parts, show the difference.
 3. Test each hook by pipe before registering it.
 4. Open work that you found becomes stories.

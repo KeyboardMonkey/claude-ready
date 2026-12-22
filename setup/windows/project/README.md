@@ -44,7 +44,7 @@ These are the files to commit in any repository you open in cloud sessions on cl
 .\install.ps1 -Repo C:\path\to\your\repo
 ```
 
-The installer never overwrites a file that exists. It reports such files so that you can merge them by hand.
+The installer never overwrites a file that exists. It reports such files so that you can merge them by hand. `-Repo` is a named parameter: a bare path, or an argument the installer does not know, stops it before anything is changed.
 
 Then:
 

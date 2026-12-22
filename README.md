@@ -22,14 +22,16 @@ Pick the line that fits.
 /ready:build
 ```
 
-**I use Claude Code on the web, or the Claude apps.** Add the marketplace to your account (claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready`), start a new session and type `/ready:build`.
+**I use Claude Code on the web** (cloud sessions). Create an empty repository for the project first. Add the marketplace to your account (claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready`), start a new session on that repository and type `/ready:build`.
 
-**I use another assistant, or I do not want a plugin.** Say this to it:
+**I use the Claude apps as a chat, or another assistant, or I do not want a plugin.** Say this to it:
 
 ```
 Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.
 I want to set up a new project: <one sentence on what it is and for whom>.
 ```
+
+The assistant then reads the method as text. In the Claude apps you can also upload the skills from `plugins/ready/skills/` one by one, where the app offers that.
 
 **I want to read first.** Open [`guide/index.html`](./guide/index.html) in a browser: the whole method in tabs, with every command and prompt ready to copy. The same content as one Markdown file is [`docs/PLAYBOOK.md`](./docs/PLAYBOOK.md).
 
@@ -104,11 +106,11 @@ Project hooks (Node, the same files on every system):
 | `check-text.mjs` | PostToolUse | Reports a house-style violation in the file that was just written |
 | `stop-check.mjs` | Stop | Says once when work is uncommitted or unpushed |
 
-The em dash rule is the house style of this kit. Change the list at the top of `check-text.mjs` to make it yours.
+The em dash rule is the house style of this kit. To change it, change the list at the top of the project's `check-text.mjs`, and on a computer with the user-level files also remove `block-em-dash` from `~/.claude/settings.json` (or set `CLAUDE_ALLOW_EM_DASH=1`). The user-level hook blocks before the write; the project hook reports after it.
 
 ## Your identity, not someone else's
 
-The rules contain placeholders for the commit identity and the signature: `{{GIT_NAME}}`, `{{GIT_EMAIL}}`, `{{SIGNATURE}}`, `{{SIGNATURE_B64}}`. The installers and `/ready:build` ask for your values and fill them in. A placeholder that is left tells the agent to ask you.
+The rules contain placeholders for the commit identity and the signature: `{{GIT_NAME}}`, `{{GIT_EMAIL}}`, `{{SIGNATURE}}`, `{{SIGNATURE_B64}}`. The global installers and `/ready:build` ask for your values and fill them in. The project installers copy the files as they are. A placeholder that is left tells the agent to ask you. A signature given as an empty text records that you want none.
 
 ## Keeping the copies in sync
 
@@ -133,10 +135,16 @@ setup/tests/hooks.test.sh setup/linux/global/home/_USER_/.claude/hooks
 ```
 
 ```bash
+node --test setup/tests/installers.test.mjs
+```
+
+```bash
 claude plugin validate ./plugins/ready
 ```
 
 - Project hooks: 12 tests, run with Node 22 on Linux. All pass.
 - User-level Bash hooks: 50 cases, each run with jq and with python3 only. All pass.
+- Bash installers: 24 tests, 12 for the Linux files and 12 for the macOS files, run against temporary home folders and repositories on Linux. All pass. They cover the dry run, a fresh install, an existing `settings.json` and `CLAUDE.md`, and unknown options.
 - User-level PowerShell hooks: the same 50 cases passed under PowerShell 7 on Linux at an earlier date. They, `install.ps1` and the project hooks have not been run on Windows itself; run the dry run first and check `/hooks` after installing.
+- PowerShell installers: changed on 22 December 2026 and not run since, on any system. They have no test.
 - The project hooks' exec form was proven to fire in a live Claude Code session on Linux.

@@ -44,7 +44,7 @@ These are the files to commit in any repository you open in cloud sessions on cl
 ./install.sh /path/to/your/repo
 ```
 
-The installer never overwrites a file that exists. It reports such files so that you can merge them by hand.
+The installer never overwrites a file that exists. It reports such files so that you can merge them by hand. `--dry-run` may stand before or after the path. Any other option stops the installer with status 2 before anything is changed.
 
 Then:
 

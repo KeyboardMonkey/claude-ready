@@ -26,7 +26,9 @@ claude plugin marketplace add KeyboardMonkey/claude-ready
 claude plugin install ready@claude-ready
 ```
 
-For cloud sessions and chat, add the marketplace to your Claude account: claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready`.
+For cloud sessions (Claude Code on the web), add the marketplace to your Claude account: claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready`. Create an empty repository for the project first and start the session on it.
+
+The kit does not rely on the plugin reaching a chat in the Claude apps. There, tell the assistant to read `BOOTSTRAP.md` of the claude-ready repository and follow it; where the app offers it, the skills can also be uploaded one by one.
 
 ## Commands
 
