@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<!-- Syed Ishaq B. | ishaqzafar.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-ready: the guide</title>
+<meta name="description" content="How to run a software project with Claude Code or another coding agent, from the first idea to a release and the next session.">
+<script>
+(function () {
+  var theme = "light";
+  try { if (localStorage.getItem("claude-ready-theme") === "dark") theme = "dark"; } catch (e) {}
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.className = "js";
+})();
+</script>
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --text: #1d2729;
+  --muted: #4d5b5e;
+  --accent: #0f5c61;
+  --accent-soft: #e2eeed;
+  --border: #d9d4c9;
+  --code-bg: #f1eee8;
+  --code-text: #1d2729;
+  --track: #e9e4da;
+  --track-border: #c9c3b6;
+  --thumb: #0f5c61;
+  --thumb-icon: #ffffff;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+[data-theme="dark"] {
+  --bg: #111718;
+  --surface: #182022;
+  --text: #e5eae9;
+  --muted: #aab7b6;
+  --accent: #74c9c6;
+  --accent-soft: #1b2d2e;
+  --border: #2f3c3e;
+  --code-bg: #1a2325;
+  --code-text: #e2e8e7;
+  --track: #05090a;
+  --track-border: #3a4749;
+  --thumb: #e5eae9;
+  --thumb-icon: #111718;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.7; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.top { max-width: 84rem; margin: 0 auto; padding: 2.25rem 5.5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+.kicker { margin: 0 0 0.25rem; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; }
+.lede { margin: 0.5rem 0 0; max-width: 78ch; color: var(--muted); }
+.layout { max-width: 84rem; margin: 0 auto; padding: 0 1.5rem 4rem; display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 3rem; }
+.tabs-wrap { padding-top: 1.75rem; }
+[role="tablist"] { display: flex; flex-direction: column; gap: 0.125rem; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 0.25rem; }
+[role="tab"] { font: inherit; font-size: 0.9375rem; line-height: 1.35; text-align: left; color: var(--text); background: transparent; border: 0; border-left: 3px solid transparent; border-radius: 0 4px 4px 0; padding: 0.5rem 0.75rem; min-height: 2.25rem; cursor: pointer; display: flex; gap: 0.6rem; align-items: baseline; }
+[role="tab"] .n { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); min-width: 1.4em; text-align: right; }
+[role="tab"]:hover { background: var(--accent-soft); }
+[role="tab"][aria-selected="true"] { background: var(--accent-soft); border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
+[role="tab"][aria-selected="true"] .n { color: var(--accent); }
+main { min-width: 0; padding-top: 1.75rem; }
+[role="tabpanel"] { max-width: 62rem; }
+.js [role="tabpanel"][hidden] { display: none; }
+h2 { font-size: 1.625rem; line-height: 1.25; margin: 0 0 0.75rem; font-weight: 650; letter-spacing: -0.01em; }
+h2 .n { display: block; font-family: var(--mono); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.25rem; }
+h3 { font-size: 1.1875rem; line-height: 1.3; margin: 2.5rem 0 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-weight: 650; }
+h4 { font-size: 1rem; margin: 1.5rem 0 0.25rem; font-weight: 650; }
+p, ul, ol, dl { max-width: 78ch; margin: 0.75rem 0; overflow-wrap: anywhere; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+li > ul, li > ol { margin: 0.3rem 0; }
+.intro { font-size: 1.125rem; color: var(--muted); }
+dt { font-weight: 650; margin-top: 0.6rem; }
+dd { margin: 0 0 0 1.4rem; }
+code { font-family: var(--mono); font-size: 0.875em; background: var(--code-bg); color: var(--code-text); padding: 0.1em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
+.tw { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.9375rem; line-height: 1.55; }
+table.wide { min-width: 52rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); }
+tr:last-child > td { border-bottom: 0; }
+thead th { font-size: 0.8125rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); font-weight: 650; background: var(--bg); }
+tbody th { font-weight: 650; white-space: nowrap; }
+.cb { margin: 1rem 0; border: 1px solid var(--border); border-radius: 6px; background: var(--code-bg); max-width: 62rem; overflow: hidden; }
+.cb-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.3rem 0.4rem 0.3rem 0.8rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.cb-label { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.copy-btn { font: inherit; font-size: 0.8125rem; line-height: 1; color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; min-width: 4.5rem; min-height: 1.75rem; padding: 0.3rem 0.7rem; cursor: pointer; }
+.copy-btn:hover { border-color: var(--accent); }
+.copy-btn.done { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+pre { margin: 0; padding: 0.8rem 0.9rem; overflow-x: auto; font-family: var(--mono); font-size: 0.8438rem; line-height: 1.6; color: var(--code-text); white-space: pre; tab-size: 2; }
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.note { margin: 1.25rem 0; padding: 0.75rem 1rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; max-width: 78ch; }
+.note p { margin: 0.35rem 0; }
+.note-h { font-size: 0.8125rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); font-weight: 650; }
+.read-on { color: var(--muted); font-size: 0.9375rem; }
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { margin: 0; border-bottom: 1px solid var(--border); }
+.checklist li:last-child { border-bottom: 0; }
+.checklist label { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.5rem 0.8rem; min-height: 2.25rem; cursor: pointer; }
+.checklist input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.3rem 0 0; accent-color: var(--accent); }
+.checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+.cl { margin: 1rem 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); max-width: 62rem; overflow: hidden; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.pager a { display: inline-block; padding: 0.4rem 0; min-height: 1.75rem; font-size: 0.9375rem; }
+.foot { max-width: 84rem; margin: 0 auto; padding: 1.25rem 1.5rem 2.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.toggle { position: fixed; top: 0.75rem; right: 0.75rem; z-index: 30; width: 3.5rem; height: 1.875rem; padding: 0; border: 1px solid var(--track-border); border-radius: 999px; background: var(--track); cursor: pointer; box-shadow: 0 0 0 0.375rem var(--bg); }
+.toggle .thumb { position: absolute; top: 0.125rem; left: 0.125rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--thumb); color: var(--thumb-icon); display: flex; align-items: center; justify-content: center; transition: transform 0.18s ease; }
+.toggle svg { width: 0.9375rem; height: 0.9375rem; display: block; }
+.toggle .moon { display: none; }
+[data-theme="dark"] .toggle .thumb { transform: translateX(1.625rem); }
+[data-theme="dark"] .toggle .sun { display: none; }
+[data-theme="dark"] .toggle .moon { display: block; }
+@media (prefers-reduced-motion: reduce) { .toggle .thumb { transition: none; } }
+@media (max-width: 60rem) {
+  body { font-size: 1rem; }
+  .top { padding: 1.5rem 4.75rem 1rem 1rem; }
+  h1 { font-size: 1.5rem; }
+  .layout { display: block; padding: 0 1rem 3rem; }
+  .tabs-wrap { padding-top: 0.75rem; margin: 0 -1rem; border-bottom: 1px solid var(--border); position: relative; }
+  .tabs-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 1px; width: 2.5rem; pointer-events: none; background: linear-gradient(to right, transparent, var(--bg)); }
+  [role="tablist"] { flex-direction: row; position: static; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 0.25rem 2.75rem 0.5rem 1rem; gap: 0.25rem; scrollbar-width: thin; }
+  [role="tab"] { flex: none; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; border-radius: 4px 4px 0 0; padding: 0.45rem 0.7rem; }
+  [role="tab"][aria-selected="true"] { border-bottom-color: var(--accent); }
+  main { padding-top: 1.25rem; }
+  h2 { font-size: 1.375rem; }
+}
+@media print {
+  .tabs-wrap, .toggle, .copy-btn, .pager { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .top { padding: 0 0 1rem; }
+  [role="tabpanel"], .js [role="tabpanel"][hidden] { display: block !important; max-width: none; break-before: page; }
+  [role="tabpanel"]:first-of-type { break-before: auto; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .tw, pre { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { min-width: 0 !important; }
+  .cb, .tw, .cl, .note { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<button class="toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+  <span class="thumb" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a.7.7 0 0 0-.9-.9 9.9 9.9 0 1 0 12.6 12.6.7.7 0 0 0-.9-.9z"/></svg>
+  </span>
+</button>
+
+<header class="top">
+  <p class="kicker">Handbook</p>
+  <h1>claude-ready: the guide</h1>
+  <p class="lede">How to run a software project with Claude Code or another coding agent, from the first idea to a release and on to the next session.</p>
+</header>
+
+<div class="layout">
+<nav class="tabs-wrap" aria-label="Sections of the guide">
+  <div role="tablist" aria-label="Sections of the guide" aria-orientation="vertical" id="tabs">
+    <button role="tab" type="button" id="tab-start" aria-controls="panel-start" data-key="start"><span class="n">1</span>Start here</button>
+    <button role="tab" type="button" id="tab-planning" aria-controls="panel-planning" data-key="planning"><span class="n">2</span>Ideation and planning</button>
+    <button role="tab" type="button" id="tab-management" aria-controls="panel-management" data-key="management"><span class="n">3</span>Project management</button>
+    <button role="tab" type="button" id="tab-design" aria-controls="panel-design" data-key="design"><span class="n">4</span>Design</button>
+    <button role="tab" type="button" id="tab-prototyping" aria-controls="panel-prototyping" data-key="prototyping"><span class="n">5</span>Evolutionary prototyping</button>
+    <button role="tab" type="button" id="tab-development" aria-controls="panel-development" data-key="development"><span class="n">6</span>Development</button>
+    <button role="tab" type="button" id="tab-feedback" aria-controls="panel-feedback" data-key="feedback"><span class="n">7</span>Feedback intake</button>
+    <button role="tab" type="button" id="tab-qa" aria-controls="panel-qa" data-key="qa"><span class="n">8</span>Testing and QA</button>
+    <button role="tab" type="button" id="tab-deployment" aria-controls="panel-deployment" data-key="deployment"><span class="n">9</span>Deployment</button>
+    <button role="tab" type="button" id="tab-cleanup" aria-controls="panel-cleanup" data-key="cleanup"><span class="n">10</span>Clean-up</button>
+    <button role="tab" type="button" id="tab-documentation" aria-controls="panel-documentation" data-key="documentation"><span class="n">11</span>Documentation</button>
+    <button role="tab" type="button" id="tab-setup" aria-controls="panel-setup" data-key="setup"><span class="n">12</span>Setup by environment</button>
+    <button role="tab" type="button" id="tab-prompts" aria-controls="panel-prompts" data-key="prompts"><span class="n">13</span>Prompts and checklists</button>
+    <button role="tab" type="button" id="tab-lessons" aria-controls="panel-lessons" data-key="lessons"><span class="n">14</span>Lessons</button>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ===================================================================== 1 -->
+<section role="tabpanel" id="panel-start" aria-labelledby="tab-start" tabindex="0">
+<h2><span class="n">Section 1</span>Start here</h2>
+<p class="intro">This guide describes one way to run a software project with a coding agent. It covers the path from the first idea to a release, and how the next session picks the work up again.</p>
+<p>The method was written from a real project: a learning app built over several weeks in cloud sessions. It holds what worked there, including the mistakes. This guide calls it the first project. Where the guide names a file, a command or a setting, that is the default. A project may differ when it says why in its own <code>AGENTS.md</code>.</p>
+<p>Three words are used throughout:</p>
+<dl>
+  <dt>Owner</dt><dd>The person the project belongs to. The owner makes the decisions.</dd>
+  <dt>Session</dt><dd>One run of the agent, in the cloud or on a computer. Its conversation is gone when it ends.</dd>
+  <dt>Sprint</dt><dd>One coherent piece of work that ends with a release.</dd>
+</dl>
+<h3>The eight principles</h3>
+<ol>
+  <li><strong>The repository is the memory.</strong> A session's conversation is gone when the session ends. What a later session needs is written into the repository or the tracker, in the same piece of work that made it true.</li>
+  <li><strong>Local and GitHub hold the same thing.</strong> Commit and push when a step is finished and before a session ends. A cloud session's copy disappears. An unpushed commit does not exist for anyone else.</li>
+  <li><strong>Anyone with the owner's Claude account can continue from a new computer.</strong> Nothing that is needed lives on one machine only.</li>
+  <li><strong>The tracker says what is open, the repository says what is true.</strong> Jira describes work to do and when it is done. The documents in the repository describe the product as it is.</li>
+  <li><strong>A release is the owner's decision.</strong> Everything up to the release is prepared without asking. The push that changes the live site is agreed first, every time.</li>
+  <li><strong>Say what was checked and what was not.</strong> A passing script proves what it tests and nothing else. Every report names the gaps.</li>
+  <li><strong>Nothing is deleted without asking.</strong> Files, branches, tags, database rows, deployments, pages.</li>
+  <li><strong>A rule that a program can check becomes a hook or a test.</strong> Rules that depend on someone remembering them get broken.</li>
+</ol>
+<h3>Who does what</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th></th><th>The owner</th><th>A Claude session</th></tr></thead>
+<tbody>
+<tr><th>Decisions</th><td>Makes them. Each is recorded as "Owner decision" in the specification and in the decision log.</td><td>Prepares them: options, a recommendation, the consequences. Asks each question as a choice between named options.</td></tr>
+<tr><th>Building</th><td>Reviews what matters to them.</td><td>Plans, builds, tests, documents, commits, pushes to the working branch.</td></tr>
+<tr><th>Releasing</th><td>Agrees to each release.</td><td>Prepares it, asks, pushes, checks the deployment and the live site.</td></tr>
+<tr><th>Deleting</th><td>Agrees to each deletion, or does it.</td><td>Asks first. Reports at once if something was removed or overwritten by mistake.</td></tr>
+<tr><th>What only the owner can reach</th><td>Repository settings, default branch, tags and branch deletion on GitHub. The production branch on the hosting. Devices, mailboxes, legal texts.</td><td>Writes the exact clicks into the handover and the story. Does not look for a way around.</td></tr>
+<tr><th>What only a person can judge</th><td>Speed on a real device, a real screen reader, professional sign-off of content.</td><td>Says so in the QA record and opens a story for it.</td></tr>
+</tbody></table></div>
+<h3>Three ways to use it</h3>
+<p class="read-on">The commands and addresses in this guide were checked against the vendors' pages. Read from the documentation on 22 December 2026. Vendors change them, so look at the cited page when a command fails.</p>
+<h4>1. With the plugin, in Claude Code</h4>
+<p>The plugin is named <code>ready</code>. It lives in the marketplace <code>claude-ready</code>. Type these two lines inside a Claude Code session:</p>
+<div class="cb" data-l="Claude Code"><pre>/plugin marketplace add KeyboardMonkey/claude-ready
+/plugin install ready@claude-ready</pre></div>
+<p>The same from a shell:</p>
+<div class="cb" data-l="Terminal"><pre>claude plugin marketplace add KeyboardMonkey/claude-ready
+claude plugin install ready@claude-ready</pre></div>
+<p>Then start a new project:</p>
+<div class="cb" data-l="Claude Code"><pre>/ready:build</pre></div>
+<div class="tw"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/ready:build</code></td><td>Starts a new project: preflight, intake, tracker, repository, rules, hooks and documents, a wireframe before any code, the first sprint.</td></tr>
+<tr><td><code>/ready:doctor</code></td><td>Checks that the session has every tool, connector, rule and hook the method uses, and says how to set up what is missing.</td></tr>
+<tr><td><code>/ready:adopt</code></td><td>Audits an existing repository against the checklist, reports, waits for the go-ahead, then brings it into line.</td></tr>
+<tr><td><code>/ready:resume</code></td><td>Starts a session on an existing project: reads the handover, compares it with reality, says what comes next.</td></tr>
+<tr><td><code>/ready:sprint</code></td><td>Takes one piece of work from plan to handover along the fixed path.</td></tr>
+<tr><td><code>/ready:qa</code></td><td>Runs a quality assurance round and records it.</td></tr>
+<tr><td><code>/ready:release</code></td><td>Asks the owner, brings <code>main</code> forward, checks the deployment and the live site, records the release.</td></tr>
+<tr><td><code>/ready:handover</code></td><td>Ends a session so that the next one can continue on any computer.</td></tr>
+<tr><td><code>/ready:feedback</code></td><td>Turns a bug report, a screenshot or an idea into a story and checked work.</td></tr>
+</tbody></table></div>
+<h4>2. On claude.ai, for cloud sessions and chat</h4>
+<p>Open claude.ai and go to Customize, Plugins, Add, Add marketplace. Enter:</p>
+<div class="cb" data-l="Marketplace"><pre>KeyboardMonkey/claude-ready</pre></div>
+<p>Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, its hooks and its rules. For that reason <code>/ready:build</code> copies six skills into each project. Inside the project they are typed without a prefix:</p>
+<div class="cb" data-l="Skills inside a project"><pre>/resume
+/sprint
+/qa
+/release
+/handover
+/feedback</pre></div>
+<h4>3. Without any plugin, with any assistant</h4>
+<p>This works in Claude, in ChatGPT and in other assistants that can read a web page. Tell the assistant:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.</pre></div>
+<h3>A project from idea to release</h3>
+<p>This is the order <code>/ready:build</code> works in. Each step has its own section in this guide.</p>
+<ol>
+  <li><strong>Preflight.</strong> The doctor checks tools, connectors, rules and hooks. Nothing is created before it is settled. See <a href="#setup">Setup by environment</a>.</li>
+  <li><strong>Who the owner is.</strong> The commit identity, an optional signature, the user-level rules.</li>
+  <li><strong>Intake.</strong> At least ten questions, each a choice between named options. See <a href="#planning">Ideation and planning</a>.</li>
+  <li><strong>Tracker and overview page.</strong> One epic, the first stories, one page. See <a href="#management">Project management</a>.</li>
+  <li><strong>Repository.</strong> The first commit on <code>main</code>, with rules, settings, hooks, skills and documents. See <a href="#development">Development</a>.</li>
+  <li><strong>Show before building.</strong> A journey flowchart, an architecture diagram, a clickable wireframe. See <a href="#design">Design</a> and <a href="#prototyping">Evolutionary prototyping</a>.</li>
+  <li><strong>Hosting, data, domain.</strong> See <a href="#deployment">Deployment</a>.</li>
+  <li><strong>First sprint.</strong> Build with tests, QA, a release the owner agreed to. See <a href="#qa">Testing and QA</a>.</li>
+  <li><strong>Handover.</strong> The state is written down for the next session. See <a href="#documentation">Documentation</a>.</li>
+</ol>
+<h3>What is in the repository</h3>
+<div class="cb" data-l="File tree"><pre>claude-ready/
+├── BOOTSTRAP.md            instructions for any assistant that was pointed at the repository
+├── guide/index.html        this guide
+├── plugins/ready/          the plugin: skills, references, templates
+├── setup/
+│   ├── linux/
+│   │   ├── global/         mirrors the home folder; install.sh
+│   │   └── project/_REPO_/ mirrors a repository
+│   ├── mac/                the same layout for macOS
+│   ├── windows/            the same layout for Windows; install.ps1
+│   └── web/instructions.md pasted into a chat assistant's instruction field
+└── ...</pre></div>
+<p>Every section of this guide can be read alone. A reader who is new to all of it reads this section, then <a href="#setup">Setup by environment</a>, then <a href="#prompts">Prompts and checklists</a>.</p>
+</section>
+
+<!-- ===================================================================== 2 -->
+<section role="tabpanel" id="panel-planning" aria-labelledby="tab-planning" tabindex="0">
+<h2><span class="n">Section 2</span>Ideation and planning</h2>
+<p class="intro">Clarify before anything is created. The intake is a conversation with the owner. Its answers become the specification, the overview page, the first stories and the build plan.</p>
+<h3>The intake questions</h3>
+<p>The session asks at least ten questions. Each is a choice between named options, with the recommended one first. The session does not assume an answer. If the owner says "you decide", the session decides, says what it chose and why, and records it as its own choice.</p>
+<ol>
+  <li>What is it, for whom, and what is the one thing it must do well?</li>
+  <li>Which core jobs does a user come to do?</li>
+  <li>What does success look like, in something that can be checked?</li>
+  <li>What is the smallest version worth releasing?</li>
+  <li>What is out of scope?</li>
+  <li>Which data does it store, and whose? This decides the database region, the access rules and the legal pages.</li>
+  <li>Which other services does it integrate with?</li>
+  <li>Where does it run, and under which address? Default: Vercel for a web app, Supabase for data in the region the data must stay in, a subdomain of the owner's domain through a CNAME at Cloudflare.</li>
+  <li>Sign-in and security: who may see what?</li>
+  <li>Limits: budget, time, things that must not happen.</li>
+  <li>Private or public repository? Default: private.</li>
+  <li>The short name. It becomes the repository name, the tracker label <code>app-&lt;name&gt;</code>, the story prefix and the title of the overview page.</li>
+</ol>
+<p>Three more questions follow the list:</p>
+<ul>
+  <li>Which existing apps feel the way this one should, and what does the owner like about each?</li>
+  <li>Which guardrails should be enforced beyond the five standard hooks? Several can be picked.</li>
+  <li>Which skills and plugins should this project's sessions use? The session lists the relevant ones that are available first.</li>
+</ul>
+<p>A copy of the questions, for an assistant that has no plugin:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">Before you create anything for my new project, run an intake with me.
+Ask at least ten questions, each as a choice between named options with the option you recommend first. Do not assume an answer. If I say "you decide", decide, tell me what you chose and why, and record it as your choice.
+
+Cover:
+1. What it is, for whom, and the one thing it must do well.
+2. The core jobs a user comes to do.
+3. What success looks like, in something that can be checked.
+4. The smallest version worth releasing.
+5. What is out of scope.
+6. Which data it stores and whose.
+7. Integrations with other services.
+8. Where it runs and under which address.
+9. Sign-in and security: who may see what.
+10. Limits: budget, time, things that must not happen.
+11. Private or public repository.
+12. The short name for the repository, the tracker label and the story prefix.
+
+Then ask: which existing apps feel the way this one should and what I like about each; which guardrails to enforce as hooks or rules; which skills and plugins to use in this project's sessions.
+
+Write the answers into docs/spec/spec.md (what and why), docs/spec/design.md (experience and architecture) and docs/spec/build-plan.md (milestones, the smallest releasable version first).</pre></div>
+<h3>Where the answers go</h3>
+<div class="tw"><table>
+<thead><tr><th>File</th><th>What it takes from the intake</th></tr></thead>
+<tbody>
+<tr><td><code>docs/spec/spec.md</code></td><td>What the product must do, for whom, and what it will not do. Numbered requirements. Owner decisions with their date.</td></tr>
+<tr><td><code>docs/spec/design.md</code></td><td>The experience, the architecture, the choices and their reasons, the guardrails.</td></tr>
+<tr><td><code>docs/spec/build-plan.md</code></td><td>The milestones, the smallest releasable version first.</td></tr>
+</tbody></table></div>
+<p>The specification has seven parts. Requirements are numbered and never renumbered. An owner decision is marked as one, with its date.</p>
+<div class="cb" data-l="docs/spec/spec.md"><pre># &lt;Project&gt;: specification
+
+## 1. Purpose
+&lt;Two or three sentences: what it is, for whom, the one thing it must do well.&gt;
+
+## 2. Users and their jobs
+| Who | What they come to do | On what |
+| --- | --- | --- |
+| &lt;User&gt; | &lt;Job&gt; | &lt;Phone, computer&gt; |
+
+## 3. Requirements
+| # | Requirement | Since | Status |
+| --- | --- | --- | --- |
+| 1 | &lt;The product ... A sentence that can be checked.&gt; | &lt;version&gt; | &lt;built, planned&gt; |
+
+## 4. Out of scope
+- &lt;What it will not do, and why.&gt;
+
+## 5. Data
+| Data | Whose | Where it is stored | Who can read it |
+| --- | --- | --- | --- |
+| &lt;What&gt; | &lt;Whose&gt; | &lt;Browser, database and region&gt; | &lt;Who&gt; |
+
+## 6. Owner decisions
+| Date | Decision |
+| --- | --- |
+| &lt;date&gt; | &lt;What was decided, and between which options.&gt; |
+
+## 7. Backlog
+Ideas and later versions, each with its story key. Nothing here is promised.</pre></div>
+<h3>The overview page</h3>
+<p>One page per project, in the Confluence space the owner uses for project ideas. It is the overview for a reader outside the repository.</p>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td>Page properties</td><td>Status, For, Priority, Type, Effort, Data, Jira epic, Repository, Live address</td></tr>
+<tr><td>Summary panel</td><td>Two or three sentences on what it is</td></tr>
+<tr><td>Problem and audience</td><td>Why it exists, who uses it, on what</td></tr>
+<tr><td>What is built</td><td>One list per released version</td></tr>
+<tr><td>Out of scope</td><td>What it will not do</td></tr>
+<tr><td>Data and security</td><td>What is stored where, who can read it, what is public by design</td></tr>
+<tr><td>Stack and dependencies</td><td>One table</td></tr>
+<tr><td>Where it stands</td><td>Date, live version, what was checked, what was not checked, how to roll back</td></tr>
+<tr><td>Jira</td><td>Table of the stories in working order, each marked "Ready for an agent?", "Needs spec" or "You"</td></tr>
+<tr><td>Build</td><td>The kickoff prompt for a new session, in a code block</td></tr>
+<tr><td>Decision log</td><td>One decided item per line, with the date</td></tr>
+</tbody></table></div>
+<p>When the project goes live, it is added to the owner's list of live apps, if they keep one. Nothing secret goes onto the page.</p>
+<h3>The epic and the stories</h3>
+<p>There is one Jira project for all apps and one epic per app. The stories sit under the epic.</p>
+<ul>
+  <li><strong>Summary:</strong> <code>&lt;PREFIX&gt; &lt;n&gt; · &lt;Title&gt;</code>, numbered in the order the stories were found.</li>
+  <li><strong>Labels:</strong> <code>app-&lt;name&gt;</code>, one of <code>area-app</code>, <code>area-setup</code>, <code>area-deploy</code>, and <code>agent-ready</code> or <code>needs-spec</code> where it applies.</li>
+  <li><strong>Description:</strong> Markdown with why, what, and a list headed <strong>Done when</strong>. A story without that list is not ready.</li>
+  <li><code>needs-spec</code> means the owner has to decide or describe something first. <code>agent-ready</code> means a session can start at once.</li>
+</ul>
+<div class="cb" data-l="Story template"><pre>Summary: &lt;PREFIX&gt; &lt;n&gt; · &lt;Title&gt;
+Labels:  app-&lt;name&gt;, area-app | area-setup | area-deploy, agent-ready | needs-spec
+
+## Why
+&lt;The reason this work exists.&gt;
+
+## What
+&lt;What will be different when it is finished.&gt;
+
+## Done when
+- &lt;A line that can be shown to be true.&gt;
+- &lt;Another line.&gt;</pre></div>
+<p>A story is closed only when every line of its "Done when" is true. The closing comment says how each line was shown.</p>
+<div class="note"><p class="note-h">Without a tracker</p><p>The file <code>docs/BACKLOG.md</code> holds the same stories with the same "Done when" lists, and the overview lives in the README. The method works. The owner loses the view outside the repository. The session says that this is the fallback and does not pretend the service exists.</p></div>
+<h3>The build plan and its milestones</h3>
+<p>Milestones are listed in the order they are built, the smallest version worth releasing first. Each milestone ends with something the owner can look at.</p>
+<div class="cb" data-l="docs/spec/build-plan.md"><pre>| # | Milestone | What the owner can see | Stories | Status |
+| --- | --- | --- | --- | --- |
+| 0 | Skeleton | Repository, hosting and database exist; an empty page is live on the preview address | &lt;keys&gt; | &lt;open, done&gt; |
+| 1 | Wireframe | A clickable low-fidelity wireframe of the main screens | &lt;keys&gt; | |
+| 2 | First version | The one thing it must do well, end to end | &lt;keys&gt; | |
+| 3 | Prototype of the next step | A high-fidelity prototype before advanced features | &lt;keys&gt; | |</pre></div>
+<p>One sprint is worked per milestone. The owner's feedback on what they see decides the next milestone. The plan is changed in this file when it changes.</p>
+<h3>From plan to first sprint</h3>
+<p>The first sprint covers the smallest version worth releasing. The session writes the specification and the design for that version, then follows the eight steps of a sprint, which are listed in <a href="#management">Project management</a>.</p>
+</section>
+
+<!-- ===================================================================== 3 -->
+<section role="tabpanel" id="panel-management" aria-labelledby="tab-management" tabindex="0">
+<h2><span class="n">Section 3</span>Project management</h2>
+<p class="intro">The tracker says what is open. The repository says what is true. Four fixed exchanges, called handshakes, keep the two in step when work changes hands.</p>
+<h3>Tracker conventions</h3>
+<ul>
+  <li>One Jira project holds all apps. Each app has one epic. Stories sit under it.</li>
+  <li>A story's summary is <code>&lt;PREFIX&gt; &lt;n&gt; · &lt;Title&gt;</code>. Its labels are <code>app-&lt;name&gt;</code>, one area label and <code>agent-ready</code> or <code>needs-spec</code>.</li>
+  <li>Every story has a list headed "Done when". A story without it is not ready.</li>
+  <li>A story is closed only when every line of its "Done when" is true, and the closing comment says how each was shown.</li>
+  <li>A story is never closed for the owner. Work that only the owner can do stays open.</li>
+  <li>Nothing secret goes into Jira or Confluence.</li>
+</ul>
+<h3>A sprint</h3>
+<p>Every piece of work follows the same path. No step is skipped. For a small change a step can be one paragraph.</p>
+<div class="tw"><table>
+<thead><tr><th>Step</th><th>What happens</th><th>Written down in</th></tr></thead>
+<tbody>
+<tr><td>1. Plan</td><td>Pick stories from the epic. Each has a "Done when" list. If one is missing, the session writes it and the owner confirms it. The story is marked as started.</td><td>Jira</td></tr>
+<tr><td>2. Specify</td><td>Add or change the numbered requirement. Mark the owner's decisions with their date.</td><td><code>docs/spec/spec.md</code></td></tr>
+<tr><td>3. Design</td><td>Say how it will be built and what it touches, before building. For anything a user sees, show a wireframe or a prototype first and wait for the owner's feedback.</td><td><code>docs/spec/design.md</code></td></tr>
+<tr><td>4. Build plan</td><td>Steps that can each be checked, and how each is checked.</td><td>The story, <code>docs/spec/build-plan.md</code></td></tr>
+<tr><td>5. Build</td><td>Small commits on the working branch, each passing the checks. Tests are written with the change.</td><td>Git</td></tr>
+<tr><td>6. Check</td><td>The QA plan, in full for a release. Findings are fixed or become stories.</td><td><code>docs/QA.md</code></td></tr>
+<tr><td>7. Release</td><td>With the owner's agreement: bring <code>main</code> forward, check the deployment, check the live site.</td><td><code>docs/DEVELOPMENT.md</code>, releases table</td></tr>
+<tr><td>8. Hand over</td><td>Handover, stories, overview page.</td><td><code>docs/HANDOVER.md</code>, Jira, Confluence</td></tr>
+</tbody></table></div>
+<p><strong>Done means:</strong> the checks pass. What is visible was looked at. The specification and the design describe the product as it now is. The work is committed and pushed. Story, handover and overview page are current. The report says what was checked and what was not.</p>
+<h3>The working agreement</h3>
+<p>Six points hold in every session, without being asked. They are written into the project's <code>AGENTS.md</code>.</p>
+<div class="cb" data-l="AGENTS.md, working agreement"><pre class="wrap">### Working agreement
+
+These hold in every session, without being asked. `docs/PROCESS.md` gives the reasons.
+
+1. **Local and remote stay the same.** Commit and push when a step is finished and before ending a session. An unpushed commit in a cloud session is lost.
+2. **The tracker and the overview page stay current.** Work that is found becomes a story. A story that is started, finished or changed is updated when that happens. After a release the overview page gets the new status and decisions.
+3. **The project can be picked up from a new computer at any time.** Whatever a later session needs is in the repository or the tracker, written in the same piece of work that made it true.
+4. **Every piece of work follows the same path:** plan, specification, design, build plan, build with tests, QA, release, handover. A change is finished when the documents describe it.
+5. **The handover is rewritten at the end of every session that changed something.**
+6. **Rules and hooks evolve together.** A new rule goes into this file. If a program can check it, it also becomes a hook in `.claude/hooks`, registered in `.claude/settings.json` and listed in `docs/PROCESS.md`.</pre></div>
+<h3>The four handshakes</h3>
+<p>A handshake is the fixed exchange at a point where work changes hands.</p>
+<h4>1. Start of a session</h4>
+<ol>
+  <li>The session-start hook prints branch, last commit and open changes.</li>
+  <li>The session reads <code>CLAUDE.md</code>, then <code>docs/HANDOVER.md</code>.</li>
+  <li>It compares them with reality. Is the working tree clean? Does the local branch match GitHub? Is the live version the one the handover names?</li>
+  <li>It checks that the connectors the work needs are there: tracker, hosting, database. If one is missing, it says so before starting.</li>
+  <li>It reads the story that is to be worked on and its "Done when" list.</li>
+  <li>It tells the owner in a few lines where the project stands, what will be done and how it will be checked. Then it starts.</li>
+</ol>
+<p>If the handover is wrong about something, the session corrects it. A wrong handover is a defect.</p>
+<h4>2. Blockers and questions</h4>
+<ul>
+  <li><strong>A blocker</strong> is access denied, a tool that fails, a rule that forbids the next step, or an unclear path. The session stops, states it, gives two or three options with a recommendation, and waits. There is no silent change of plan and no workaround.</li>
+  <li><strong>A question</strong> is asked as a choice between named options, one decision per question, with the consequences of each, the recommended one first.</li>
+  <li><strong>A refusal by the permission system</strong> counts as a blocker. The session finishes what does not depend on it, then asks.</li>
+  <li><strong>In an unattended run</strong> the session takes the safest reversible option, writes the blocker at the top of the handover, and continues with work that does not depend on it. It takes no destructive or outward-facing action. It never works around a hook or an access limit.</li>
+</ul>
+<h4>3. The working agreement during a session</h4>
+<p>The six points above. In practice: commit and push after each finished step, turn found work into a story at once, record each owner decision with its date, and change rules and hooks in the same commit.</p>
+<h4>4. End of a session</h4>
+<ol>
+  <li>The checks pass.</li>
+  <li>Everything is committed and pushed. The working branch always. <code>main</code> only with the owner's agreement.</li>
+  <li>Stories are updated. Finished ones are closed with what was done and how it was verified.</li>
+  <li>The Confluence page has the new status if something was released or decided.</li>
+  <li><code>docs/HANDOVER.md</code> is rewritten: state, what the session did, what waits for the owner in order of use, what is next, what a new session trips over.</li>
+  <li>The session writes its report to the owner.</li>
+</ol>
+<h3>Jira and Confluence, moment by moment</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th>Moment</th><th>Jira</th><th>Confluence</th></tr></thead>
+<tbody>
+<tr><td>Project starts</td><td>Epic, first stories</td><td>Overview page with all its parts</td></tr>
+<tr><td>Work is found</td><td>New story with "Done when"</td><td></td></tr>
+<tr><td>Work starts</td><td>Story updated if the plan differs from its text</td><td></td></tr>
+<tr><td>A decision is made</td><td>Comment on the story it settles</td><td>One line in the decision log, with the date</td></tr>
+<tr><td>Work ends</td><td>Comment with what was done and how it was verified; transition to Done</td><td></td></tr>
+<tr><td>A release</td><td>Stories closed</td><td>"What is built" gets the version. "Where it stands" gets date, version, what was checked and what was not. The story table is brought up to date.</td></tr>
+<tr><td>Something waits for the owner</td><td>Story says exactly what, where, in which order</td><td>Marked "You" in the story table</td></tr>
+</tbody></table></div>
+<h3>What a session reports</h3>
+<ul>
+  <li><strong>While working:</strong> one numbered log line per step, saying what was done or found, including which connector or skill was used.</li>
+  <li><strong>At the end:</strong> the result first. Then what was verified, with numbers. Then what was not verified and why. Then what waits for the owner, in order. Assumptions sit in their own section at the bottom.</li>
+  <li><strong>Facts about tools, versions and services</strong> are checked against the current documentation and cited. A confidence level is given only where it adds something.</li>
+  <li><strong>No softening and no selling.</strong> If something failed, was refused or was skipped, that is said plainly, with the output.</li>
+  <li><strong>If an approach is poor,</strong> the session says so and proposes a better one. If it is sound, it says that and moves on.</li>
+</ul>
+<div class="cb" data-l="Closing report, outline"><pre>Result
+&lt;What exists now that did not exist before, in two or three lines.&gt;
+
+Verified
+- &lt;Check, with numbers, for example "140 of 140 tests".&gt;
+
+Not verified
+- &lt;What, and why.&gt;
+
+Waiting for you, in order
+1. &lt;Decision, click or check, with the exact steps and the story.&gt;
+
+Assumptions
+- &lt;What was assumed.&gt;</pre></div>
+</section>
+
+<!-- ===================================================================== 4 -->
+<section role="tabpanel" id="panel-design" aria-labelledby="tab-design" tabindex="0">
+<h2><span class="n">Section 4</span>Design</h2>
+<p class="intro">Work backwards from the finished experience. Good interface and experience design is a requirement for every app and automation. The owner sees how it will work before any code is written.</p>
+<h3>Start from the experience</h3>
+<p>The intake asks which existing apps feel the way this one should, and what the owner likes about each. The answers go into the first part of <code>docs/spec/design.md</code>.</p>
+<p>Three things are then made, shown, and changed with the owner's feedback. Code comes after. This is where the product is shaped.</p>
+<div class="tw"><table>
+<thead><tr><th>What</th><th>What it shows</th><th>Saved in</th></tr></thead>
+<tbody>
+<tr><td>Journey flowchart</td><td>The path of a user through every major function, end to end.</td><td><code>docs/spec/diagrams/</code></td></tr>
+<tr><td>Dataflow and architecture diagram</td><td>App, infrastructure and networking: what talks to what, and where data rests.</td><td><code>docs/spec/diagrams/</code></td></tr>
+<tr><td>Low-fidelity wireframe</td><td>The main screens as greyscale boxes with working navigation. One self-contained HTML file.</td><td><code>docs/spec/wireframe/index.html</code></td></tr>
+</tbody></table></div>
+<p>The session waits for the owner's feedback on each of the three. The wireframe is changed until the owner says it is right.</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">Before you write any code, show me the design.
+1. A flowchart of the journey through every major function. Save it in docs/spec/diagrams/.
+2. A dataflow and architecture diagram covering app, infrastructure and networking. Save it in docs/spec/diagrams/.
+3. A low-fidelity, clickable wireframe of the main screens: one self-contained HTML file at docs/spec/wireframe/index.html, greyscale boxes, working navigation.
+Show me each one and wait for my feedback. Change the wireframe until I say it is right.</pre></div>
+<h3>Where the design lives</h3>
+<div class="cb" data-l="File tree"><pre>docs/spec/
+├── spec.md         what it must do, for whom, what is out of scope; numbered requirements
+├── design.md       how it is built and why; testing table; known simplifications
+├── build-plan.md   milestones, the smallest releasable version first
+├── diagrams/       journey flowchart, dataflow and architecture
+└── wireframe/      the clickable wireframe, later the prototype</pre></div>
+<h3>What design.md holds</h3>
+<p>The file says how the product is built and why this way. It is written before building and kept true afterwards.</p>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td>1. Experience</td><td>The apps it should feel like and what is taken from each. A pointer to the journey flowchart and to the wireframe.</td></tr>
+<tr><td>2. Architecture</td><td>A pointer to the architecture diagram. One table: part, choice, why. Rows for app, hosting, data and sign-in, domain.</td></tr>
+<tr><td>3. Structure of the code</td><td>One table: path, responsibility, depends on.</td></tr>
+<tr><td>4. Design decisions</td><td>One table: decision, alternatives considered, why this one.</td></tr>
+<tr><td>5. Guardrails</td><td>The hooks and rules chosen for this project and what each enforces. The skills and plugins its sessions use.</td></tr>
+<tr><td>6. Testing</td><td>One table: what, how it is tested, where.</td></tr>
+<tr><td>7. Known simplifications</td><td>Where the product is simpler than reality, on purpose, and what that means for a user.</td></tr>
+</tbody></table></div>
+<h3>The design decisions table</h3>
+<p>Each decision gets one row: what was chosen, what else was considered, and why this one.</p>
+<div class="cb" data-l="docs/spec/design.md"><pre>## 2. Architecture
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| App | &lt;Framework and version&gt; | &lt;Reason&gt; |
+| Hosting | &lt;Provider&gt; | &lt;Reason&gt; |
+| Data and sign-in | &lt;Provider, region&gt; | &lt;Reason&gt; |
+| Domain | &lt;DNS provider&gt; | &lt;Reason&gt; |
+
+## 4. Design decisions
+
+| Decision | Alternatives considered | Why this one |
+| --- | --- | --- |
+| &lt;What&gt; | &lt;What else&gt; | &lt;Reason&gt; |
+
+## 7. Known simplifications
+
+- &lt;Where the product is simpler than reality, on purpose, and what that means for a user.&gt;</pre></div>
+<p>A decision by the owner is also recorded in the specification and in the decision log of the overview page, each time with its date.</p>
+<h3>Design inside a sprint</h3>
+<p>Step 3 of every sprint is design. The session says how the change will be built and what it touches, before building. A paragraph is enough for a small change. The step is never skipped. For anything a user sees, the owner sees a wireframe or a prototype first.</p>
+<h3>Guardrails</h3>
+<p>Guardrails are part of the design. The intake asks which ones to enforce beyond the five standard hooks. The answers are recorded in <code>docs/spec/design.md</code>, and the chosen guardrails are added to the project as hooks or rules before building starts.</p>
+<ul>
+  <li>The five standard hooks cover a push to production, tool attribution in commits, the house style of written files, uncommitted work at the end of a turn, and the state printed at the start of a session. They are described in <a href="#development">Development</a>.</li>
+  <li>A rule that a program can check becomes a hook or a test in the same change that introduces the rule.</li>
+  <li>Every new rule goes into <code>AGENTS.md</code>. Rules and hooks are changed together.</li>
+</ul>
+<h3>Design rules that hold for every product</h3>
+<ul>
+  <li><strong>Reproducible by address.</strong> Whatever the app can show, a link can show again: a topic and a seed, an id, a query parameter that forces a mode. Bug reports and checks then name the exact case.</li>
+  <li><strong>Look at it.</strong> Anything visible is looked at in a browser, in a phone width and a computer width, by day and by night.</li>
+  <li><strong>Sizes and contrast.</strong> Tap targets are at least 24 by 24 CSS pixels. Text contrast is at least 4.5:1, or 3:1 for large text (WCAG 2.2, criteria 2.5.8 and 1.4.3).</li>
+  <li><strong>Day and night.</strong> Every HTML page or app gets a light and dark toggle, fixed in the top-right corner, with the chosen state kept in the browser.</li>
+  <li><strong>Reasons are shown.</strong> Every answer the product gives shows its reason. Whatever decides the answer and is hard to see is also said in words.</li>
+  <li><strong>Plain language</strong> in interface texts: full sentences, the thing named by its name, no filler.</li>
+  <li><strong>Foreign legal or technical terms</strong> are glossed on first use, original first: Impressum (legal notice).</li>
+</ul>
+<h3>Data and security by design</h3>
+<ul>
+  <li>The app works without an account wherever that is possible. Data that can stay in the browser stays there.</li>
+  <li>Every table that holds a person's data has row-level access rules from the start. A signed-in user reads and changes only their own rows.</li>
+  <li>There is no tracking, no advertising and no third-party script without a decision by the owner.</li>
+  <li>Third-party material such as pictures, textures and catalogues is used only with a licence that allows it. Its source is recorded in <code>docs/</code>.</li>
+</ul>
+</section>
+
+<!-- ===================================================================== 5 -->
+<section role="tabpanel" id="panel-prototyping" aria-labelledby="tab-prototyping" tabindex="0">
+<h2><span class="n">Section 5</span>Evolutionary prototyping</h2>
+<p class="intro">The owner sees something before it is built, and what they see decides the next step. The playbook names this habit, together with feedback intake, as one of two that shaped the first project more than any tool.</p>
+<h3>Show before building</h3>
+<p>The order is fixed. The owner sees a journey flowchart, an architecture diagram and a clickable wireframe. The session waits for feedback on each. This is where the product is shaped, and code comes after.</p>
+<div class="cb" data-l="Prompt, before any code"><pre class="wrap">Before you write any code, make a low-fidelity, clickable wireframe of the main screens: one self-contained HTML file at docs/spec/wireframe/index.html, greyscale boxes, working navigation. Show it to me and wait for my feedback. Change it until I say it is right.</pre></div>
+<h3>From low fidelity to high fidelity</h3>
+<div class="tw"><table>
+<thead><tr><th>Stage</th><th>What the owner sees</th><th>When</th></tr></thead>
+<tbody>
+<tr><td>Journey flowchart</td><td>Every major function as a path from start to end.</td><td>Before any code.</td></tr>
+<tr><td>Architecture diagram</td><td>App, infrastructure and networking.</td><td>Before any code.</td></tr>
+<tr><td>Low-fidelity wireframe</td><td>Greyscale boxes, working navigation, one HTML file. It is changed with feedback until the owner says it is right.</td><td>Before any code.</td></tr>
+<tr><td>First release</td><td>The one thing the product must do well, end to end, on the live address.</td><td>End of the first sprint.</td></tr>
+<tr><td>High-fidelity prototype</td><td>The next step as it will look and behave.</td><td>After the first release and before advanced features.</td></tr>
+</tbody></table></div>
+<p>The wireframe stays in <code>docs/spec/wireframe/</code>. The prototype later takes its place in the same folder. Diagrams stay in <code>docs/spec/diagrams/</code>.</p>
+<div class="cb" data-l="Prompt, after the first release"><pre class="wrap">The first version is live. Before you build any advanced feature, show me a high-fidelity prototype of the next step in docs/spec/wireframe/. Wait for my feedback and change it until I say it is right. Then update docs/spec/spec.md, docs/spec/design.md and docs/spec/build-plan.md to match what we agreed.</pre></div>
+<h3>Each release is the prototype of the next</h3>
+<p>Each release is itself the prototype of the next. What the owner sees in it decides the next milestone.</p>
+<div class="note"><p class="note-h">From the first project</p><p>The first project went from a flat drawing (1.0) to a 3D scene (1.1) to a corrected and explained version (1.2). Each step was decided by what the owner saw in the one before.</p></div>
+<p>The build plan is written for this. Each milestone ends with something the owner can look at, and the plan is changed when the owner's feedback changes the direction.</p>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Milestone</th><th>What the owner can see</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Skeleton</td><td>Repository, hosting and database exist. An empty page is live on the preview address.</td></tr>
+<tr><td>1</td><td>Wireframe</td><td>A clickable low-fidelity wireframe of the main screens.</td></tr>
+<tr><td>2</td><td>First version</td><td>The one thing it must do well, end to end.</td></tr>
+<tr><td>3</td><td>Prototype of the next step</td><td>A high-fidelity prototype before advanced features.</td></tr>
+</tbody></table></div>
+<h3>Keep the old version live beside the new</h3>
+<p>A step forward does not take away what worked. When a new way of showing or doing something arrives, the earlier one stays reachable until the owner decides otherwise.</p>
+<div class="note"><p class="note-h">From the first project</p><p>Both renderers stayed live side by side with a chooser, so a step forward never took away what worked.</p></div>
+<p>Two rules from other sections make this practical:</p>
+<ul>
+  <li><strong>A mode can be forced by address.</strong> A query parameter selects the old or the new version. A bug report or a check then names the exact case.</li>
+  <li><strong>Removing the old version is a deletion.</strong> The session asks the owner first, like for every file, branch or page.</li>
+</ul>
+<h3>Previews between releases</h3>
+<p>Work happens on a short-lived working branch. The hosting builds a preview deployment for every push to it. The owner can open the preview address and look at a step before it is released. The live site changes only when the owner agrees to the release.</p>
+<h3>From what the owner saw to the next step</h3>
+<ol>
+  <li>The owner looks at the wireframe, the preview or the release and says what they see.</li>
+  <li>The session takes that in as feedback, in the fixed way described in <a href="#feedback">Feedback intake</a>.</li>
+  <li>A change to what the product should do goes into the specification first. An idea goes to the backlog as a story.</li>
+  <li>The build plan gets the new or changed milestone.</li>
+  <li>The next sprint starts from the plan.</li>
+</ol>
+</section>
+
+<!-- ===================================================================== 6 -->
+<section role="tabpanel" id="panel-development" aria-labelledby="tab-development" tabindex="0">
+<h2><span class="n">Section 6</span>Development</h2>
+<p class="intro">Every project has the same layout. Rules, settings, hooks and skills are committed in the repository, so they work in the terminal, in the desktop app and in cloud sessions.</p>
+<h3>What a repository contains</h3>
+<div class="cb" data-l="File tree"><pre>&lt;project&gt;/
+├── AGENTS.md               the project's specifics and the working rules, for every coding agent
+├── CLAUDE.md               imports AGENTS.md and adds what is specific to Claude Code
+├── README.md               what it is and how to run it, for a person
+├── .env.example            names of the settings, without values
+├── .gitignore              includes .env*, the output folder of the browser checks, .claude/settings.local.json
+├── .claude/
+│   ├── settings.json       permissions, hooks, attribution switched off (shared, committed)
+│   ├── hooks/              the checks that run by themselves
+│   └── skills/             the steps of the method, so they work in cloud sessions too
+├── docs/
+│   ├── HANDOVER.md         where it stands, what is next, what waits for the owner; read first
+│   ├── PROCESS.md          how the work is done in this project
+│   ├── spec/
+│   │   ├── spec.md         what it must do, for whom, what is out of scope; numbered requirements
+│   │   ├── design.md       how it is built and why; testing table; known simplifications
+│   │   ├── build-plan.md   milestones, the smallest releasable version first
+│   │   ├── diagrams/       journey flowchart, dataflow and architecture
+│   │   └── wireframe/      the clickable wireframe, later the prototype
+│   ├── DEVELOPMENT.md      setup, commands, branches and releases, hosting identifiers, releases table
+│   ├── QA.md               what a release has to pass; the record of every round
+│   └── &lt;content records&gt;   for apps with content: its sources, its reviews, its bank
+├── scripts/                helpers that are run by hand; each folder with a README
+│   ├── visual/             browser checks: screenshots and flows
+│   └── qa/                 release checks
+├── src/                    the code, with tests beside it
+└── &lt;database migrations&gt;</pre></div>
+<p>Left out of the repository on purpose: <code>.env.local</code>, personal Claude settings (<code>.claude/settings.local.json</code>), screenshots, conversation history, and access to hosting, database and tracker. Access comes from the connectors of the owner's Claude account.</p>
+<h3>Where AGENTS.md and CLAUDE.md live, and why</h3>
+<p>Both sit at the root of the repository.</p>
+<ul>
+  <li>Claude Code accepts a project's instructions as <code>./CLAUDE.md</code> or as <code>./.claude/CLAUDE.md</code> and prefers neither. The root is chosen because the file is then the first thing a person sees, because every other tool and reader expects project instructions there, and because <code>.claude/</code> then holds only machine configuration.</li>
+  <li><code>AGENTS.md</code> is the shared convention of coding agents and belongs at the root by that convention. Codex, Cursor, Copilot, Gemini CLI, Aider and others read it. Some tools write into it themselves.</li>
+  <li>Claude Code reads <code>AGENTS.md</code> natively only when no <code>CLAUDE.md</code> exists. So <code>CLAUDE.md</code> imports it with the line <code>@AGENTS.md</code>. The rules therefore live in <code>AGENTS.md</code>, where every agent reads them.</li>
+  <li>Keep one copy of each. Do not also add <code>.claude/CLAUDE.md</code>.</li>
+  <li>When <code>CLAUDE.md</code> grows past what is read comfortably, move topic rules into <code>.claude/rules/*.md</code>. Personal notes for one computer go into <code>CLAUDE.local.md</code>, which stays out of git.</li>
+</ul>
+<p class="read-on">Sources: the Claude Code documentation on memory and project instructions, https://code.claude.com/docs/en/memory, and the AGENTS.md convention, https://agents.md.</p>
+<div class="cb" data-l="CLAUDE.md, top of the file"><pre># Claude Code: project instructions
+
+The project specifics and the working rules live in `AGENTS.md` at the repository root and are imported below, so Claude Code and other agents read the same text.
+
+@AGENTS.md</pre></div>
+<h3>What the two files say</h3>
+<p>They are short, because they are read into every session. The project section of <code>AGENTS.md</code> has this order:</p>
+<ol>
+  <li><strong>Read first:</strong> <code>docs/HANDOVER.md</code>, then <code>docs/DEVELOPMENT.md</code>, and one line on what each other document is for.</li>
+  <li><strong>First steps in a new session:</strong> what the session-start hook does, where the open work is, and which connector it needs.</li>
+  <li><strong>Working agreement:</strong> the six points listed in <a href="#management">Project management</a>.</li>
+  <li><strong>Rules of this repository:</strong> commit identity with the exact command, no reference to an AI tool as author, the house style, ask before deleting, ask before releasing.</li>
+  <li><strong>Hooks:</strong> a table of what each does, and the sentence "Do not work around a hook. If one is wrong, fix the hook and say so."</li>
+  <li><strong>Before calling something done:</strong> the check commands, and what applies to visible changes and to content changes.</li>
+  <li><strong>Where things are:</strong> a table of paths.</li>
+</ol>
+<p>Everything longer than a rule and its one-line reason belongs in <code>docs/PROCESS.md</code>. <code>CLAUDE.md</code> adds the hooks table, the list of skills in the repository and the rules that concern Claude Code alone.</p>
+<h3>Rules for the code and the text</h3>
+<ul>
+  <li><strong>Commit identity.</strong> Every commit is made as the owner's GitHub user with the noreply address GitHub issues for it. It is set on the command itself, so that no machine setting matters.</li>
+  <li><strong>No reference to an AI tool</strong> as author or contributor: no trailers, no "generated with" lines, in commits, code, comments or pull requests.</li>
+  <li><strong>No em dashes,</strong> anywhere.</li>
+  <li><strong>Foreign legal or technical terms</strong> are glossed on first use, original first: Datenschutzerklärung (privacy notice).</li>
+  <li><strong>The owner's signature,</strong> if they use one, appears once per project, in the main file of what is delivered: a plain comment near the top and its base64 form behind a short marker further down. It stays out of other files and out of Markdown.</li>
+  <li><strong>Small commits,</strong> each passing the checks, each with a message that says what changed and why. One subject per commit.</li>
+  <li><strong>Tests come with the change.</strong> A bug gets a test that fails without the fix.</li>
+  <li><strong>Read the current documentation</strong> of a framework before writing against it. Versions move faster than memory.</li>
+  <li><strong>Reproducible by address.</strong> Whatever the app can show, a link can show again.</li>
+  <li><strong>Plain language</strong> in documents and interface texts.</li>
+  <li><strong>No secret in the repository,</strong> in a hook, in a story or on a page. Names and ids are fine.</li>
+  <li><strong>The owner's name, address and project details</strong> do not go to outside services unless the owner asked for exactly that.</li>
+</ul>
+<p>The commit command, with the identity on the command itself:</p>
+<div class="cb" data-l="Terminal"><pre>git -c user.name=&lt;user&gt; -c user.email=&lt;id&gt;+&lt;user&gt;@users.noreply.github.com commit</pre></div>
+<p>The noreply address has the form <code>ID+USERNAME@users.noreply.github.com</code>. GitHub shows it under Settings, Emails, "Keep my email addresses private".</p>
+<h3>Before calling something done</h3>
+<p>Each project names its own four check commands in <code>AGENTS.md</code>: lint, test, type check, build. The settings template allows these by default:</p>
+<div class="cb" data-l="Terminal"><pre>npm run lint
+npm test
+npm run typecheck
+npm run build</pre></div>
+<p>All of them run before every commit that is pushed. Anything visible is also looked at in a browser. Before a release the full plan in <code>docs/QA.md</code> runs, and the round is added to its record.</p>
+<h3>Settings</h3>
+<p><code>.claude/settings.json</code> is shared and committed. It holds three things.</p>
+<p><strong>Attribution off.</strong> Commits and pull requests carry no tool trailer and no session link.</p>
+<div class="cb" data-l=".claude/settings.json"><pre>"attribution": {
+  "commit": "",
+  "pr": "",
+  "sessionUrl": false
+}</pre></div>
+<p><strong>Permissions.</strong> An allow list of the commands a session runs all the time and that change nothing outside the folder. A deny list for files with secrets. An ask list for commands that destroy work.</p>
+<div class="cb" data-l=".claude/settings.json"><pre>"permissions": {
+  "allow": [
+    "Bash(npm ci)",
+    "Bash(npm run lint)",
+    "Bash(npm test)",
+    "Bash(npm run test)",
+    "Bash(npm run typecheck)",
+    "Bash(npm run build)",
+    "Bash(git status *)",
+    "Bash(git diff *)",
+    "Bash(git log *)"
+  ],
+  "deny": [
+    "Read(./.env)",
+    "Read(./.env.*)",
+    "Read(./**/*.pem)",
+    "Read(./secrets/**)"
+  ],
+  "ask": [
+    "Bash(git push --force *)",
+    "Bash(git push -f *)",
+    "Bash(git reset --hard *)",
+    "Bash(rm -rf *)"
+  ]
+}</pre></div>
+<p><strong>Hooks,</strong> registered by event. Each hook is a Node script in exec form: the command is <code>node</code> and the script is an argument. No shell is involved, so the same file works on Windows, macOS, Linux and in cloud sessions.</p>
+<div class="cb" data-l=".claude/settings.json, one hook"><pre>"PreToolUse": [
+  {
+    "matcher": "Bash",
+    "hooks": [
+      {
+        "type": "command",
+        "command": "node",
+        "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-push.mjs"],
+        "timeout": 10
+      }
+    ]
+  }
+]</pre></div>
+<h3>The five hooks</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th>Hook</th><th>Event</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>session-start.mjs</code></td><td>SessionStart</td><td>In a cloud session it installs the dependencies, and only when the lockfile changed since the last install. Everywhere it prints branch, last commit and open changes, and points to the handover.</td></tr>
+<tr><td><code>guard-push.mjs</code></td><td>PreToolUse on Bash</td><td>A push to the production branch answers "ask", so the owner decides. A dated approval in <code>.claude/release-approval.json</code> lifts this until it expires, for an unattended night the owner agreed to.</td></tr>
+<tr><td><code>block-attribution.mjs</code></td><td>PreToolUse on Bash</td><td>Denies a commit, pull request, issue or release command that names an AI tool as author or contributor.</td></tr>
+<tr><td><code>check-text.mjs</code></td><td>PostToolUse on Write and Edit</td><td>Reports a house-style violation in the file that was just written, with line numbers. By default: an em dash.</td></tr>
+<tr><td><code>stop-check.mjs</code></td><td>Stop</td><td>Says once when work is uncommitted or unpushed at the end of a turn.</td></tr>
+</tbody></table></div>
+<p>Three of them have a setting at the top of the file. <code>guard-push.mjs</code> lists the production branches in <code>PRODUCTION</code>. <code>check-text.mjs</code> lists the house style in <code>BANNED</code>. <code>session-start.mjs</code> picks the package manager from the lockfile in <code>MANAGERS</code>.</p>
+<p>Do not work around a hook. If one is wrong, fix the hook and say so.</p>
+<h3>How a hook is made and tested</h3>
+<ol>
+  <li>Write it as a small script that reads the event as JSON on standard input and prints its answer as JSON. Start it with a comment that says what it is for.</li>
+  <li><strong>Test it before registering it,</strong> by piping a sample event into it.</li>
+  <li>Register it in <code>.claude/settings.json</code> and check that the file is still valid JSON.</li>
+  <li>Prove once that it fires in a running session.</li>
+  <li>List it in <code>CLAUDE.md</code> and in <code>docs/PROCESS.md</code>, in the same commit.</li>
+</ol>
+<div class="cb" data-l="Terminal, test a hook by pipe"><pre>echo '{"tool_input":{"command":"git push origin HEAD:main"}}' | node .claude/hooks/guard-push.mjs</pre></div>
+<p>The guard answers with a JSON object whose <code>permissionDecision</code> is <code>ask</code>. A command that is no push to production produces no output.</p>
+<div class="note"><p class="note-h">From the first project</p><p>A push to production was bundled with registering the guard that would have asked about it, and was refused. A hook is never registered and bypassed in one step. When a guard would stop the very action that is about to happen, the right move is to ask the owner.</p></div>
+<h3>The six skills in every project</h3>
+<p><code>/ready:build</code> copies them into <code>.claude/skills/</code>. They are the steps of the method, and they work in cloud sessions, which have no plugins from the repository.</p>
+<div class="tw"><table>
+<thead><tr><th>Skill</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><code>/resume</code></td><td>At the start of a session: read the state, compare it with reality, say what comes next.</td></tr>
+<tr><td><code>/sprint</code></td><td>To take a story from plan to handover.</td></tr>
+<tr><td><code>/qa</code></td><td>To run a QA round and record it.</td></tr>
+<tr><td><code>/release</code></td><td>To bring <code>main</code> forward with the owner's agreement and check the live site.</td></tr>
+<tr><td><code>/handover</code></td><td>At the end of a session that changed something.</td></tr>
+<tr><td><code>/feedback</code></td><td>When someone reports that something is wrong, confusing or missing.</td></tr>
+</tbody></table></div>
+<h3>Settings with values</h3>
+<p>Settings that are public by design, such as a publishable key or a project address, are still kept in environment variables and out of git, like every <code>.env</code> file. <code>.env.example</code> lists the names. The values live in the hosting project and in <code>.env.local</code>, which git ignores.</p>
+<div class="cb" data-l=".gitignore"><pre># Settings with values stay out of git; the example lists the names.
+.env
+.env.*
+!.env.example
+
+# Personal Claude Code settings for one computer.
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Dependencies and build output.
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Screenshots and reports of the browser checks.
+scripts/visual/out/</pre></div>
+</section>
+
+<!-- ===================================================================== 7 -->
+<section role="tabpanel" id="panel-feedback" aria-labelledby="tab-feedback" tabindex="0">
+<h2><span class="n">Section 7</span>Feedback intake</h2>
+<p class="intro">A bug report, a screenshot, a complaint or an idea is taken in the same way every time. The path leads from the report as it was given to work that was checked.</p>
+<h3>The eight steps</h3>
+<ol>
+  <li><strong>Record it as it was given.</strong> The owner's words, the screenshot, the device and the address. The session does not rephrase the report into what it thinks was meant.</li>
+  <li><strong>Reproduce it.</strong> Find the exact case and an address that shows it. If the product cannot show a case by address, that is the first thing to add. If the session cannot reproduce the report, it says so and says what it tried. It does not guess a fix.</li>
+  <li><strong>Find the cause behind the symptom.</strong> Say what happens, why, and since when. Check whether the same cause shows elsewhere.</li>
+  <li><strong>Classify it with the owner.</strong> One question with three named options: defect, change or idea.</li>
+  <li><strong>Write the story</strong> with why, what, and "Done when". One report can become several stories. They are kept small.</li>
+  <li><strong>For a defect:</strong> write a test that fails, fix the cause, see the test pass, run all checks, and look at the fixed case in a browser. If the report was about something visible, the check that proves the fix looks at the picture as well as the data.</li>
+  <li><strong>Look for the class of the mistake.</strong> If one answer was wrong, read a sample of the others. If one page broke, sweep the pages. A report is one sighting of something that may occur many times.</li>
+  <li><strong>Close the loop.</strong> Tell the owner what was wrong, what was changed, how it was checked and what was not checked. Update the QA plan if the round would not have caught this.</li>
+</ol>
+<h3>Defect, change or idea</h3>
+<div class="tw"><table>
+<thead><tr><th>Class</th><th>Meaning</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Defect</td><td>The product does not do what the specification says.</td><td>Fix now, with a test that fails without the fix.</td></tr>
+<tr><td>Change</td><td>The specification itself should change.</td><td>Specify first, then follow the sprint path.</td></tr>
+<tr><td>Idea</td><td>Something the product could do later.</td><td>It goes to the backlog as a story.</td></tr>
+</tbody></table></div>
+<p>The session asks once, with the three options named and the one it recommends first. The owner decides.</p>
+<h3>The example from the first project</h3>
+<div class="note"><p class="note-h">From the first project</p><p>The owner's two screenshots led to a full QA round that found 14 more things. One report is one sighting. Step 7 exists for this.</p></div>
+<p>Two rows of the lessons table show the same path from a report to a rule:</p>
+<div class="tw"><table>
+<thead><tr><th>What happened</th><th>What follows from it</th></tr></thead>
+<tbody>
+<tr><td>Cars stood still in the 3D view after "Try again". Two things that belong together were matched by object identity, and one of them was rebuilt.</td><td>Match by id. Check motion with a script that fails when the picture does not change.</td></tr>
+<tr><td>A question was marked false with no reason, and nothing said which manoeuvre was meant.</td><td>Every answer shows its reason. Whatever decides the answer and is hard to see is also said in words.</td></tr>
+</tbody></table></div>
+<h3>How to give feedback that can be acted on</h3>
+<p>The owner helps the session most with four things: the words as they come, a screenshot, the device, and the address of the page. With the project skill the message starts with <code>/feedback</code>. With the plugin it starts with <code>/ready:feedback</code>.</p>
+<div class="cb" data-l="Feedback report"><pre>/feedback
+What I saw: &lt;in your own words&gt;
+Address: &lt;the link that shows it&gt;
+Device and browser: &lt;phone or computer, which browser&gt;
+Screenshot: &lt;attached&gt;</pre></div>
+<p>For an assistant without the skill, this prompt carries the eight steps:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">I have feedback on the product. Take it in this way.
+1. Record it as I gave it: my words, the screenshot, the device and the address. Do not rephrase it.
+2. Reproduce it. Find the exact case and an address that shows it. If you cannot reproduce it, say so and say what you tried. Do not guess a fix.
+3. Find the cause behind the symptom: what happens, why, since when, and whether the same cause shows elsewhere.
+4. Ask me one question: is this a defect (fix now), a change (specify first) or an idea (backlog)?
+5. Write the story with why, what and a list headed "Done when". Keep stories small.
+6. For a defect: write a test that fails, fix the cause, see the test pass, run all checks, and look at the fixed case in a browser.
+7. Look for the class of the mistake: read a sample of similar cases or sweep the pages.
+8. Tell me what was wrong, what you changed, how you checked it and what you did not check. Update the QA plan if a round would not have caught this.
+
+My feedback: &lt;your words, the address, the device, the screenshot&gt;</pre></div>
+<h3>The short form in PROCESS.md</h3>
+<p>Every project carries the rule in four lines, so that an agent without the skill follows it too:</p>
+<div class="cb" data-l="docs/PROCESS.md, feedback"><pre class="wrap">1. Write it down as it was given, with the screenshot or the address that shows it.
+2. Reproduce it. An address that shows the exact case goes into the story.
+3. Decide with the owner whether it is a defect (fix now), a change (specify first) or an idea (backlog).
+4. It becomes a story with "Done when". A defect also gets a test that fails without the fix.</pre></div>
+</section>
+
+<!-- ===================================================================== 8 -->
+<section role="tabpanel" id="panel-qa" aria-labelledby="tab-qa" tabindex="0">
+<h2><span class="n">Section 8</span>Testing and QA</h2>
+<p class="intro">Quality assurance has a standing plan and a record of every round. Both live in <code>docs/QA.md</code>. A round reports numbers, and it names what the checks cannot tell.</p>
+<h3>The plan: areas A to G</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th>Area</th><th>Question</th><th>How</th></tr></thead>
+<tbody>
+<tr><th>A. Logic</th><td>Does the core decide every case correctly?</td><td>Unit tests with textbook cases, plus properties checked over many generated cases.</td></tr>
+<tr><th>B. Content</th><td>Is every text and every answer the app gives right, complete and clear?</td><td>Property tests. An independent read of a printed sample. A written record of the content that shows every change.</td></tr>
+<tr><th>C. Functions</th><td>Does everything a user can do work?</td><td>Click-through flows in a browser, one per function.</td></tr>
+<tr><th>D. Picture and motion</th><td>Does what should move, move, the first time and every time after?</td><td>Screenshots before and during, compared.</td></tr>
+<tr><th>E. Pages</th><td>Does every page load without errors in three window sizes, by day and by night? Is anything sticking out sideways, failing to load, too small for a finger, too low in contrast?</td><td>A page sweep with measurements taken in the page.</td></tr>
+<tr><th>F. Keyboard</th><td>Can it be used without a mouse, and is the focus visible?</td><td>Part of the flows.</td></tr>
+<tr><th>G. Build</th><td>Lint, types, production build.</td><td>The check commands.</td></tr>
+</tbody></table></div>
+<h3>Limits and timing</h3>
+<ul>
+  <li>Tap targets are at least 24 by 24 CSS pixels.</li>
+  <li>Text contrast is at least 4.5:1, or 3:1 for large text. Both limits come from WCAG 2.2, criteria 2.5.8 and 1.4.3.</li>
+  <li>Area G and the tests run on every commit.</li>
+  <li>Everything runs on every release.</li>
+  <li>A fresh content read happens whenever the logic or a text template changes.</li>
+</ul>
+<p>Areas C to F need a browser. The method uses Playwright with Chromium. Cloud sessions have both preinstalled. On a computer they are installed in the project as a development dependency.</p>
+<h3>A round</h3>
+<ol>
+  <li>Run everything. Record the numbers: "140 of 140", never "all good".</li>
+  <li>For content, print a sample as plain text. Give it to reviewers who have not seen the code's reasoning and who work each case out themselves.</li>
+  <li><strong>Check every finding against the code before changing anything.</strong> Reviewers are wrong too.</li>
+  <li>Fix what is confirmed. Each fix that can recur becomes a test, and the rule behind it joins the plan.</li>
+  <li>What stays open gets a story and a line in the record with the reason.</li>
+  <li>After the release, run the main checks again against the live site and record that too.</li>
+</ol>
+<p>With the plugin a round is started with <code>/ready:qa</code>. Inside a project it is <code>/qa</code>.</p>
+<h3>The content read by independent reviewers</h3>
+<p>Tests check what someone thought of. A read finds what nobody thought of. The reviewers get the sample as plain text, with everything a user sees. They do not get the code's reasoning. Each works every case out alone. Two independent reviewers find more than one. Sub-agents can do this read. They are models, and the record says so.</p>
+<div class="note"><p class="note-h">From the first project</p><p>The first round found a wrong answer key in 9 of 234 generated questions. All automated tests had passed. Reviewers also reported findings that were wrong, which is why every finding is checked against the code before anything changes.</p></div>
+<div class="cb" data-l="Prompt for one reviewer"><pre class="wrap">You are an independent reviewer. Below is a sample of what the product shows a user, printed as plain text. You have not seen how the product arrives at its answers.
+Work each case out yourself from the text alone. For each case say: the answer you reach, whether it matches the answer given, and anything that is wrong, incomplete or unclear in the text.
+Number your findings.
+
+&lt;the printed sample&gt;</pre></div>
+<h3>A written record of generated content</h3>
+<p>When an app generates its content from rules, there is no list to review. So one is pinned:</p>
+<ol>
+  <li>A command writes the first N cases per topic as text into the repository, for example into <code>docs/&lt;something&gt;-bank</code>. Each case holds everything a user sees and the expected answer.</li>
+  <li>A test compares the files with what the code produces and fails when they differ.</li>
+  <li>A change to a rule then arrives with a readable difference of every case it touched. Reading that difference is the review.</li>
+  <li>The files are never edited by hand.</li>
+</ol>
+<p>In the first project the command was:</p>
+<div class="cb" data-l="Terminal"><pre>npm run bank</pre></div>
+<h3>Checks that lie</h3>
+<p>These lessons cost time.</p>
+<ul>
+  <li>A check that hides the thing it measures reports zero. Make every check fail on purpose once.</li>
+  <li>Pages a user visited earlier may stay in the page, hidden. Look for visible elements only.</li>
+  <li>Content that arrives after the frame is not there at "load". Wait for the element that proves it.</li>
+  <li>A restarted server needs a moment. Wait until it answers.</li>
+  <li>A headless browser with software rendering says nothing about speed on a real device.</li>
+</ul>
+<div class="note"><p class="note-h">From the first project</p><p>A first check of the playback reported 0 % because it hid the whole picture.</p></div>
+<h3>What the checks cannot tell</h3>
+<p>Every plan has this table: what is not covered, why, who can check it, and the story that tracks it.</p>
+<div class="cb" data-l="docs/QA.md, section 3"><pre>| Not covered | Why | Who can check it | Story |
+| --- | --- | --- | --- |
+| Speed and heat on a real device | A headless browser with software rendering says nothing about speed. | The owner, on a phone and a computer | &lt;Key&gt; |
+| Other browsers | &lt;Which are not run&gt; | &lt;Who&gt; | &lt;Key&gt; |
+| Screen reader output | Needs a person with the tool | &lt;Who&gt; | &lt;Key&gt; |
+| Professional sign-off of content | Needs a qualified person | &lt;Who&gt; | &lt;Key&gt; |</pre></div>
+<p>Anything that needs the owner's mailbox belongs in the same table.</p>
+<h3>The record of a round</h3>
+<p>Each round is added to <code>docs/QA.md</code>: date, version, one line per area with its numbers, the findings with what was done about each, and the check of the live site.</p>
+<div class="cb" data-l="docs/QA.md, section 4"><pre>### Round &lt;n&gt;, &lt;date&gt;, version &lt;x&gt;
+
+| Area | Result |
+| --- | --- |
+| A. Logic | &lt;n of n tests&gt; |
+| B. Content | &lt;sample size, findings, confirmed, fixed&gt; |
+| C. Functions | &lt;n of n checks&gt; |
+| D. Picture and motion | &lt;n of n&gt; |
+| E. Pages | &lt;n of n&gt; |
+| F. Keyboard | &lt;result&gt; |
+| G. Build | &lt;result&gt; |
+| Live site after release | &lt;what was run, result&gt; |
+
+Findings: &lt;numbered, each with what was done: fixed in commit, or story key and reason&gt;.</pre></div>
+<h3>Tests in daily work</h3>
+<ul>
+  <li>Tests are written with the change.</li>
+  <li>A bug gets a test that fails without the fix.</li>
+  <li>For anything visible, the session looks at it in a browser, in a phone width and a computer width, by day and by night.</li>
+  <li>A report never names a check that did not run.</li>
+</ul>
+</section>
+
+<!-- ===================================================================== 9 -->
+<section role="tabpanel" id="panel-deployment" aria-labelledby="tab-deployment" tabindex="0">
+<h2><span class="n">Section 9</span>Deployment</h2>
+<p class="intro">One branch is the live site. Everything else is a preview. A release is a single push that the owner agreed to, followed by a check of the deployment and of the live site.</p>
+<h3>Branches and previews</h3>
+<ul>
+  <li><strong><code>main</code> is the one long-lived branch.</strong> It is the default on GitHub and production on the hosting. A push to <code>main</code> releases to the live site.</li>
+  <li><strong>Work happens on a working branch,</strong> short-lived, one per piece of work. A cloud session is given one.</li>
+  <li><strong>The hosting builds a preview</strong> for every push to a working branch. The owner can look at the preview before anything is released.</li>
+  <li><strong>No other branch is kept.</strong></li>
+</ul>
+<h3>Create main first</h3>
+<ol>
+  <li>Create the repository on GitHub, private unless decided otherwise.</li>
+  <li>Make the first commit on <code>main</code> and push <code>main</code> first.</li>
+  <li>Connect the hosting project after <code>main</code> exists. Check that the production branch is <code>main</code>.</li>
+</ol>
+<p>On a computer a new repository starts with:</p>
+<div class="cb" data-l="Terminal"><pre>git init -b main</pre></div>
+<div class="note"><p class="note-h">From the first project</p><p>The repository was started on a session branch. On an empty repository the first branch that arrives became the default in practice, and the hosting takes the default as production when no <code>main</code> exists. Both settings needed a manual repair later.</p></div>
+<p>A cloud session that was given its own working branch says so, and asks the owner to confirm that pushing <code>main</code> first is allowed.</p>
+<h3>Hosting on Vercel</h3>
+<ul>
+  <li><strong>For:</strong> hosting. Every push to a branch other than the production branch gets a preview deployment. A push to the production branch releases.</li>
+  <li><strong>Set up:</strong> create the project and connect it to the repository after <code>main</code> exists. Confirm the production branch under Project Settings, Environments, Production, Branch Tracking. Put the settings into Environment Variables.</li>
+  <li><strong>Only the owner:</strong> the production branch setting, where the session's access cannot change it. Plan and billing.</li>
+</ul>
+<p>A session reaches Vercel through the connector of the Claude account, through a local MCP server, or through the signed-in CLI.</p>
+<div class="cb" data-l="Terminal, MCP server"><pre>claude mcp add --transport http vercel https://mcp.vercel.com</pre></div>
+<div class="cb" data-l="Terminal, CLI"><pre>vercel login
+vercel link</pre></div>
+<p class="read-on">Sources: https://vercel.com/docs/agent-resources/vercel-mcp, https://vercel.com/docs/cli, https://vercel.com/docs/git.</p>
+<h3>Database on Supabase</h3>
+<ul>
+  <li><strong>For:</strong> the database and sign-in.</li>
+  <li><strong>Region:</strong> create the project in the region the data must stay in. The region cannot be changed afterwards. For residency in the EU pick an exact EU region.</li>
+  <li><strong>Access rules:</strong> enable row-level security on every table in an exposed schema before it holds data. A signed-in user reads and changes only their own rows.</li>
+  <li><strong>Schema:</strong> keep schema changes as migration files in the repository. Run the security advisor after each schema change.</li>
+  <li><strong>Keys:</strong> the publishable key (<code>sb_publishable_...</code>) may be in the browser. The secret key (<code>sb_secret_...</code>) stays on the server. The older <code>anon</code> and <code>service_role</code> keys are being retired. Both kinds live in environment variables, never in git.</li>
+  <li><strong>Only the owner:</strong> plan and billing, the mail provider for sign-in mails.</li>
+</ul>
+<div class="cb" data-l="Terminal, MCP server"><pre>claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"</pre></div>
+<div class="cb" data-l="Terminal, CLI"><pre>supabase login
+supabase link --project-ref &lt;id&gt;</pre></div>
+<p class="read-on">Sources: https://supabase.com/docs/guides/getting-started/mcp, https://supabase.com/docs/guides/platform/regions, https://supabase.com/docs/guides/database/postgres/row-level-security, https://supabase.com/docs/guides/api/api-keys.</p>
+<h3>Domain through Cloudflare</h3>
+<ol>
+  <li>In Vercel open Project Settings, Domains, Add Existing. Vercel shows the record to create. The CNAME target is specific to the project.</li>
+  <li>In Cloudflare add the record Vercel shows.</li>
+  <li>Set the record to "DNS only". If it is proxied, SSL/TLS must be "Full (strict)".</li>
+</ol>
+<p>The DNS record is usually the owner's step. The session writes the exact record into the handover: type, name, target, proxy off. Older Cloudflare connectors cover Workers and storage only and cannot change DNS. The session says so when that is what is connected.</p>
+<p class="read-on">Sources: https://vercel.com/docs/domains/working-with-domains/add-a-domain, https://vercel.com/kb/guide/cloudflare-with-vercel.</p>
+<h3>Settings and identifiers</h3>
+<ul>
+  <li>The settings go into the hosting project's environment variables. Their names go into <code>.env.example</code>. No secret goes into the repository.</li>
+  <li>Every identifier is recorded in <code>docs/DEVELOPMENT.md</code>: project ids, references, addresses. Identifiers are names. Secrets never go into that file.</li>
+</ul>
+<div class="cb" data-l="docs/DEVELOPMENT.md, where it is hosted"><pre>| What | Where | Identifier |
+| --- | --- | --- |
+| Repository | &lt;Git host&gt; | &lt;owner/name&gt; |
+| Hosting | &lt;Provider&gt; | &lt;project id, team id&gt; |
+| Database | &lt;Provider, region&gt; | &lt;project reference&gt; |
+| Domain | &lt;DNS provider&gt; | &lt;address, record type and target&gt; |
+| Tracker | &lt;Tool&gt; | &lt;project key, epic&gt; |
+| Overview page | &lt;Tool&gt; | &lt;page title, id&gt; |</pre></div>
+<h3>A release, step by step</h3>
+<p>A release is a fast-forward of <code>main</code> to a commit that passed the checks and the QA plan, with the owner's agreement. Everything before the push is prepared without asking.</p>
+<h4>Before</h4>
+<ul>
+  <li>All check commands pass on the commit that is to be released: lint, tests, type check, build.</li>
+  <li>The QA plan was run in full and the round is recorded in <code>docs/QA.md</code>.</li>
+  <li>The working branch is pushed and its preview deployment is ready. The session looks at the preview.</li>
+  <li>The specification and the design describe what is about to go live.</li>
+</ul>
+<h4>Ask</h4>
+<p>The session tells the owner in a few lines what goes live, what was checked with numbers, what was not checked, and how to roll back. The question whether to release is the last paragraph of the message. The session proceeds only on a yes.</p>
+<h4>Release</h4>
+<ol>
+  <li>Fast-forward the production branch to the checked commit.</li>
+  <li>Check on the hosting that the production deployment is ready and comes from that commit.</li>
+  <li>Open the live site. Run the main checks against it.</li>
+  <li>If something is wrong, roll back, say so at once, and open a story.</li>
+</ol>
+<div class="cb" data-l="Terminal"><pre>git push origin &lt;working-branch&gt;:main</pre></div>
+<h4>After</h4>
+<ul>
+  <li>A row in the releases table of <code>docs/DEVELOPMENT.md</code>: version, commit, date, what.</li>
+  <li>Stories closed, each with a comment on what was done and how every line of "Done when" was shown.</li>
+  <li>The overview page has the version, the date, what was checked and what was not.</li>
+  <li>The handover is rewritten.</li>
+  <li>The working branch is removed and a release tag is set. A session that cannot do either writes the exact clicks into the handover for the owner.</li>
+</ul>
+<div class="cb" data-l="docs/DEVELOPMENT.md, releases table"><pre>| Version | Commit | Date | What |
+| --- | --- | --- | --- |
+| &lt;1.0&gt; | &lt;hash&gt; | &lt;date&gt; | &lt;first release&gt; |</pre></div>
+<h3>Rolling back</h3>
+<p>Rolling back is promoting an earlier deployment on the hosting. The releases table says which commit is which version.</p>
+<h3>The standing approval file</h3>
+<p>The push guard asks the owner before every push to production. For an unattended night the owner can give an approval that expires. It is written into one file:</p>
+<div class="cb" data-l=".claude/release-approval.json"><pre>{"until": "2030-01-31T12:00:00+01:00", "by": "owner", "note": "why"}</pre></div>
+<ul>
+  <li>While <code>until</code> lies in the future the guard stays silent. The date ends the approval by itself.</li>
+  <li>A standing approval exists only when the owner gave one for a stated time.</li>
+  <li>A session writes the file only after the owner said so in the chat. It never writes it on its own initiative.</li>
+  <li>A guard is never registered and bypassed in one step.</li>
+</ul>
+<h3>What a cloud session cannot do</h3>
+<p>Typically a cloud session cannot push tags, delete branches, change repository settings, or set the production branch on the hosting. These steps go into the handover and the story with the exact clicks for the owner. The session says so early and does not look for a way around.</p>
+<h3>Next step for every project</h3>
+<p>Run the checks on every push in GitHub Actions, and protect <code>main</code> so that it only accepts commits that passed.</p>
+<h3>Before a public announcement</h3>
+<p>Before a site that collects personal data is announced publicly in Germany, it needs an Impressum (legal notice), a Datenschutzerklärung (privacy notice), and a mail provider of its own for sign-in mails.</p>
+</section>
+
+<!-- ===================================================================== 10 -->
+<section role="tabpanel" id="panel-cleanup" aria-labelledby="tab-cleanup" tabindex="0">
+<h2><span class="n">Section 10</span>Clean-up</h2>
+<p class="intro">A tidy project has one long-lived branch, one copy of each rule file and no leftovers. Clean-up is where the rule about deleting matters most: the session lists, the owner decides.</p>
+<h3>The rule: ask before deleting</h3>
+<p>Nothing is deleted without asking. That covers files, branches, tags, database rows, deployments and pages, and every resource reached through a connector. The owner agrees to each deletion, or does it. If something was removed or overwritten by mistake, the session reports it at once.</p>
+<p>Two more rules sit beside it:</p>
+<ul>
+  <li>A session never force-pushes, rewrites history or deletes a branch that someone else owns.</li>
+  <li>An action whose side effect is a removal is announced before it is taken.</li>
+</ul>
+<h3>Branches without a purpose</h3>
+<ul>
+  <li><code>main</code> is the one long-lived branch. No other branch is kept.</li>
+  <li>After a release the working branch is removed, by the owner if the session cannot.</li>
+  <li>A branch without a purpose is listed for the owner to delete.</li>
+  <li>A cloud session typically cannot delete branches. It writes the exact clicks into the handover and the story.</li>
+</ul>
+<div class="cb" data-l="Prompt"><pre class="wrap">List every branch of this repository other than main. For each one say what it was for, whether its work is in main, and whether an open pull request uses it. Mark the branches that have no purpose left.
+Do not delete anything. Give me the list and wait for my yes on each branch. If you cannot delete a branch from this session, write the exact clicks for me into docs/HANDOVER.md.</pre></div>
+<h3>Tags</h3>
+<p>Tags mark releases, for example <code>v1.0</code>. A cloud session cannot push them. The owner sets the tag, or a session on a computer does. The releases table in <code>docs/DEVELOPMENT.md</code> says which commit is which version.</p>
+<h3>Dependency update bots</h3>
+<ul>
+  <li>Updates proposed by a bot are applied on the working branch, checked like any change, and released with the next release.</li>
+  <li>The bot closes its own pull requests and removes its branches once the base has the versions.</li>
+  <li>That is a removal. The session tells the owner beforehand.</li>
+</ul>
+<div class="note"><p class="note-h">From the first project</p><p>Applying two dependency updates made the bot close its pull requests and remove its branches. An action whose side effect is a removal is announced before it is taken.</p></div>
+<h3>Superseded files</h3>
+<ul>
+  <li><strong>One copy of each rule file.</strong> <code>AGENTS.md</code> and <code>CLAUDE.md</code> sit at the root. A second <code>.claude/CLAUDE.md</code> is not added.</li>
+  <li><strong>A project does not carry a copy of the playbook.</strong> Its own <code>AGENTS.md</code> and <code>docs/PROCESS.md</code> are the working rules.</li>
+  <li><strong>The handover is rewritten.</strong> Nothing is appended to it. An entry under "Things a new session trips over" is removed when it no longer applies. The history is in git and in the tracker.</li>
+  <li><strong>Sections of a template that do not apply</strong> are deleted from the project's <code>AGENTS.md</code> when it is filled in.</li>
+  <li><strong>A file that another file replaces</strong> is still a file. The session names it, says what replaces it, and removes it on the owner's yes.</li>
+  <li><strong>Generated records</strong> such as the content bank are never edited by hand. They are written again by their command.</li>
+</ul>
+<p>When an existing project is brought into this structure, nothing is overwritten. Existing rules and documents are merged: the project's own content stays, the missing parts are added, and the session shows the difference.</p>
+<h3>Secrets</h3>
+<p>No secret belongs in the repository or its history. A secret found in the history is reported at once. Rotating it is the owner's step and comes before anything else.</p>
+<h3>The audit checklist</h3>
+<p>This is checklist 15.2 of the playbook. <code>/ready:adopt</code> works through it and records what it saw for each line, with the evidence. The ticks on this page are not saved.</p>
+<div class="cl" data-title="15.2 Audit of an existing project"><ul class="checklist">
+<li><label><input type="checkbox" autocomplete="off"><span>Default branch and production branch are <code>main</code>; no branch without a purpose</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered and fire</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with "Done when"</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The Confluence page names the live version and what was and was not checked</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>A QA plan exists and has at least one recorded round</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>No secret in the repository or its history</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Commits carry the owner's identity and no tool attribution</span></label></li>
+</ul></div>
+<p>The adopt skill adds two lines: the check commands (lint, test, type check, build) exist and pass, and the identifiers of hosting, database, domain and tracker are recorded in <code>docs/DEVELOPMENT.md</code>.</p>
+<h3>How an audit runs</h3>
+<ol>
+  <li><strong>Read.</strong> The README, any <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>.claude/</code> folder, <code>docs/</code>, the package manifest, the CI configuration, the last thirty commits, the branches and the open pull requests.</li>
+  <li><strong>Audit.</strong> Each line of the checklist, with what was seen.</li>
+  <li><strong>Report and wait.</strong> One table: line, state, evidence, proposal. Then the order of work, smallest risk first, and the steps only the owner can do. The session waits for the go-ahead.</li>
+  <li><strong>Bring it into line,</strong> on a working branch: add what is missing from the templates, merge where a file exists, test each hook by pipe before registering it, turn found work into stories, run the checks, commit in small steps.</li>
+  <li><strong>Hand over.</strong> The report says which lines of the audit are now true, which are still open and why.</li>
+</ol>
+<div class="cb" data-l="Claude Code"><pre>/ready:adopt</pre></div>
+</section>
+
+<!-- ===================================================================== 11 -->
+<section role="tabpanel" id="panel-documentation" aria-labelledby="tab-documentation" tabindex="0">
+<h2><span class="n">Section 11</span>Documentation</h2>
+<p class="intro">The repository is the memory. Each document answers one question and changes at one kind of moment. A change is finished when the documents describe it.</p>
+<h3>The documents</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th>Document</th><th>Question it answers</th><th>Changed when</th></tr></thead>
+<tbody>
+<tr><td><code>AGENTS.md</code>, <code>CLAUDE.md</code></td><td>Which rules does a session follow here?</td><td>A rule is added or a check is automated.</td></tr>
+<tr><td><code>docs/HANDOVER.md</code></td><td>Where does the project stand right now, what is next, what waits for the owner?</td><td>At the end of every session that changed something.</td></tr>
+<tr><td><code>docs/spec/spec.md</code></td><td>What must the product do, for whom, and what is out of scope?</td><td>A requirement or an owner decision changes.</td></tr>
+<tr><td><code>docs/spec/design.md</code></td><td>How is it built, and why this way?</td><td>The structure or a design decision changes.</td></tr>
+<tr><td><code>docs/spec/build-plan.md</code></td><td>In which order is it built?</td><td>A milestone is reached or the plan changes.</td></tr>
+<tr><td><code>docs/DEVELOPMENT.md</code></td><td>How do I set it up, check it, release it? Where is everything hosted?</td><td>A command, a branch rule or an identifier changes.</td></tr>
+<tr><td><code>docs/QA.md</code></td><td>What does a release have to pass, and what did each round find?</td><td>The plan changes, and after every QA round.</td></tr>
+<tr><td><code>docs/PROCESS.md</code></td><td>How is the work done?</td><td>The way of working changes.</td></tr>
+</tbody></table></div>
+<p>Two more records live outside the repository: the stories in Jira and the overview page in Confluence. The overview page is for a reader who never opens the repository.</p>
+<h3>Short files and long files</h3>
+<ul>
+  <li><code>AGENTS.md</code> and <code>CLAUDE.md</code> are short, because they are read into every session.</li>
+  <li>Everything longer than a rule and its one-line reason belongs in <code>docs/PROCESS.md</code>.</li>
+  <li><code>README.md</code> says what the project is and how to run it, for a person.</li>
+  <li>Each folder under <code>scripts/</code> has a README.</li>
+  <li>An app with content keeps its content records in <code>docs/</code>: its sources, its reviews, its bank.</li>
+  <li>The source and licence of third-party material are recorded in <code>docs/</code>.</li>
+</ul>
+<h3>Rules for the handover</h3>
+<ul>
+  <li>It is read first in every new session.</li>
+  <li>It is rewritten at the end of every session that changed something. Nothing is appended. A reader needs the state now.</li>
+  <li>It is a snapshot. The lasting descriptions are in the specification, the design, the development notes, the QA plan and the process file.</li>
+  <li>What waits for the owner is listed in the order they will need it, each item with the exact steps and the story.</li>
+  <li>If a check fails and cannot be fixed now, that stands at the top.</li>
+  <li>A wrong handover is a defect. The session that finds it corrects it.</li>
+</ul>
+<div class="cb" data-l="docs/HANDOVER.md"><pre># &lt;Project&gt;: handover
+
+Last updated: &lt;date&gt;, &lt;which session&gt;.
+
+## 1. State
+
+| | |
+| --- | --- |
+| Live site | &lt;address and version, or "not released yet"&gt; |
+| Branches | `main` is default and production. &lt;Working branches and what each is for.&gt; |
+| Checks | &lt;Which checks pass, with numbers. Which QA round was the last.&gt; |
+| Open work | &lt;Tracker project and epic. What is done, what is in progress.&gt; |
+
+## 2. What the last sessions did
+
+- &lt;One line per thing that changed, newest first. Name the story.&gt;
+
+## 3. Waiting for the owner
+
+In order of use:
+
+| # | What | Where | Story |
+| --- | --- | --- | --- |
+| 1 | &lt;Decision, click or check that only the owner can do, with the exact steps.&gt; | &lt;Where&gt; | &lt;Key&gt; |
+
+## 4. Next for a session
+
+Stories that need no decision and can be started at once:
+
+| Story | Why first |
+| --- | --- |
+| &lt;Key, title&gt; | &lt;Reason&gt; |
+
+Stories that start with a specification or a decision: &lt;keys&gt;.
+
+## 5. Things a new session trips over
+
+- &lt;A trap that cost time, and the way around it. Remove an entry when it no longer applies.&gt;</pre></div>
+<h3>Rules for the other documents</h3>
+<ul>
+  <li><strong>Specification:</strong> requirements are numbered and never renumbered. An owner decision is marked as one, with its date.</li>
+  <li><strong>Design:</strong> written before building and kept true afterwards.</li>
+  <li><strong>Development notes:</strong> every identifier of hosting, database, domain and tracker is recorded here. Identifiers are names. Secrets never go into this file.</li>
+  <li><strong>QA:</strong> the round is added to the record with numbers, and with the table of what the checks cannot tell.</li>
+  <li><strong>Language:</strong> full sentences, the thing named by its name, no filler. No em dashes.</li>
+  <li><strong>Secrets:</strong> none in the repository, in a hook, in a story or on a page.</li>
+</ul>
+<h3>What is written when</h3>
+<div class="tw"><table>
+<thead><tr><th>Moment</th><th>What is written</th></tr></thead>
+<tbody>
+<tr><td>A requirement changes</td><td><code>docs/spec/spec.md</code>, with the owner decision and its date</td></tr>
+<tr><td>A choice is made about how to build</td><td><code>docs/spec/design.md</code>, design decisions table</td></tr>
+<tr><td>A rule is added</td><td><code>AGENTS.md</code>; if a program can check it, also a hook, the settings and the hooks table in <code>docs/PROCESS.md</code></td></tr>
+<tr><td>A QA round ends</td><td><code>docs/QA.md</code>, record</td></tr>
+<tr><td>A release</td><td><code>docs/DEVELOPMENT.md</code>, releases table; the overview page; the stories</td></tr>
+<tr><td>A session ends</td><td><code>docs/HANDOVER.md</code>, rewritten</td></tr>
+</tbody></table></div>
+<h3>The new-computer test</h3>
+<p>This is the test for all of it. On a computer that has never seen the project:</p>
+<ol>
+  <li>Install Claude Code.</li>
+  <li>Sign in with the owner's account.</li>
+  <li>Open the repository.</li>
+</ol>
+<p>The session reads <code>CLAUDE.md</code>. The hook prints the state. The handover says what is next. The connectors give access to tracker, hosting and database. If a step needs something that is in none of these, the documentation has a defect, and it is fixed there.</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">Run the new-computer test on this project. Assume you know nothing but what is in the repository and the tracker. Read AGENTS.md, CLAUDE.md and docs/HANDOVER.md, then tell me what a new session could not do or would not know. For each gap, say which document should hold the missing piece, and write it there.</pre></div>
+</section>
+
+<!-- ===================================================================== 12 -->
+<section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" tabindex="0">
+<h2><span class="n">Section 12</span>Setup by environment</h2>
+<p class="intro">The method is the same everywhere. What differs is which file is read where, and what a session can reach.</p>
+<p class="read-on">Read from the documentation on 22 December 2026. The install commands come from https://code.claude.com/docs/en/setup. Vendors change commands, so look at the cited page when one fails.</p>
+<h3>The four places</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th></th><th>Terminal (CLI)</th><th>Desktop app and IDE</th><th>Cloud session (claude.ai/code)</th><th>Chat (claude.ai, other assistants)</th></tr></thead>
+<tbody>
+<tr><th>Runs on</th><td>Your computer</td><td>Your computer</td><td>A temporary machine</td><td>No machine</td></tr>
+<tr><th>Reads user-level rules (<code>~/.claude</code>)</th><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><th>Reads the repository's <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/</code></th><td>Yes</td><td>Yes</td><td>Yes</td><td>Only if you paste or attach them</td></tr>
+<tr><th>Hooks</th><td>User and project</td><td>User and project</td><td>Project only</td><td>None</td></tr>
+<tr><th>Plugins</th><td>Installed per user or project</td><td>Same settings as the terminal</td><td>From the Claude account (<code>claude.ai/customize</code>). The repository does not supply them.</td><td>Uploaded skills only</td></tr>
+<tr><th>Repository skills (<code>.claude/skills</code>)</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><th>Services</th><td>MCP servers, connectors, CLIs</td><td>Same</td><td>Connectors, and <code>.mcp.json</code> of the repository</td><td>Connectors</td></tr>
+<tr><th>What survives</th><td>Your disk</td><td>Your disk</td><td>Only what is committed and pushed</td><td>The conversation</td></tr>
+</tbody></table></div>
+<p>Four consequences:</p>
+<ol>
+  <li><strong>Everything a project needs is committed in the project.</strong> Rules, hooks and skills in the repository work in all three places that have a machine. That is why <code>/ready:build</code> copies them in.</li>
+  <li><strong>User-level files are a convenience for local work.</strong> They make every project on that computer follow the rules, including ones without the project files.</li>
+  <li><strong>A chat gets the rules as text.</strong> Paste <code>setup/web/instructions.md</code> into the instructions field of the account.</li>
+  <li><strong>A cloud session cannot do everything.</strong> Typically it cannot push tags, delete branches, or change repository or hosting settings. These go into the handover with the exact clicks for the owner.</li>
+</ol>
+<h3>Install Claude Code</h3>
+<p>macOS, Linux and WSL:</p>
+<div class="cb" data-l="Terminal"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+<p>Windows, in PowerShell:</p>
+<div class="cb" data-l="PowerShell"><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+<p>Any system with Node.js 18 or later:</p>
+<div class="cb" data-l="Terminal"><pre>npm install -g @anthropic-ai/claude-code@latest</pre></div>
+<p>Check the installation. Then sign in by running <code>claude</code> and following the browser prompt.</p>
+<div class="cb" data-l="Terminal"><pre>claude --version
+claude doctor</pre></div>
+<ul>
+  <li><strong>Windows:</strong> install Git for Windows as well. Claude Code then runs commands and hooks in its Bash. Without it they run in PowerShell.</li>
+  <li><strong>Desktop app:</strong> the macOS and Windows downloads are linked from https://code.claude.com/docs/en/desktop. The app shares its settings with the terminal.</li>
+  <li><strong>Cloud sessions:</strong> https://claude.ai/code, on a paid plan. Authorise GitHub in the browser and install the Claude GitHub App on the repositories you want to use. See https://code.claude.com/docs/en/web-quickstart.</li>
+  <li><strong>IDE:</strong> the "Claude Code" extension for VS Code, or the plugin for JetBrains IDEs.</li>
+</ul>
+<h3>Install the plugin</h3>
+<p>Inside Claude Code:</p>
+<div class="cb" data-l="Claude Code"><pre>/plugin marketplace add KeyboardMonkey/claude-ready
+/plugin install ready@claude-ready</pre></div>
+<p>From a shell:</p>
+<div class="cb" data-l="Terminal"><pre>claude plugin marketplace add KeyboardMonkey/claude-ready
+claude plugin install ready@claude-ready</pre></div>
+<p>For cloud sessions and chat: on claude.ai open Customize, Plugins, Add, Add marketplace, and enter <code>KeyboardMonkey/claude-ready</code>. Then start a new session.</p>
+<p>Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, hooks and rules. Inside a project that was set up with <code>/ready:build</code>, the six skills <code>/resume</code>, <code>/sprint</code>, <code>/qa</code>, <code>/release</code>, <code>/handover</code> and <code>/feedback</code> therefore work without the plugin.</p>
+<h3>Check the session</h3>
+<p>The doctor finds out where it runs and checks every tool, connector, rule and hook. It ends with one table: item, state, what to do. It changes nothing by itself.</p>
+<div class="cb" data-l="Claude Code"><pre>/ready:doctor</pre></div>
+<p>The tool checks it runs in a session with a shell:</p>
+<div class="cb" data-l="Terminal"><pre>git --version
+node --version
+npm --version
+gh --version
+git config user.name; git config user.email</pre></div>
+<ul>
+  <li>Git and Node are required. Node also runs the project hooks.</li>
+  <li><code>gh</code> is optional where a GitHub connector or the session's own GitHub access exists.</li>
+  <li>The commit address must be a GitHub noreply address.</li>
+</ul>
+<h3>User-level rules on a computer</h3>
+<p>The folder <code>setup/</code> of the repository mirrors the real paths on disk, one folder per system. <code>setup/&lt;os&gt;/global/</code> mirrors the home folder. Its installer takes the commit name, the GitHub noreply address and an optional signature. It backs up every file it replaces, and it has a dry run that changes nothing.</p>
+<p>Linux:</p>
+<div class="cb" data-l="Terminal, Linux"><pre>git clone https://github.com/KeyboardMonkey/claude-ready.git
+cd claude-ready/setup/linux/global
+./install.sh --dry-run
+./install.sh --name "&lt;github user&gt;" --email "&lt;ID+user@users.noreply.github.com&gt;" --signature "&lt;optional&gt;"</pre></div>
+<p>macOS:</p>
+<div class="cb" data-l="Terminal, macOS"><pre>git clone https://github.com/KeyboardMonkey/claude-ready.git
+cd claude-ready/setup/mac/global
+./install.sh --dry-run
+./install.sh --name "&lt;github user&gt;" --email "&lt;ID+user@users.noreply.github.com&gt;" --signature "&lt;optional&gt;"</pre></div>
+<p>Windows. The PowerShell installer spells the same three options <code>-Name</code>, <code>-Email</code> and <code>-Signature</code>:</p>
+<div class="cb" data-l="PowerShell, Windows"><pre>git clone https://github.com/KeyboardMonkey/claude-ready.git
+cd claude-ready\setup\windows\global
+.\install.ps1 -DryRun
+.\install.ps1 -Name "&lt;github user&gt;" -Email "&lt;ID+user@users.noreply.github.com&gt;" -Signature "&lt;optional&gt;"</pre></div>
+<p>A cloud session has no user-level files. Skip this step there.</p>
+<h3>Project files without the plugin</h3>
+<p><code>setup/&lt;os&gt;/project/_REPO_/</code> mirrors a repository: <code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, settings, hooks and skills under <code>.claude/</code>, documents under <code>docs/</code> and <code>docs/spec/</code>. The project installer copies them into a repository. A file that already exists there is never overwritten. It is reported, and you merge it by hand.</p>
+<div class="cb" data-l="Terminal, from the clone, Linux"><pre>setup/linux/project/install.sh --dry-run /path/to/repo
+setup/linux/project/install.sh /path/to/repo</pre></div>
+<p>The macOS folder holds the same installer under <code>setup/mac/project/</code>. On Windows it is <code>setup\windows\project\install.ps1</code>, with <code>-DryRun</code> and <code>-Repo &lt;path to the repository&gt;</code>.</p>
+<p>For a chat assistant, paste the contents of <code>setup/web/instructions.md</code> into the assistant's instruction field.</p>
+<h3>Paths per system</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th>File</th><th>Linux</th><th>macOS</th><th>Windows</th></tr></thead>
+<tbody>
+<tr><td>User-level rules</td><td><code>/home/&lt;you&gt;/.claude/CLAUDE.md</code>, <code>AGENTS.md</code></td><td><code>/Users/&lt;you&gt;/.claude/CLAUDE.md</code>, <code>AGENTS.md</code></td><td><code>C:\Users\&lt;you&gt;\.claude\CLAUDE.md</code>, <code>AGENTS.md</code></td></tr>
+<tr><td>User-level settings</td><td><code>/home/&lt;you&gt;/.claude/settings.json</code></td><td><code>/Users/&lt;you&gt;/.claude/settings.json</code></td><td><code>C:\Users\&lt;you&gt;\.claude\settings.json</code></td></tr>
+<tr><td>User-level hooks</td><td><code>/home/&lt;you&gt;/.claude/hooks/</code></td><td><code>/Users/&lt;you&gt;/.claude/hooks/</code></td><td><code>C:\Users\&lt;you&gt;\.claude\hooks\</code></td></tr>
+<tr><td>Project rules</td><td><code>&lt;repo&gt;/AGENTS.md</code>, <code>&lt;repo&gt;/CLAUDE.md</code></td><td>same</td><td>same</td></tr>
+<tr><td>Project settings, hooks, skills</td><td><code>&lt;repo&gt;/.claude/settings.json</code>, <code>&lt;repo&gt;/.claude/hooks/</code>, <code>&lt;repo&gt;/.claude/skills/</code></td><td>same</td><td>same</td></tr>
+<tr><td>Project documents</td><td><code>&lt;repo&gt;/docs/</code>, <code>&lt;repo&gt;/docs/spec/</code></td><td>same</td><td>same</td></tr>
+</tbody></table></div>
+<p>The project hooks are Node scripts in exec form, so one <code>settings.json</code> works on all three systems. Node must be installed. The user-level hooks of the repository are shell scripts: Bash for Linux and macOS, PowerShell for Windows.</p>
+<h3>How a session reaches a service</h3>
+<div class="tw"><table>
+<thead><tr><th>Where</th><th>How services are reached</th></tr></thead>
+<tbody>
+<tr><td>Terminal, desktop app, IDE</td><td>MCP servers added with <code>claude mcp add</code>, connectors of the signed-in Claude account, or a signed-in CLI (<code>gh</code>, <code>vercel</code>, <code>supabase</code>)</td></tr>
+<tr><td>Cloud session</td><td>Connectors of the Claude account, and servers in the repository's <code>.mcp.json</code>. User-level servers of a computer do not exist there.</td></tr>
+<tr><td>Chat</td><td>Connectors of the account only</td></tr>
+</tbody></table></div>
+<p>Connectors are added at https://claude.ai/customize/connectors (Customize, Connectors). Source: https://support.claude.com/en/articles/11176164.</p>
+<p>The command form for a local MCP server takes <code>--scope local|project|user</code>. The default is <code>local</code>, and <code>project</code> writes <code>.mcp.json</code>. Sign in with <code>/mcp</code> inside a session. Source: https://code.claude.com/docs/en/mcp.</p>
+<div class="cb" data-l="Terminal, command form"><pre>claude mcp add --transport http &lt;name&gt; &lt;url&gt;</pre></div>
+<h3>The stack, service by service</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th>Service</th><th>For</th><th>Reach it</th><th>Check</th><th>Only the owner, or the fallback</th></tr></thead>
+<tbody>
+<tr><th>GitHub</th><td>The repository, pull requests, the checks on every push.</td><td>Cloud: the session's own GitHub access through the Claude GitHub App. Local: <code>gh auth login</code>, or the remote server <code>https://api.githubcopilot.com/mcp/</code> with a token.</td><td>Read one repository of the user.</td><td>Repository settings, the default branch, branch protection, deleting branches and pushing tags where the session's access forbids it.</td></tr>
+<tr><th>Vercel</th><td>Hosting, previews, production.</td><td>Connector, the MCP server <code>https://mcp.vercel.com</code>, or the CLI.</td><td>List the teams or the projects.</td><td>The production branch setting, plan and billing.</td></tr>
+<tr><th>Cloudflare</th><td>The domain and its DNS records.</td><td>Connector, or the API server <code>https://mcp.cloudflare.com/mcp</code>.</td><td>List the zones. If the connected server has no DNS tools, DNS is the owner's step in the dashboard.</td><td>Usually the DNS record itself.</td></tr>
+<tr><th>Supabase</th><td>The database and sign-in.</td><td>Connector, the MCP server <code>https://mcp.supabase.com/mcp</code>, or the CLI.</td><td>List the projects.</td><td>Plan and billing, the mail provider for sign-in mails.</td></tr>
+<tr><th>Atlassian</th><td>The stories in Jira and the overview page in Confluence.</td><td>Connector, or the MCP server <code>https://mcp.atlassian.com/v2/mcp</code>.</td><td>List the accessible sites, then one search.</td><td>Without it: <code>docs/BACKLOG.md</code> holds the stories, and the overview lives in the README.</td></tr>
+<tr><th>Context7</th><td>The current documentation of frameworks and services.</td><td>Connector, or the server <code>https://mcp.context7.com/mcp</code> with an API key.</td><td>Resolve one library name.</td><td>Without it: the vendor's pages, and the guides a framework ships with its package.</td></tr>
+<tr><th>A browser</th><td>QA areas C to F: flows, screenshots, page sweeps.</td><td>Playwright with Chromium. Cloud sessions have both preinstalled. Locally they are installed in the project as a development dependency.</td><td></td><td>Speed on a real device. A headless browser with software rendering says nothing about it.</td></tr>
+</tbody></table></div>
+<p>A connector that is listed but refuses the call counts as not working. Where the owner does not want a service, the choice is recorded and the fallback is used. The session does not pretend the service exists.</p>
+<p>The commands the vendors document for a local session:</p>
+<div class="cb" data-l="Terminal, GitHub"><pre>gh auth login</pre></div>
+<div class="cb" data-l="Terminal, Vercel"><pre>claude mcp add --transport http vercel https://mcp.vercel.com</pre></div>
+<div class="cb" data-l="Terminal, Supabase"><pre>claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"</pre></div>
+<div class="cb" data-l="Terminal, Atlassian"><pre>claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp</pre></div>
+<div class="cb" data-l="Terminal, list the servers"><pre>claude mcp list</pre></div>
+<p class="read-on">Sources: https://github.com/github/github-mcp-server, https://vercel.com/docs/agent-resources/vercel-mcp, https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/, https://supabase.com/docs/guides/getting-started/mcp, https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/, https://context7.com/docs/resources/all-clients.</p>
+<h3>Skills and plugins worth having</h3>
+<div class="tw"><table>
+<thead><tr><th>What</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>This plugin (<code>ready@claude-ready</code>)</td><td>Starting, adopting and running projects</td></tr>
+<tr><td>A design skill, for example <code>frontend-design</code> or <code>artifact-design</code></td><td>Wireframes and prototypes</td></tr>
+<tr><td>A code review skill</td><td>A read of the change before a release</td></tr>
+<tr><td>A session-start skill, where offered</td><td>Writing the SessionStart hook of an unusual project</td></tr>
+<tr><td>A settings skill, for example <code>update-config</code></td><td>Changing hooks and permissions safely</td></tr>
+</tbody></table></div>
+<p>List what is available in the session before proposing any. Names differ between surfaces.</p>
+<h3>Other coding agents</h3>
+<p><code>AGENTS.md</code> at the root of the repository is read by Codex, Cursor, Copilot, Gemini CLI, Aider and others. Claude Code reads <code>CLAUDE.md</code>, which imports <code>AGENTS.md</code>, so all of them follow the same text. Hooks and skills are specific to Claude Code. Another agent follows the rules as text and runs the same check commands.</p>
+</section>
+
+<!-- ===================================================================== 13 -->
+<section role="tabpanel" id="panel-prompts" aria-labelledby="tab-prompts" tabindex="0">
+<h2><span class="n">Section 13</span>Prompts and checklists</h2>
+<p class="intro">Everything on this page is meant to be copied. Text in angle brackets is yours to fill in. The ticks in the checklists are not saved: a reload clears them.</p>
+<h3>Kickoff: start a new project</h3>
+<p>With the plugin:</p>
+<div class="cb" data-l="Claude Code"><pre>/ready:build</pre></div>
+<p>Without the plugin, with an agent that can read the repository:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/plugins/ready/references/playbook.md. That file is the playbook.
+Set up a new project "&lt;name&gt;": &lt;one sentence on what it is and for whom&gt;.
+Follow section 3 step by step. Ask me the questions of step 1 as multiple choice before creating anything.</pre></div>
+<h3>Bootstrap: any assistant, no plugin</h3>
+<div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.</pre></div>
+<h3>Adopt: bring an existing repository into line</h3>
+<p>With the plugin:</p>
+<div class="cb" data-l="Claude Code"><pre>/ready:adopt</pre></div>
+<p>Without the plugin:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/plugins/ready/skills/adopt/SKILL.md and follow it on this repository.
+Read the repository first: README, rules, docs, package manifest, CI configuration, the last thirty commits, the branches and the open pull requests.
+Audit it against the checklist and give me one table: line, state, evidence, what you propose. Then the order you would work in, smallest risk first, and the steps only I can do.
+Overwrite nothing and delete nothing. Wait for my go-ahead before you change anything.</pre></div>
+<h3>Start of a session</h3>
+<p>Inside a project:</p>
+<div class="cb" data-l="Claude Code"><pre>/resume</pre></div>
+<p>As text:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">Start this session with the handshake.
+1. Read AGENTS.md and CLAUDE.md, then docs/HANDOVER.md, then docs/DEVELOPMENT.md.
+2. Compare them with reality and note every difference. Is the working tree clean? Which branch, which last commit? Does the local branch match the remote? Is the live version the one the handover names? Are the stories it calls done really closed?
+3. Check with one harmless read call each that the connectors the work needs answer: tracker, hosting, database. If one is missing or refuses, say so before starting.
+4. Read the story that is to be worked on and its "Done when" list. If I named none, take the first one under "Next for a session" in the handover.
+5. Tell me in a few lines where the project stands, what differs from the handover, what you will do now and how you will check it. Ask every open question now, each as a choice between named options.
+6. If the handover is wrong about something, correct it in this session.</pre></div>
+<h3>End of a session</h3>
+<p>Inside a project:</p>
+<div class="cb" data-l="Claude Code"><pre>/handover</pre></div>
+<p>As text:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">End this session with the handshake.
+1. Run the checks. If one fails and cannot be fixed now, say so at the top of the handover.
+2. Commit and push everything to the working branch. Do not push to main without my agreement. git status must be clean and the local branch must match the remote.
+3. Bring the stories up to date. Close finished ones with a comment on what was done and how each line of "Done when" was shown. Leave open what only I can do. Turn work you found into new stories.
+4. Update the overview page if something was released or decided.
+5. Rewrite docs/HANDOVER.md: state, what this session did, what waits for me in the order I will need it with the exact steps, what is next for a session, what a new session trips over.
+6. Give me the report: the result first; what you verified, with numbers; what you did not verify and why; what waits for me, in order; assumptions in their own section at the bottom. If something failed, was refused or was skipped, say so plainly.</pre></div>
+<h3>The release question</h3>
+<p>To ask a session for a release:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">Prepare a release. Confirm that lint, tests, type check and build pass on the commit to be released, that the QA plan was run in full and the round is recorded in docs/QA.md, and that the preview deployment is ready. Then tell me what goes live, what was checked with numbers, what was not checked and how to roll back. Ask me whether to release as the last paragraph of your message. Push to main only on my yes.</pre></div>
+<p>The question a session puts to the owner has this form:</p>
+<div class="cb" data-l="Release question"><pre class="wrap">Release &lt;version&gt;.
+
+What goes live: &lt;one or two lines&gt;.
+Checked: &lt;the check commands with numbers, the QA round and where it is recorded, the preview&gt;.
+Not checked: &lt;what, and why&gt;.
+Rollback: promote the previous deployment on the hosting (&lt;version&gt;, commit &lt;hash&gt;).
+
+Shall I release? I will push to main only on a yes.</pre></div>
+<p>A standing approval for an unattended run, given by the owner in the chat:</p>
+<div class="cb" data-l="Prompt"><pre class="wrap">You may release to the live site without asking each time until &lt;date and time with time zone&gt;, whenever all checks and the QA round pass. Write this approval into .claude/release-approval.json with that end date. After that date, ask me again before every release.</pre></div>
+<h3>Checklist 15.1: new project</h3>
+<div class="cl" data-title="15.1 New project"><ul class="checklist">
+<li><label><input type="checkbox" autocomplete="off"><span>The intake questions are answered</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Confluence overview page with page properties, kickoff prompt and decision log</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Jira epic and first stories with labels and "Done when"</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Repository created; first commit on <code>main</code>; <code>main</code> pushed first</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root with their seven parts</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>.claude/settings.json</code>: attribution off, allow list, five hooks registered; each hook tested by pipe</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>docs/</code> with HANDOVER, PROCESS, DEVELOPMENT, QA, and <code>docs/spec/</code> with spec, design, build plan</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>.claude/skills/</code> with resume, sprint, qa, release, handover, feedback</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>.gitignore</code> and <code>.env.example</code></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Hosting connected after <code>main</code> existed; production branch is <code>main</code></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Database in the region the data must stay in, with row-level access rules</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Identifiers recorded in <code>docs/DEVELOPMENT.md</code></span></label></li>
+</ul></div>
+<h3>Checklist 15.2: audit of an existing project</h3>
+<div class="cl" data-title="15.2 Audit of an existing project"><ul class="checklist">
+<li><label><input type="checkbox" autocomplete="off"><span>Default branch and production branch are <code>main</code>; no branch without a purpose</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered and fire</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with "Done when"</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The Confluence page names the live version and what was and was not checked</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>A QA plan exists and has at least one recorded round</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>No secret in the repository or its history</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Commits carry the owner's identity and no tool attribution</span></label></li>
+</ul></div>
+<h3>Checklist 15.3: end of a session</h3>
+<div class="cl" data-title="15.3 End of a session"><ul class="checklist">
+<li><label><input type="checkbox" autocomplete="off"><span>Checks pass</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Committed and pushed</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Stories updated or closed</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Confluence updated if something was released or decided</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>docs/HANDOVER.md</code> rewritten</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Report written, with what was not checked and the assumptions</span></label></li>
+</ul></div>
+<h3>Checklist 15.4: release</h3>
+<div class="cl" data-title="15.4 Release"><ul class="checklist">
+<li><label><input type="checkbox" autocomplete="off"><span>The QA plan was run in full and the round is recorded</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The owner agreed to this release</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>main</code> brought forward</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Deployment ready and from the right commit</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Live site opened and checked</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Row in the releases table</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Stories closed, Confluence page updated, handover rewritten</span></label></li>
+</ul></div>
+</section>
+
+<!-- ===================================================================== 14 -->
+<section role="tabpanel" id="panel-lessons" aria-labelledby="tab-lessons" tabindex="0">
+<h2><span class="n">Section 14</span>Lessons</h2>
+<p class="intro">The playbook was written from a real project and holds what worked there, including the mistakes. This table lists what happened and the rule that follows from each.</p>
+<h3>What the first project taught</h3>
+<div class="tw"><table class="wide">
+<thead><tr><th>What happened</th><th>What follows from it</th></tr></thead>
+<tbody>
+<tr><td>The repository was started on a session branch, which became default and production.</td><td>Create <code>main</code> first. See <a href="#deployment">Deployment</a>.</td></tr>
+<tr><td>Cars stood still in the 3D view after "Try again". Two things that belong together were matched by object identity, and one of them was rebuilt.</td><td>Match by id. Check motion with a script that fails when the picture does not change.</td></tr>
+<tr><td>All tests passed while 9 of 234 questions had a wrong answer key.</td><td>A content read by independent reviewers is part of every release that touches logic or text. See <a href="#qa">Testing and QA</a>.</td></tr>
+<tr><td>Reviewers reported findings that were wrong.</td><td>Check every finding against the code before changing anything.</td></tr>
+<tr><td>A question was marked false with no reason, and nothing said which manoeuvre was meant.</td><td>Every answer shows its reason. Whatever decides the answer and is hard to see is also said in words.</td></tr>
+<tr><td>A push to production was bundled with registering the guard that would have asked about it, and was refused.</td><td>Ask the owner. A guard is never registered and bypassed in one step.</td></tr>
+<tr><td>Applying two dependency updates made the bot close its pull requests and remove its branches.</td><td>An action whose side effect is a removal is announced before it is taken. See <a href="#cleanup">Clean-up</a>.</td></tr>
+<tr><td>A first check of the playback reported 0 % because it hid the whole picture.</td><td>Make every check fail on purpose once.</td></tr>
+<tr><td>Settings on GitHub and the hosting could not be changed from a cloud session.</td><td>Write the exact clicks into the handover and the story, and say so early.</td></tr>
+</tbody></table></div>
+<h3>Two habits that mattered more than any tool</h3>
+<ul>
+  <li><strong>Evolutionary prototyping.</strong> The owner sees something before it is built. Each release is the prototype of the next. See <a href="#prototyping">Evolutionary prototyping</a>.</li>
+  <li><strong>Feedback intake.</strong> A report is recorded as given, reproduced, classified with the owner, turned into a story, and for a defect fixed with a test that fails without the fix. The owner's two screenshots led to a full QA round that found 14 more things. See <a href="#feedback">Feedback intake</a>.</li>
+</ul>
+<h3>Where a lesson goes in your own project</h3>
+<p>A lesson that stays in a conversation is lost with the session. Each one is written down in the piece of work that taught it.</p>
+<div class="tw"><table>
+<thead><tr><th>Kind of lesson</th><th>Where it is written</th></tr></thead>
+<tbody>
+<tr><td>A rule a program can check</td><td>A hook or a test, in the same change. The rule itself goes into <code>AGENTS.md</code> and the hook into the table in <code>docs/PROCESS.md</code>.</td></tr>
+<tr><td>A rule only a person can follow</td><td><code>AGENTS.md</code>, with its reason in <code>docs/PROCESS.md</code>.</td></tr>
+<tr><td>A defect that can recur</td><td>A test that fails without the fix. The rule behind it joins the QA plan.</td></tr>
+<tr><td>A trap that cost time</td><td>"Things a new session trips over" in <code>docs/HANDOVER.md</code>. It is removed when it no longer applies.</td></tr>
+<tr><td>Something the checks cannot tell</td><td>The table in <code>docs/QA.md</code>, with who can check it and the story that tracks it.</td></tr>
+<tr><td>Something only the owner can do</td><td>The handover and the story, with the exact clicks.</td></tr>
+</tbody></table></div>
+<p>The lessons table as Markdown, for a project that wants to start its own:</p>
+<div class="cb" data-l="Markdown"><pre>| What happened | What follows from it |
+| --- | --- |
+| &lt;What went wrong, in one or two sentences.&gt; | &lt;The rule, hook or test that now prevents it.&gt; |</pre></div>
+</section>
+
+</main>
+</div>
+
+<footer class="foot">
+  <p>Part of the claude-ready repository: https://github.com/KeyboardMonkey/claude-ready. Commands and addresses were read from the vendors' documentation on 22 December 2026.</p>
+</footer>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(function () {
+  "use strict";
+  var doc = document;
+  var root = doc.documentElement;
+  var live = doc.getElementById("live");
+  var list = doc.getElementById("tabs");
+  var tabs = Array.prototype.slice.call(doc.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return doc.getElementById(t.getAttribute("aria-controls")); });
+  var keys = tabs.map(function (t) { return t.getAttribute("data-key"); });
+  var current = -1;
+
+  /* Theme: day is the default; the choice is kept in localStorage. */
+  var toggle = doc.getElementById("theme-toggle");
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  }
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  toggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("claude-ready-theme", next); } catch (e) {}
+  });
+
+  /* Tabs: the selected one is kept in the address, so a link can point at it. */
+  function setHash(key) {
+    if (location.hash === "#" + key) return;
+    try { history.replaceState(null, "", "#" + key); }
+    catch (e) { try { location.hash = key; } catch (e2) {} }
+  }
+  function hashIndex() {
+    var key = location.hash.replace(/^#/, "");
+    try { key = decodeURIComponent(key); } catch (e) {}
+    return keys.indexOf(key);
+  }
+  function reveal(tab) {
+    var a = tab.getBoundingClientRect();
+    var b = list.getBoundingClientRect();
+    if (a.left < b.left) list.scrollLeft -= b.left - a.left + 16;
+    else if (a.right > b.right) list.scrollLeft += a.right - b.right + 16;
+    if (a.top < b.top) list.scrollTop -= b.top - a.top + 8;
+    else if (a.bottom > b.bottom) list.scrollTop += a.bottom - b.bottom + 8;
+  }
+  function select(i, opts) {
+    opts = opts || {};
+    tabs.forEach(function (tab, n) {
+      var on = n === i;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+      panels[n].hidden = !on;
+    });
+    var changed = current !== i;
+    current = i;
+    reveal(tabs[i]);
+    if (opts.focus) tabs[i].focus({ preventScroll: true });
+    if (opts.hash !== false) setHash(keys[i]);
+    if (opts.top && changed) {
+      var layout = doc.querySelector(".layout");
+      if (layout.getBoundingClientRect().top < 0) window.scrollTo(0, window.pageYOffset + layout.getBoundingClientRect().top);
+    }
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { select(i, { top: true }); });
+    tab.addEventListener("keydown", function (e) {
+      var n = -1;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = tabs.length - 1;
+      if (n < 0) return;
+      e.preventDefault();
+      select(n, { focus: true, top: true });
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var i = hashIndex();
+    if (i >= 0) select(i, { hash: false, top: true });
+  });
+  /* A link inside the text that names a section opens it at once; the address changes by itself. */
+  doc.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    var i = keys.indexOf(link.getAttribute("href").slice(1));
+    if (i >= 0) select(i, { hash: false, top: true });
+  });
+  var narrow = window.matchMedia ? window.matchMedia("(max-width: 60rem)") : null;
+  function orient() { list.setAttribute("aria-orientation", narrow && narrow.matches ? "horizontal" : "vertical"); }
+  orient();
+  if (narrow) {
+    if (narrow.addEventListener) narrow.addEventListener("change", orient);
+    else if (narrow.addListener) narrow.addListener(orient);
+  }
+
+  /* A link to the previous and the next section at the end of each one. */
+  panels.forEach(function (panel, i) {
+    var nav = doc.createElement("nav");
+    nav.className = "pager";
+    nav.setAttribute("aria-label", "Previous and next section");
+    [[i - 1, "Previous: "], [i + 1, "Next: "]].forEach(function (pair) {
+      var holder = doc.createElement("span");
+      if (pair[0] >= 0 && pair[0] < tabs.length) {
+        var a = doc.createElement("a");
+        a.href = "#" + keys[pair[0]];
+        a.textContent = pair[1] + tabs[pair[0]].lastChild.textContent;
+        holder.appendChild(a);
+      }
+      nav.appendChild(holder);
+    });
+    panel.appendChild(nav);
+  });
+  var first = hashIndex();
+  select(first >= 0 ? first : 0, { hash: false });
+
+  /* Copy: the clipboard interface first, a hidden text field as the fallback. */
+  function fallbackCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var field = doc.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.top = "-1000px";
+      field.style.opacity = "0";
+      doc.body.appendChild(field);
+      field.select();
+      var ok = false;
+      try { ok = doc.execCommand("copy"); } catch (e) {}
+      doc.body.removeChild(field);
+      if (ok) resolve(); else reject(new Error("copy failed"));
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return fallbackCopy(text);
+  }
+  // sig: U3llZCBJc2hhcSBCLiB8IGlzaGFxemFmYXIuY29t
+  function addBar(box, label, getText) {
+    var bar = doc.createElement("div");
+    bar.className = "cb-bar";
+    var name = doc.createElement("span");
+    name.className = "cb-label";
+    name.textContent = label;
+    var button = doc.createElement("button");
+    button.type = "button";
+    button.className = "copy-btn";
+    button.textContent = "Copy";
+    button.setAttribute("aria-label", "Copy: " + label);
+    var timer = 0;
+    button.addEventListener("click", function () {
+      copyText(getText()).then(function () {
+        button.textContent = "Copied";
+        button.classList.add("done");
+        live.textContent = "Copied: " + label;
+      }, function () {
+        button.textContent = "Select and copy";
+        live.textContent = "Copying failed. Select the text and copy it by hand.";
+      }).then(function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = "Copy";
+          button.classList.remove("done");
+          live.textContent = "";
+        }, 1600);
+      });
+    });
+    bar.appendChild(name);
+    bar.appendChild(button);
+    box.insertBefore(bar, box.firstChild);
+  }
+  Array.prototype.forEach.call(doc.querySelectorAll(".cb"), function (box) {
+    var pre = box.querySelector("pre");
+    pre.tabIndex = 0;
+    addBar(box, box.getAttribute("data-l") || "Text", function () { return pre.textContent.replace(/\n$/, ""); });
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll(".cl"), function (box) {
+    var title = box.getAttribute("data-title");
+    addBar(box, "Checklist " + title + ", as Markdown", function () {
+      var lines = ["## " + title, ""];
+      Array.prototype.forEach.call(box.querySelectorAll("label"), function (label) {
+        lines.push("- [ ] " + label.textContent.replace(/\s+/g, " ").trim());
+      });
+      return lines.join("\n");
+    });
+  });
+})();
+</script>
+</body>
+</html>

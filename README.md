@@ -1,66 +1,142 @@
 # claude-ready
 
-Everything I need to set up Claude Code, claude.ai and other AGENTS.md agents (Codex, Cursor, Copilot, Gemini CLI, Aider) on a new machine: rules, settings and hooks for Linux, macOS and Windows, plus my trialed and tested skills, plugins and MCP servers.
+A working method for building software with Claude Code, packaged so that a first-time builder can start with the right structure and anyone can continue a project from a new computer. It holds the rules, settings, hooks, document skeletons and skills, for Linux, macOS, Windows, cloud sessions and chat, plus a plugin that sets all of it up.
+
+The stack it sets up and checks: GitHub, Vercel, Cloudflare, Supabase and Atlassian (Jira and Confluence).
+
+## Start
+
+Pick the line that fits.
+
+**I use Claude Code** (terminal, desktop app or IDE). Install the plugin and run it:
+
+```
+/plugin marketplace add KeyboardMonkey/claude-ready
+```
+
+```
+/plugin install ready@claude-ready
+```
+
+```
+/ready:build
+```
+
+**I use Claude Code on the web, or the Claude apps.** Add the marketplace to your account (claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready`), start a new session and type `/ready:build`.
+
+**I use another assistant, or I do not want a plugin.** Say this to it:
+
+```
+Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.
+I want to set up a new project: <one sentence on what it is and for whom>.
+```
+
+**I want to read first.** Open [`guide/index.html`](./guide/index.html) in a browser: the whole method in tabs, with every command and prompt ready to copy. The same content as one Markdown file is [`docs/PLAYBOOK.md`](./docs/PLAYBOOK.md).
+
+## What you get
+
+| | |
+| --- | --- |
+| **A preflight** | `/ready:doctor` checks Git, Node, GitHub access and the connectors for Vercel, Supabase, Cloudflare and Atlassian, and says how to set up what is missing. |
+| **A structured start** | `/ready:build` asks the intake questions as multiple choice, creates the overview page, the epic and the first stories, the repository with `main` first, a wireframe before any code, hosting, database and domain. |
+| **A repository that explains itself** | `AGENTS.md` and `CLAUDE.md` at the root, settings and five hooks under `.claude/`, and documents under `docs/` that say where the project stands, how it is built, how it is checked and how it is released. |
+| **A fixed path for every change** | Plan, specification, design, build plan, build with tests, QA, release, handover. Six skills carry it: `/resume`, `/sprint`, `/qa`, `/release`, `/handover`, `/feedback`. |
+| **Guards that do not rely on memory** | A push to the production branch asks first. AI attribution in commits is blocked. Uncommitted or unpushed work is reported at the end of a turn. |
+| **An existing project brought into line** | `/ready:adopt` audits a repository against the checklist and changes nothing before you agree. |
 
 ## Layout
 
+Folders under `setup/` mirror the real paths on disk. `_USER_` stands for your user folder, `_REPO_` for a repository.
+
 ```
 claude-ready/
-  setup/        rules, settings and hooks
-    linux/        global/ (for ~, plus install.sh) and project/ (copy into a repo)
-    mac/          same, for /Users/<you>
-    windows/      same, for C:\Users\<you>, PowerShell hooks and install.ps1
-    web/          the instruction set to paste into claude.ai
-    tests/        hook test suite
-  skills/       tested skills, one folder each, copy into ~/.claude/skills
-  plugins/      my plugins as a local marketplace, plus a catalog of third-party ones
-  mcps/         tested MCP server configs in .mcp.json format, plus a catalog
+  BOOTSTRAP.md              instructions for an assistant that was pointed at this repository
+  guide/index.html          the method as a tabbed page with copy buttons
+  docs/PLAYBOOK.md          the method as one Markdown file
+  plugins/
+    ready/                  the plugin: nine skills, references, templates
+    _template/              start of a new plugin
+  setup/
+    linux/
+      global/home/_USER_/     = /home/<you>: .claude/CLAUDE.md, AGENTS.md, settings.json, hooks/; .codex/AGENTS.md
+      global/install.sh
+      project/_REPO_/         = <repo>: AGENTS.md, CLAUDE.md, .claude/, docs/, .env.example, .gitignore
+      project/install.sh
+    mac/                    the same for /Users/<you>
+    windows/                the same for C:\Users\<you>, with PowerShell hooks and installers
+    web/                    the rules as text for a chat assistant's instruction field
+    cloud/                  what a cloud session needs and cannot do
+    tests/                  tests for the hooks
+  skills/                   single skills to copy
+  mcps/                     MCP server entries for the stack
+  scripts/sync.mjs          writes every mirrored copy from its one source
 ```
-
-## Quick start on a new machine
-
-1. Clone the repository.
-2. Pick your OS folder under [`setup/`](./setup/) and run the installer in `global/`. It backs up anything it replaces.
-3. Copy the files in `project/` into each repository you want covered, including every repository you open in claude.ai/code cloud sessions. Fill in the Project section of `AGENTS.md`.
-4. Paste [`setup/web/instructions.md`](./setup/web/instructions.md) into claude.ai.
-5. Install the skills, plugins and MCP servers you need from [`skills/`](./skills/), [`plugins/`](./plugins/) and [`mcps/`](./mcps/).
-
-## What the setup gives you
-
-- **One rule set everywhere.** `AGENTS.md` holds the rules: accuracy, tone, working style, writing style, code and artifact conventions, git identity and attribution, tool transparency, blockers and the app-building workflow. `CLAUDE.md` imports it and adds Claude-specific tool rules.
-- **Enforcement where it matters.** `settings.json` switches off commit and PR attribution, denies reads of common secret files and asks before force-pushes, hard resets and `rm -rf`. Three hooks back up the rules:
-
-| Hook | Event | What it does |
-| --- | --- | --- |
-| `block-em-dash` | PreToolUse: Write, Edit, MultiEdit, NotebookEdit, Bash, GitHub and GitLab MCP | Blocks any em dash in written files, shell commands (heredocs, redirects, `sed -i`, commit messages) and GitHub calls |
-| `block-attribution` | PreToolUse: Bash, GitHub and GitLab MCP | Blocks AI attribution in git and gh commands, including message files passed with `-F`, `--file` or `--body-file`, and blocks commits whose author or committer email is not a GitHub noreply address |
-| `build-workflow-reminder` | UserPromptSubmit | When a prompt starts an app or automation, adds a reminder of the spec, diagram and wireframe workflow |
-
-Bypass switches for one session: `CLAUDE_ALLOW_EM_DASH=1`, `CLAUDE_ALLOW_ANY_EMAIL=1` (for a repository that needs a work address), `CLAUDE_SKIP_BUILD_REMINDER=1`.
 
 ## How the files fit together
 
 | Scope | Claude Code reads | Other agents read |
 | --- | --- | --- |
-| Global (local sessions) | `~/.claude/CLAUDE.md`, which imports `~/.claude/AGENTS.md`; `~/.claude/settings.json` | Codex: `~/.codex/AGENTS.md` |
-| Project (local and cloud) | `<repo>/CLAUDE.md`, which imports `<repo>/AGENTS.md`; `<repo>/.claude/settings.json` | `<repo>/AGENTS.md` |
-| claude.ai apps | The instructions field in Settings | |
+| User (local sessions) | `~/.claude/CLAUDE.md`, which imports `~/.claude/AGENTS.md`; `~/.claude/settings.json` | Codex: `~/.codex/AGENTS.md` |
+| Project (local and cloud) | `<repo>/CLAUDE.md`, which imports `<repo>/AGENTS.md`; `<repo>/.claude/settings.json`, hooks and skills | `<repo>/AGENTS.md` |
+| Chat apps | The instructions field of the account | The same field of that assistant |
 
-Precedence: instructions in the chat override the files. The project file wins over the global one on project matters, and the closest `AGENTS.md` to the edited file wins in a monorepo.
+Instructions in the chat override the files. The project file wins over the user file on project matters.
 
-## Keeping copies in sync
+Cloud sessions read only what is committed in the repository. They do not read user-level files, and they do not load plugins named in a repository's settings. That is why the project carries its own rules, hooks and skills.
 
-The rule text is identical in all six global `AGENTS.md` copies and in all three project copies. `setup/web/instructions.md` restates the same rules in fewer words. When you change a rule, change it everywhere (search the repo for the old wording) or ask an agent to do it in one pass.
+## Enforcement
+
+User-level hooks (Bash on Linux and macOS, PowerShell on Windows):
+
+| Hook | Event | What it does |
+| --- | --- | --- |
+| `block-em-dash` | PreToolUse | Blocks an em dash in written files, shell commands and GitHub calls |
+| `block-attribution` | PreToolUse | Blocks AI attribution in git and gh commands, and commits whose address is not a GitHub noreply address |
+| `build-workflow-reminder` | UserPromptSubmit | When a prompt starts an app or automation, adds a reminder of the build workflow |
+
+Project hooks (Node, the same files on every system):
+
+| Hook | Event | What it does |
+| --- | --- | --- |
+| `session-start.mjs` | SessionStart | Installs dependencies in a cloud session when the lockfile changed; prints where the project stands |
+| `guard-push.mjs` | PreToolUse | A push to a production branch asks the owner first |
+| `block-attribution.mjs` | PreToolUse | Blocks AI attribution in commits, pull requests, issues and releases |
+| `check-text.mjs` | PostToolUse | Reports a house-style violation in the file that was just written |
+| `stop-check.mjs` | Stop | Says once when work is uncommitted or unpushed |
+
+The em dash rule is the house style of this kit. Change the list at the top of `check-text.mjs` to make it yours.
+
+## Your identity, not someone else's
+
+The rules contain placeholders for the commit identity and the signature: `{{GIT_NAME}}`, `{{GIT_EMAIL}}`, `{{SIGNATURE}}`, `{{SIGNATURE_B64}}`. The installers and `/ready:build` ask for your values and fill them in. A placeholder that is left tells the agent to ask you.
+
+## Keeping the copies in sync
+
+Every file under `setup/<system>/project/_REPO_/`, the six user-level `AGENTS.md` copies and `docs/PLAYBOOK.md` are written from one source in `plugins/ready/`. Change the source, then:
+
+```bash
+node scripts/sync.mjs
+```
+
+```bash
+node scripts/sync.mjs --check
+```
 
 ## Testing
 
 ```bash
-setup/tests/hooks.test.sh setup/linux/project
+node --test setup/tests/project-hooks.test.mjs
 ```
 
 ```bash
-PWSH=/path/to/pwsh setup/tests/hooks.test.sh setup/windows/project
+setup/tests/hooks.test.sh setup/linux/global/home/_USER_/.claude/hooks
 ```
 
-- Bash hooks (Linux, macOS): 50 cases, each run with jq and with python3 only. All pass.
-- PowerShell hooks: the same 50 cases, run with PowerShell 7.4.6 on Linux. All pass. They have not been run on Windows itself or under Windows PowerShell 5.1, so run the checks in `setup/windows/global/README.md` before relying on them.
+```bash
+claude plugin validate ./plugins/ready
+```
+
+- Project hooks: 12 tests, run with Node 22 on Linux. All pass.
+- User-level Bash hooks: 50 cases, each run with jq and with python3 only. All pass.
+- User-level PowerShell hooks: the same 50 cases passed under PowerShell 7 on Linux at an earlier date. They, `install.ps1` and the project hooks have not been run on Windows itself; run the dry run first and check `/hooks` after installing.
+- The project hooks' exec form was proven to fire in a live Claude Code session on Linux.
