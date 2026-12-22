@@ -1,6 +1,6 @@
 # claude-ready
 
-A working method for building software with Claude Code, packaged so that a first-time builder can start with the right structure and anyone can continue a project from a new computer. It holds the rules, settings, hooks, document skeletons and skills, for Linux, macOS, Windows, cloud sessions and chat, plus a plugin that sets all of it up.
+A working method for building software with Claude Code, packaged so that a first-time builder can start with the right structure and anyone can continue a project from a new computer. It holds the rules, settings, hooks, document skeletons and skills, for Linux, macOS, Windows, cloud sessions and chat, plus a plugin, `vibe-ready`, that sets all of it up. The skills are named after the roles of a software shop, from the project manager who runs the sprint to the security architect who builds security into every step.
 
 The stack it sets up and checks: GitHub, Vercel, Cloudflare, Supabase and Atlassian (Jira and Confluence).
 
@@ -8,21 +8,21 @@ The stack it sets up and checks: GitHub, Vercel, Cloudflare, Supabase and Atlass
 
 Pick the line that fits.
 
-**I use Claude Code** (terminal, desktop app or IDE). Install the plugin and run it:
+**I use Claude Code** (terminal, desktop app or IDE). Install the plugin and type the one command, `/vibe-ready:build`. It works in an empty folder and in a project that already exists:
 
 ```
 /plugin marketplace add KeyboardMonkey/claude-ready
 ```
 
 ```
-/plugin install ready@claude-ready
+/plugin install vibe-ready@claude-ready
 ```
 
 ```
-/ready:build
+/vibe-ready:build
 ```
 
-**I use Claude Code on the web** (cloud sessions). Create an empty repository for the project first. Add the marketplace to your account (claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready`), start a new session on that repository and type `/ready:build`.
+**I use Claude Code on the web** (cloud sessions). Create an empty repository for the project first. Add the marketplace to your account (claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready`), start a new session on that repository and type `/vibe-ready:build`.
 
 **I use the Claude apps as a chat, or another assistant, or I do not want a plugin.** Say this to it:
 
@@ -31,20 +31,41 @@ Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and f
 I want to set up a new project: <one sentence on what it is and for whom>.
 ```
 
-The assistant then reads the method as text. In the Claude apps you can also upload the skills from `plugins/ready/skills/` one by one, where the app offers that.
+The assistant then reads the method as text. In the Claude apps you can also upload the skills from `plugins/vibe-ready/skills/` one by one, where the app offers that.
 
 **I want to read first.** Open [`guide/index.html`](./guide/index.html) in a browser: the whole method in tabs, with every command and prompt ready to copy. The same content as one Markdown file is [`docs/PLAYBOOK.md`](./docs/PLAYBOOK.md).
+
+## The roles
+
+The plugin's skills are the roles of a software shop. `build` is the command to start with; it calls the others.
+
+| Skill | The role in one line |
+| --- | --- |
+| `build` | The start command. Starts a project from the ground up, or aligns an existing one. |
+| `devops-engineer` | Checks tools, connectors, plugins and settings and walks the owner through what is missing. |
+| `cto` | Compares an existing project with the operating model and brings it in line. |
+| `engineering-manager` | Says where the project stands at the start of a session and what is next. |
+| `project-manager` | The orchestrator: plans the sprint in the tracker and runs it through the fixed path, calling the other roles at their step. |
+| `product-manager` | Takes feedback in and turns it into stories with acceptance criteria and priorities. |
+| `security-architect` | Builds security into the specification, the design, the build, QA and the release. |
+| `qa-analyst` | Runs the QA plan and keeps its record. |
+| `release-manager` | Releases after the owner's yes and verifies the live result. |
+| `technical-writer` | Rewrites the handover and keeps the documents true. |
+
+With the plugin a role is typed as `/vibe-ready:<skill>`. The last seven are copied into every project, where they are typed without the prefix.
 
 ## What you get
 
 | | |
 | --- | --- |
-| **A preflight** | `/ready:doctor` checks Git, Node, GitHub access and the connectors for Vercel, Supabase, Cloudflare and Atlassian, and says how to set up what is missing. |
-| **A structured start** | `/ready:build` asks the intake questions as multiple choice, creates the overview page, the epic and the first stories, the repository with `main` first, a wireframe before any code, hosting, database and domain. |
+| **One command** | `/vibe-ready:build` checks the prerequisites first and walks you through what is missing, one step at a time. In an empty folder it then starts the project from the ground up. In a folder that already holds a project it compares the project with the operating model, shows you the differences as a table and changes a file only after you agreed to it. |
+| **A preflight** | The DevOps engineer, `/vibe-ready:devops-engineer`, checks Git, Node, GitHub access, the connectors for Vercel, Supabase, Cloudflare and Atlassian, plugins, skills and settings, and says how to set up what is missing. |
+| **A structured start** | In a new project `/vibe-ready:build` asks the intake questions as multiple choice, creates the overview page, the epic and the first stories, the repository with `main` first, a wireframe before any code, hosting, database and domain. |
 | **A repository that explains itself** | `AGENTS.md` and `CLAUDE.md` at the root, settings and five hooks under `.claude/`, and documents under `docs/` that say where the project stands, how it is built, how it is checked and how it is released. |
-| **A fixed path for every change** | Plan, specification, design, build plan, build with tests, QA, release, handover. Six skills carry it: `/resume`, `/sprint`, `/qa`, `/release`, `/handover`, `/feedback`. |
+| **A fixed path for every change** | Plan, specification, design, build plan, build with tests, QA, release, handover. Seven roles carry it inside every project: `/engineering-manager`, `/project-manager`, `/product-manager`, `/security-architect`, `/qa-analyst`, `/release-manager`, `/technical-writer`. |
+| **Security in every step** | The security architect writes the threat model into the specification, the trust boundaries, secrets and row level security into the design, and runs a security pass before every release. A finding of severity high blocks the release. |
 | **Guards that do not rely on memory** | A push to the production branch asks first. AI attribution in commits is blocked. Uncommitted or unpushed work is reported at the end of a turn. |
-| **An existing project brought into line** | `/ready:adopt` audits a repository against the checklist and changes nothing before you agree. |
+| **An existing project brought in line** | The CTO, `/vibe-ready:cto`, audits a repository against the checklist and changes nothing before you agree. `/vibe-ready:build` calls it by itself when the folder already holds a project. |
 
 ## Layout
 
@@ -56,7 +77,7 @@ claude-ready/
   guide/index.html          the method as a tabbed page with copy buttons
   docs/PLAYBOOK.md          the method as one Markdown file
   plugins/
-    ready/                  the plugin: nine skills, references, templates
+    vibe-ready/             the plugin: ten skills, references, templates
     _template/              start of a new plugin
   setup/
     linux/
@@ -110,11 +131,11 @@ The em dash rule is the house style of this kit. To change it, change the list a
 
 ## Your identity, not someone else's
 
-The rules contain placeholders for the commit identity and the signature: `{{GIT_NAME}}`, `{{GIT_EMAIL}}`, `{{SIGNATURE}}`, `{{SIGNATURE_B64}}`. The global installers and `/ready:build` ask for your values and fill them in. The project installers copy the files as they are. A placeholder that is left tells the agent to ask you. A signature given as an empty text records that you want none.
+The rules contain placeholders for the commit identity and the signature: `{{GIT_NAME}}`, `{{GIT_EMAIL}}`, `{{SIGNATURE}}`, `{{SIGNATURE_B64}}`. The global installers and `/vibe-ready:build` ask for your values and fill them in. The credit at the end of this page and of each skill names who made the kit; it is not your identity and does not go into your commits or your files. The project installers copy the files as they are. A placeholder that is left tells the agent to ask you. A signature given as an empty text records that you want none.
 
 ## Keeping the copies in sync
 
-Every file under `setup/<system>/project/_REPO_/`, the six user-level `AGENTS.md` copies and `docs/PLAYBOOK.md` are written from one source in `plugins/ready/`. Change the source, then:
+Every file under `setup/<system>/project/_REPO_/`, the six user-level `AGENTS.md` copies and `docs/PLAYBOOK.md` are written from one source in `plugins/vibe-ready/`. Change the source, then:
 
 ```bash
 node scripts/sync.mjs
@@ -139,7 +160,7 @@ node --test setup/tests/installers.test.mjs
 ```
 
 ```bash
-claude plugin validate ./plugins/ready
+claude plugin validate ./plugins/vibe-ready
 ```
 
 - Project hooks: 12 tests, run with Node 22 on Linux. All pass.
@@ -148,3 +169,8 @@ claude plugin validate ./plugins/ready
 - User-level PowerShell hooks: the same 50 cases passed under PowerShell 7 on Linux at an earlier date. They, `install.ps1` and the project hooks have not been run on Windows itself; run the dry run first and check `/hooks` after installing.
 - PowerShell installers: changed on 22 December 2026 and not run since, on any system. They have no test.
 - The project hooks' exec form was proven to fire in a live Claude Code session on Linux.
+- The plugin `vibe-ready`, version 2.0.0, passes `claude plugin validate` and installs from a local marketplace with its ten skills. No session has typed `/vibe-ready:build` yet.
+
+## Credits
+
+Method and kit by Syed Ishaq B. | ishaqzafar.com

@@ -6,7 +6,7 @@ It was written from a real project, a learning app built over several weeks in c
 
 ## 0. How to use this file
 
-**With the plugin.** `/ready:build` starts a new project along this file, `/ready:adopt` audits an existing one against section 15.2, and the skills `resume`, `sprint`, `qa`, `release`, `handover` and `feedback` are the steps of sections 7 to 11.
+**With the plugin.** `/vibe-ready:build` is the one command to start with. In an empty folder it starts a new project along this file. In a folder that already holds a project it hands over to `/vibe-ready:cto`, which compares the project with section 15.2 and changes a file only after the owner agreed to it. The skills are named after the roles of a software shop (section 2.1); `engineering-manager`, `project-manager`, `product-manager`, `security-architect`, `qa-analyst`, `release-manager` and `technical-writer` carry sections 7 to 13.
 
 **Without the plugin.** Say this to the agent:
 
@@ -41,9 +41,28 @@ Words used: the **owner** is the person the project belongs to. A **session** is
 | What only the owner can reach | Repository settings, default branch, tags and branch deletion on GitHub; production branch on the hosting; devices; mailboxes; legal texts. | Writes the exact clicks into the handover and the story. Does not look for a way around. |
 | What only a person can judge | Speed on a real device, a real screen reader, professional sign-off of content. | Says so in the QA record and opens a story for it. |
 
+### 2.1 The roles of the shop
+
+A session takes one role at a time. Each role is a skill of the plugin; the seven marked "project" are also copied into every repository, so they work in cloud sessions.
+
+| Role | Skill | What the role does | In the project |
+|---|---|---|---|
+| The start command | `build` | Starts a project from the ground up, or aligns an existing one. Checks the prerequisites first. | |
+| DevOps engineer | `devops-engineer` | Checks tools, connectors, plugins and settings and walks the owner through what is missing. | |
+| CTO | `cto` | Compares an existing project with the operating model and brings it in line, file by file, after the owner agreed. | |
+| Engineering manager | `engineering-manager` | Says where the project stands at the start of a session and what is next (7.1). | project |
+| Project manager | `project-manager` | The orchestrator: plans the sprint in the tracker and runs it through the fixed path, calling the other roles at their step (8). | project |
+| Product manager | `product-manager` | Takes feedback in and turns it into stories with acceptance criteria and priorities (8). | project |
+| Security architect | `security-architect` | Builds security into the specification, the design, the build, QA and the release (13.1). | project |
+| QA analyst | `qa-analyst` | Runs the QA plan and keeps its record (10). | project |
+| Release manager | `release-manager` | Releases after the owner's yes and verifies the live result (11). | project |
+| Technical writer | `technical-writer` | Rewrites the handover and keeps the documents true (7.4). | project |
+
+With the plugin a role is typed as `/vibe-ready:<skill>`. Inside a project it is typed without the prefix, for example `/project-manager`.
+
 ## 3. Starting a project
 
-This section says why. The steps an assistant follows, in order, are in the `build` skill (`plugins/ready/skills/build/SKILL.md` of the claude-ready repository).
+This section says why. The steps an assistant follows, in order, are in the `build` skill (`plugins/vibe-ready/skills/build/SKILL.md` of the claude-ready repository).
 
 ### Step 1: clarify, before anything is created
 
@@ -95,7 +114,7 @@ One Jira project for all apps. One epic per app. Stories under it:
 ### Step 5: hosting and data
 
 1. Connect the hosting project to the repository after `main` exists. Check that the production branch is `main`.
-2. Create the database project in the region the data must stay in. Switch on row-level access rules before the first table holds data.
+2. Create the database project in the region the data must stay in. Switch on row level security before the first table holds data, with a policy per role.
 3. Put the settings into the hosting project's environment variables and their names into `.env.example`. No secret goes into the repository.
 4. Point the domain. Record every identifier (project ids, references, addresses) in `docs/DEVELOPMENT.md`. Identifiers are names; they are not secrets.
 
@@ -115,7 +134,7 @@ Write the specification and the design for the smallest version worth releasing,
 ├── .claude/
 │   ├── settings.json       permissions, hooks, attribution switched off (shared, committed)
 │   ├── hooks/              the checks that run by themselves
-│   └── skills/             the steps of the method, so they work in cloud sessions too
+│   └── skills/             the seven roles of the method, so they work in cloud sessions too
 ├── docs/
 │   ├── HANDOVER.md         where it stands, what is next, what waits for the owner; read first
 │   ├── PROCESS.md          how the work is done in this project
@@ -202,6 +221,8 @@ A handshake is the fixed exchange at a point where work changes hands. There are
 
 ### 7.1 Start of a session
 
+The engineering manager's handshake (`engineering-manager`).
+
 1. The session-start hook prints branch, last commit and open changes.
 2. Read `CLAUDE.md`, then `docs/HANDOVER.md`.
 3. Compare with reality: is the working tree clean, does the local branch match GitHub, is the live version the one the handover names?
@@ -227,6 +248,8 @@ A handshake is the fixed exchange at a point where work changes hands. There are
 
 ### 7.4 End of a session
 
+The technical writer's handshake (`technical-writer`).
+
 1. The checks pass.
 2. Everything is committed and pushed. Working branch always; `main` only with the owner's agreement.
 3. Stories are updated; finished ones are closed with what was done and how it was verified.
@@ -240,16 +263,18 @@ On a computer that has never seen the project: install Claude Code, sign in with
 
 ## 8. A sprint
 
-| Step | What happens | Written down in |
-|---|---|---|
-| 1. Plan | Pick stories from the epic. Each has a "Done when" list. | Jira |
-| 2. Specify | Add or change the numbered requirement. Mark the owner's decisions. | `docs/spec/spec.md` |
-| 3. Design | Say how it will be built and what it touches, before building. A paragraph is enough for a small change; none is skipped. | `docs/spec/design.md` |
-| 4. Build plan | Steps that can each be checked, and how each is checked. | The story, `docs/spec/build-plan.md` |
-| 5. Build | Small commits on the working branch. Tests are written with the change. | Git |
-| 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | `docs/QA.md` |
-| 7. Release | With the owner's agreement: bring `main` forward, check the deployment, check the live site. | `docs/DEVELOPMENT.md`, releases table |
-| 8. Hand over | Handover, stories, Confluence page. | `docs/HANDOVER.md`, Jira, Confluence |
+The project manager (`project-manager`) runs the sprint and calls the other roles at their step. The column "Security" says what the security architect adds at each step (13.1).
+
+| Step | What happens | Security | Written down in |
+|---|---|---|---|
+| 1. Plan | Pick stories from the epic. Each has a "Done when" list. | Open findings are stories with a severity; high ones come first. | Jira |
+| 2. Specify | Add or change the numbered requirement. Mark the owner's decisions. | Threat model, data classification, sign-in and roles, what must never happen. | `docs/spec/spec.md` |
+| 3. Design | Say how it will be built and what it touches, before building. A paragraph is enough for a small change; none is skipped. | Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. | `docs/spec/design.md` |
+| 4. Build plan | Steps that can each be checked, and how each is checked. | A test for each policy and each endpoint is in the plan. | The story, `docs/spec/build-plan.md` |
+| 5. Build | Small commits on the working branch. Tests are written with the change. | Input validated at the boundary, parameterised queries, no secret in client code, dependency audit. | Git |
+| 6. Check | The QA analyst runs the QA plan, in full for a release. Findings are fixed or become stories. | The security pass, area H. | `docs/QA.md` |
+| 7. Release | The release manager, with the owner's agreement: bring `main` forward, check the deployment, check the live site. | The gate: no open finding of severity high. | `docs/DEVELOPMENT.md`, releases table |
+| 8. Hand over | The technical writer: handover, stories, Confluence page. | Findings and what was not tested are in the handover. | `docs/HANDOVER.md`, Jira, Confluence |
 
 **Done means:** the checks pass; what is visible was looked at; the specification and the design describe the product as it now is; the work is committed and pushed; story, handover and Confluence page are current; the report says what was checked and what was not.
 
@@ -258,7 +283,7 @@ On a computer that has never seen the project: install Claude Code, sign in with
 Two habits that shaped the first project more than any tool:
 
 - **Evolutionary prototyping.** The owner sees something before it is built: a journey flowchart, an architecture diagram, a clickable low-fidelity wireframe. After the first release and before advanced features, a high-fidelity prototype. Each release is itself the prototype of the next: the first project went from a flat drawing (1.0) to a 3D scene (1.1) to a corrected and explained version (1.2), each step decided by what the owner saw in the one before. Both renderers stayed live side by side with a chooser, so a step forward never took away what worked.
-- **Feedback intake.** A report is recorded as given, with the screenshot and the address; reproduced; classified with the owner as defect, change or idea; turned into a story with "Done when"; and for a defect fixed with a test that fails without the fix. One report is one sighting: the owner's two screenshots of the first project led to a full QA round that found 14 more things.
+- **Feedback intake** (the product manager, `product-manager`). A report is recorded as given, with the screenshot and the address; reproduced; classified with the owner as defect, change or idea; turned into a story with "Done when" and a priority; and for a defect fixed with a test that fails without the fix. One report is one sighting: the owner's two screenshots of the first project led to a full QA round that found 14 more things.
 
 
 ## 9. Rules for the code and the text
@@ -292,18 +317,19 @@ Two habits that shaped the first project more than any tool:
 | E. Pages | Does every page load without errors in three window sizes, by day and by night? Anything sticking out sideways, failing to load, too small for a finger, too low in contrast? | A page sweep with measurements taken in the page. |
 | F. Keyboard | Can it be used without a mouse, is the focus visible? | Part of the flows. |
 | G. Build | Lint, types, production build. | The check commands. |
+| H. Security | Can a stranger, or a signed-in user, read or change what is not theirs? Does a secret leave the server? | The security architect's pass (13.1): database advisor, a test per policy, refused requests, headers, secret scan, a short penetration pass against the preview address only. |
 
 Limits: tap targets at least 24 by 24 CSS pixels, text contrast at least 4.5:1, or 3:1 for large text (WCAG 2.2, criteria 2.5.8 and 1.4.3).
 
-When: G and the tests on every commit; everything on every release; a fresh content read whenever the logic or a text template changes.
+When: G and the tests on every commit; everything, A to H, on every release; a fresh content read whenever the logic or a text template changes; H also after every change to sign-in, access rules or secrets.
 
 ### 10.2 What the checks cannot tell
 
-Every plan has this table: what is not covered, why, who can check it, and the story that tracks it. Typical rows: speed and heat on a real device, other browsers, screen reader output, anything that needs the owner's mailbox, professional sign-off of content.
+Every plan has this table: what is not covered, why, who can check it, and the story that tracks it. Typical rows: speed and heat on a real device, other browsers, screen reader output, anything that needs the owner's mailbox, professional sign-off of content, a full penetration test by a security professional.
 
 ### 10.3 A round
 
-1. Run everything. Record the numbers: "140 of 140", never "all good".
+1. Run everything, areas A to H. Record the numbers: "140 of 140", never "all good".
 2. For content: print a sample as plain text and give it to reviewers who have not seen the code's reasoning and who work each case out themselves. Two independent reviewers find more than one. **Check every finding against the code before changing anything**; reviewers are wrong too.
 3. Fix what is confirmed. Each fix that can recur becomes a test, and the rule behind it is added to the plan's list of rules.
 4. What stays open gets a story and a line in the record with the reason.
@@ -355,11 +381,25 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 ## 13. Security and data
 
 - Settings that are public by design (a publishable key, a project address) are still kept in environment variables and out of git, like every `.env` file. `.env.example` lists the names.
-- Every table that holds a person's data has row-level access rules from the start: a signed-in user reads and changes only their own rows. Check with the database's own advisor after each schema change.
+- Every table has row level security from the start, with a policy per role: a signed-in user reads and changes only their own rows. Check with the database's own security advisor after each schema change.
 - The app works without an account wherever that is possible. Data that can stay in the browser stays there.
 - No tracking, no advertising, no third-party scripts without a decision by the owner.
 - Before a site that collects personal data is announced publicly in Germany: Impressum (legal notice) and Datenschutzerklärung (privacy notice), and a mail provider of its own for sign-in mails.
 - Third-party material (pictures, textures, catalogues) is used only with a licence that allows it, and its source is recorded in `docs/`.
+
+### 13.1 Security in every step
+
+Security is not a step at the end. The security architect (`security-architect`) has a part in each step of the sprint path, and a step counts as done only when that part is true.
+
+| Step | What the security architect does | Done when |
+|---|---|---|
+| Specification | A short threat model in `docs/spec/spec.md`: what is worth protecting, who could misuse it, the three most likely abuses. Data classification: personal data yes or no, and where it is stored. Sign-in and roles. What must never happen. | The owner confirmed the list of what must never happen, and each abuse points to a requirement. |
+| Design | Trust boundaries in the architecture diagram. Secrets in the hosting's environment variables, never in the repository; `.env.example` holds names only. Row level security on every table, with a policy per role and a test per policy. Least privilege for tokens and connectors. Which third party gets which data. Security headers and content security policy. Rate limits on anything that costs money or sends messages. | Every table has its policies named, every secret has a home, every costly action has a limit with a number. |
+| Build | Input validated at the boundary, parameterised queries, no secret in client code (in Next.js only `NEXT_PUBLIC_` names reach the browser), `npm audit --omit=dev` or the stack's equivalent with a pinned lockfile, the settings' deny list for secret files, no personal data in logs. | The audit and the policy tests run with the checks and pass. |
+| QA | The security pass, area H, before every release: the database advisor reports no error; every policy has a test that proves a user cannot read or change another user's rows; a signed-out and a wrong-user request to every endpoint is refused; the response headers are checked on the preview address; the repository history is scanned for secrets; a short penetration pass runs against the preview address only. | All six are in the record with numbers, and every finding is a story with a severity. |
+| Release | The gate: no open finding of severity high; a secret that ever reached the repository or a log was rotated; the findings and what was not tested are in `docs/QA.md` and the handover. | All three are true. |
+
+Rules: a finding is a story in the tracker with a severity. A finding is never fixed silently. Testing happens only against the owner's own project and its preview address, never against anything the owner does not own.
 
 ## 14. How a session reports
 
@@ -380,7 +420,8 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root; the project section of `AGENTS.md` has its ten parts
 - [ ] `.claude/settings.json`: attribution off, allow list, five hooks registered; each hook tested by pipe
 - [ ] `docs/` with HANDOVER, PROCESS, DEVELOPMENT, QA, and `docs/spec/` with spec, design, build plan
-- [ ] `.claude/skills/` with resume, sprint, qa, release, handover, feedback
+- [ ] `.claude/skills/` with the seven roles: engineering-manager, project-manager, product-manager, security-architect, qa-analyst, release-manager, technical-writer
+- [ ] The sections "Security" of `docs/spec/spec.md` and `docs/spec/design.md` are filled, and `docs/QA.md` has area H
 - [ ] `.gitignore` and `.env.example`
 - [ ] `.github/workflows/checks.yml` with the project's own check commands; its first run passed
 - [ ] Hosting connected after `main` existed; production branch is `main`
@@ -392,11 +433,13 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 - [ ] Default branch and production branch are `main`; no branch without a purpose
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root, current, with the working agreement and the hooks table
 - [ ] The five hooks exist, are registered in `.claude/settings.json` and answer a piped sample event
+- [ ] The seven project skills are in `.claude/skills/` under their role names: `engineering-manager`, `project-manager`, `product-manager`, `qa-analyst`, `release-manager`, `technical-writer`, `security-architect`
 - [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`
 - [ ] A new session could continue from `docs/HANDOVER.md` alone
 - [ ] Every open piece of work is a story with a "Done when" list
 - [ ] An overview page names the live version and what was and was not checked
 - [ ] A QA plan exists and has at least one recorded round
+- [ ] The specification and the design each have their section "Security", filled; the QA plan has area H, and the last round recorded it
 - [ ] The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push
 - [ ] No secret in the repository or its history; `.env.example` lists the names
 - [ ] Commits carry the owner's identity with a noreply address and no tool attribution
@@ -413,7 +456,8 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 
 ### 15.4 Release
 
-- [ ] The QA plan was run in full and the round is recorded
+- [ ] The QA plan was run in full, areas A to H, and the round is recorded
+- [ ] No open security finding of severity high
 - [ ] The owner agreed to this release
 - [ ] `main` brought forward
 - [ ] Deployment ready and from the right commit
@@ -438,3 +482,5 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 | A learning section in a foreign language passed every automated check with wrong advice in eleven places and nine faulty sentences. | Content in a language is read in full by independent reviewers who check facts against sources and words against a dictionary. Each finding is verified before a change. Nothing is added from memory: every entry names the page it was taken from. |
 | The view switch that was added to a picture lay over a sign on a phone. | Whatever is laid over a picture gets a rule and a test for what may never be under it. |
 | The owner went to sleep and wanted the work to go on. | Ask every open question before, as choices. Record a release approval as a dated file that ends by itself. Park a blocker in the handover and go on with what does not depend on it. |
+
+Credits: Syed Ishaq B. | ishaqzafar.com

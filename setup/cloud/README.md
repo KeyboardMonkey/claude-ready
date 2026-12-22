@@ -9,7 +9,7 @@ A cloud session runs on a temporary machine that starts from a fresh clone of th
 | A paid Claude plan with Claude Code | The Claude account |
 | Access to the repository | Authorise GitHub at https://claude.ai/code and install the Claude GitHub App on the repositories you want to use |
 | The services of the stack | Connectors of the Claude account: https://claude.ai/customize/connectors. Add Vercel, Supabase, Cloudflare and Atlassian there, and a documentation connector |
-| The method's commands | The repository's own `.claude/skills` (copied in by `/ready:build`), or the plugin added to the account: claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready` |
+| The method's commands | The repository's own `.claude/skills` (seven role skills, copied in by `/vibe-ready:build`), or the plugin added to the account: claude.ai, Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready` |
 | Dependencies | The repository's SessionStart hook installs them when the lockfile changed |
 | Network access to other hosts | The environment's network setting. The default allows package registries; other hosts are added in the environment's settings |
 

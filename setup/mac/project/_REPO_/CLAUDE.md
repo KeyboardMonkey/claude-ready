@@ -28,13 +28,14 @@ Do not work around a hook. If one is wrong, fix the hook and say so.
 
 ## Skills in this repository
 
-`.claude/skills` holds the steps of the working method, so they work in every session, including cloud sessions that have no plugins:
+`.claude/skills` holds the roles of the working method, named after the roles of a software shop, so they work in every session, including cloud sessions that have no plugins:
 
-| Skill | When |
-| --- | --- |
-| `/resume` | At the start of a session: read the state, compare it with reality, say what comes next. |
-| `/sprint` | To take a story from plan to handover. |
-| `/qa` | To run a QA round and record it. |
-| `/release` | To bring `main` forward with the owner's agreement and check the live site. |
-| `/handover` | At the end of a session that changed something. |
-| `/feedback` | When the owner or a user reports that something is wrong, confusing or missing. |
+| Skill | The role | When |
+| --- | --- | --- |
+| `/engineering-manager` | Says where the project stands and what is next. | At the start of a session: read the state, compare it with reality, say what comes next. |
+| `/project-manager` | The orchestrator: plans the sprint and runs it through the fixed path, calling the other roles at their step. | To take a story from plan to handover. |
+| `/product-manager` | Turns feedback into stories with acceptance criteria and priorities. | When the owner or a user reports that something is wrong, confusing or missing. |
+| `/security-architect` | Builds security into the specification, the design, the build, QA and the release. | At each step of a sprint, and before every release. |
+| `/qa-analyst` | Runs the QA plan and keeps its record. | To run a QA round and record it. |
+| `/release-manager` | Releases after the owner's yes and verifies the live result. | To bring `main` forward with the owner's agreement and check the live site. |
+| `/technical-writer` | Rewrites the handover and keeps the documents true. | At the end of a session that changed something. |

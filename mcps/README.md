@@ -26,7 +26,7 @@ claude mcp add --scope user <name> -- <command> [args...]
 
 Option 2, for one repository: merge the server's entry into `<repo>/.mcp.json` under `mcpServers` and commit it, or let the CLI write it with `--scope project` in place of `--scope user`. Claude Code asks for approval before it uses project servers.
 
-Which scope to use: `plugins/ready/references/stack.md` says it in its opening section. A project that is also worked on in cloud sessions uses `--scope project` for every server, because user-level servers of a computer do not exist in a cloud session.
+Which scope to use: `plugins/vibe-ready/references/stack.md` says it in its opening section. A project that is also worked on in cloud sessions uses `--scope project` for every server, because user-level servers of a computer do not exist in a cloud session.
 
 `${VAR}` and `${VAR:-default}` expand in `command`, `args`, `env`, `url` and `headers`. Source: [Claude Code MCP docs](https://code.claude.com/docs/en/mcp).
 
@@ -42,4 +42,4 @@ Connectors of the Claude account are added at `https://claude.ai/customize/conne
 | Cloudflare | HTTP, sign-in in the browser | `cloudflare.mcp.json`, or a Cloudflare connector | Domain and DNS | A Cloudflare account. Older connectors cover Workers and storage only | File not tested; an older connector was used |
 | Context7 | HTTP, API key | `context7.mcp.json`, or the Context7 connector | Current documentation of frameworks and services | `CONTEXT7_API_KEY` for the file | Connector, in cloud sessions |
 
-The addresses were read from each vendor's documentation on 22 December 2026; the sources are listed in `plugins/ready/references/stack.md`. Sign in to a server that uses the browser with `/mcp` inside a session.
+The addresses were read from each vendor's documentation on 22 December 2026; the sources are listed in `plugins/vibe-ready/references/stack.md`. Sign in to a server that uses the browser with `/mcp` inside a session.

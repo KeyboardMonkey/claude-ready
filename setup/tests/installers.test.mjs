@@ -96,7 +96,7 @@ for (const [system, mirror] of Object.entries(SYSTEMS)) {
 
   test(`${system} global: an existing settings.json is kept byte for byte and the side file is written`, () => {
     const home = temp("home");
-    const mine = JSON.stringify({ enabledPlugins: { "ready@claude-ready": true }, extraKnownMarketplaces: { "claude-ready": { source: { source: "github", repo: "owner/name" } } } }, null, 2) + "\n";
+    const mine = JSON.stringify({ enabledPlugins: { "vibe-ready@claude-ready": true }, extraKnownMarketplaces: { "claude-ready": { source: { source: "github", repo: "owner/name" } } } }, null, 2) + "\n";
     mkdirSync(join(home, ".claude"));
     writeFileSync(join(home, ".claude", "settings.json"), mine);
 
@@ -118,7 +118,7 @@ for (const [system, mirror] of Object.entries(SYSTEMS)) {
 
   test(`${system} global: --replace-settings replaces settings.json and leaves a backup`, () => {
     const home = temp("home");
-    const mine = '{ "enabledPlugins": { "ready@claude-ready": true } }\n';
+    const mine = '{ "enabledPlugins": { "vibe-ready@claude-ready": true } }\n';
     mkdirSync(join(home, ".claude"));
     writeFileSync(join(home, ".claude", "settings.json"), mine);
 

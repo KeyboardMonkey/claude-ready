@@ -1,0 +1,73 @@
+# <Project>: how the work is done
+
+The rules are in `AGENTS.md`. This file gives the reasons and the detail. Change it when the way of working changes.
+
+## 1. Principles
+
+1. **The repository is the memory.** A session's conversation is gone when the session ends. What a later session needs is written into the repository or the tracker, in the same piece of work that made it true.
+2. **Local and remote hold the same thing.** Commit and push when a step is finished and before a session ends.
+3. **Anyone with the owner's accounts can continue from a new computer.** Nothing that is needed lives on one machine only.
+4. **The tracker says what is open, the repository says what is true.**
+5. **A release is the owner's decision.** Everything up to the release is prepared without asking. The push that changes the live site is agreed first.
+6. **Say what was checked and what was not.** A passing script proves what it tests and nothing else.
+7. **Nothing is deleted without asking.**
+8. **A rule that a program can check becomes a hook or a test.**
+
+## 2. The documents
+
+| Document | Question it answers | Changed when |
+| --- | --- | --- |
+| `AGENTS.md`, `CLAUDE.md` | Which rules does a session follow here? | A rule is added or a check is automated. |
+| `docs/HANDOVER.md` | Where does the project stand right now, what is next, what waits for the owner? | At the end of every session that changed something. |
+| `docs/spec/spec.md` | What must the product do, for whom, and what is out of scope? | A requirement or an owner decision changes. |
+| `docs/spec/design.md` | How is it built, and why this way? | The structure or a design decision changes. |
+| `docs/spec/build-plan.md` | In which order is it built? | A milestone is reached or the plan changes. |
+| `docs/DEVELOPMENT.md` | How do I set it up, check it, release it; where is everything hosted? | A command, a branch rule or an identifier changes. |
+| `docs/QA.md` | What does a release have to pass, and what did each round find? | The plan changes, and after every QA round. |
+| `docs/PROCESS.md` (this file) | How is the work done? | The way of working changes. |
+
+## 3. A sprint
+
+A sprint is one coherent piece of work that ends with a release. The project manager (`/project-manager`) runs it and calls the other roles at their step. Security is part of every step: the column "Security" says what the security architect (`/security-architect`) adds.
+
+| Step | What happens | Security | Who | Written down in |
+| --- | --- | --- | --- | --- |
+| 1. Plan | Pick stories. Each has a "Done when" list. | Open findings are stories with a severity; high ones come first. | Project manager | Tracker |
+| 2. Specify | Add or change the numbered requirement. Mark the owner's decisions. | Threat model, data classification, sign-in and roles, what must never happen. | Project manager, security architect | `docs/spec/spec.md` |
+| 3. Design | Say how it will be built and what it touches, before building. For something visible: a wireframe or a prototype the owner has seen. | Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. | Project manager, security architect | `docs/spec/design.md` |
+| 4. Build plan | Steps that can each be checked, and how. | A test for each policy and each endpoint is in the plan. | Project manager | The story, `docs/spec/build-plan.md` |
+| 5. Build | Small commits on the working branch. Tests are written with the change. | Input validated at the boundary, parameterised queries, no secret in client code, dependency audit. | Project manager, security architect | Git |
+| 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | The security pass, area H. | QA analyst (`/qa-analyst`), security architect | `docs/QA.md` |
+| 7. Release | With the owner's agreement: bring `main` forward, check the deployment, check the live site. | The gate: no open finding of severity high. | Release manager (`/release-manager`) | `docs/DEVELOPMENT.md`, releases table |
+| 8. Hand over | Handover, stories, overview page. | Findings and what was not tested are in the handover. | Technical writer (`/technical-writer`) | `docs/HANDOVER.md`, tracker |
+
+A session starts with the engineering manager (`/engineering-manager`), who says where the project stands and what is next.
+
+**Done means:** the checks pass; what is visible was looked at; the specification and the design describe the product as it now is; the work is committed and pushed; story, handover and overview page are current; the report says what was checked and what was not.
+
+## 4. Feedback
+
+Feedback from the owner or a user is taken in by the product manager (`/product-manager`), the same way every time:
+
+1. Write it down as it was given, with the screenshot or the address that shows it.
+2. Reproduce it. An address that shows the exact case goes into the story.
+3. Decide with the owner whether it is a defect (fix now), a change (specify first) or an idea (backlog).
+4. It becomes a story with "Done when" and a priority. A defect also gets a test that fails without the fix.
+
+## 5. Hooks
+
+| Hook | Event | What it does |
+| --- | --- | --- |
+| `session-start.mjs` | SessionStart | Installs dependencies in a cloud session when the lockfile changed; prints where the project stands. |
+| `guard-push.mjs` | PreToolUse, Bash | A push to a production branch asks the owner first. A dated approval in `.claude/release-approval.json` lifts this until it expires. |
+| `block-attribution.mjs` | PreToolUse, Bash | Blocks AI attribution in commits, pull requests, issues and releases. |
+| `check-text.mjs` | PostToolUse, Write and Edit | Reports a house-style violation in the file that was just written. |
+| `stop-check.mjs` | Stop | Says once when work is uncommitted or unpushed at the end of a turn. |
+
+A hook is tested by piping a sample event into it before it is registered, and it is never registered and bypassed in one step.
+
+On the Git host, `.github/workflows/checks.yml` runs the check commands for every push and every pull request. It is the same idea as a hook: a rule a program can check.
+
+## 6. Continuing from a new computer
+
+The test for all of the above: on a computer that has never seen the project, install Claude Code, sign in with the owner's account and open the repository. The session reads `AGENTS.md`, the hook prints the state, the handover says what is next, the connectors give access to tracker, hosting and database. If a step needs something that is in none of these, the documentation has a defect, and it is fixed there.

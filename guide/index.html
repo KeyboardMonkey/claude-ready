@@ -216,58 +216,61 @@ pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
 <h3>Three ways to use it</h3>
 <p class="read-on">The commands and addresses in this guide were checked against the vendors' pages. Read from the documentation on 22 December 2026. Vendors change them, so look at the cited page when a command fails.</p>
 <h4>1. With the plugin, in Claude Code</h4>
-<p>The plugin is named <code>ready</code>. It lives in the marketplace <code>claude-ready</code>. Type these two lines inside a Claude Code session:</p>
+<p>The plugin is named <code>vibe-ready</code>. It lives in the marketplace <code>claude-ready</code>. Type these two lines inside a Claude Code session:</p>
 <div class="cb" data-l="Claude Code"><pre>/plugin marketplace add KeyboardMonkey/claude-ready
-/plugin install ready@claude-ready</pre></div>
+/plugin install vibe-ready@claude-ready</pre></div>
 <p>The same from a shell:</p>
 <div class="cb" data-l="Terminal"><pre>claude plugin marketplace add KeyboardMonkey/claude-ready
-claude plugin install ready@claude-ready</pre></div>
-<p>Then start a new project:</p>
-<div class="cb" data-l="Claude Code"><pre>/ready:build</pre></div>
+claude plugin install vibe-ready@claude-ready</pre></div>
+<p>Then type the one command. It checks the prerequisites first and walks you through what is missing, one step at a time. In an empty folder it starts a new project. In a folder that already holds a project it compares the project with the operating model, shows the differences as a table and changes a file only after you agreed to it:</p>
+<div class="cb" data-l="Claude Code"><pre>/vibe-ready:build</pre></div>
+<p>The ten skills are named after the roles of a software shop:</p>
 <div class="tw"><table>
-<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<thead><tr><th>Command</th><th>The role</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/ready:build</code></td><td>Starts a new project: preflight, intake, tracker, repository, rules, hooks and documents, a wireframe before any code, the first sprint.</td></tr>
-<tr><td><code>/ready:doctor</code></td><td>Checks that the session has every tool, connector, rule and hook the method uses, and says how to set up what is missing.</td></tr>
-<tr><td><code>/ready:adopt</code></td><td>Audits an existing repository against the checklist, reports, waits for the go-ahead, then brings it into line.</td></tr>
-<tr><td><code>/ready:resume</code></td><td>Starts a session on an existing project: reads the handover, compares it with reality, says what comes next.</td></tr>
-<tr><td><code>/ready:sprint</code></td><td>Takes one piece of work from plan to handover along the fixed path.</td></tr>
-<tr><td><code>/ready:qa</code></td><td>Runs a quality assurance round and records it.</td></tr>
-<tr><td><code>/ready:release</code></td><td>Asks the owner, brings <code>main</code> forward, checks the deployment and the live site, records the release.</td></tr>
-<tr><td><code>/ready:handover</code></td><td>Ends a session so that the next one can continue on any computer.</td></tr>
-<tr><td><code>/ready:feedback</code></td><td>Turns a bug report, a screenshot or an idea into a story and checked work.</td></tr>
+<tr><td><code>/vibe-ready:build</code></td><td>The start command</td><td>Starts a project from the ground up, or aligns an existing one: preflight, intake, tracker, repository, rules, hooks and documents, a wireframe before any code, the first sprint.</td></tr>
+<tr><td><code>/vibe-ready:devops-engineer</code></td><td>DevOps engineer</td><td>Checks that the session has every tool, connector, plugin, skill, setting, rule and hook the method uses, and walks the owner through what is missing.</td></tr>
+<tr><td><code>/vibe-ready:cto</code></td><td>CTO</td><td>Compares an existing project with the operating model, shows the differences as a table, waits for the go-ahead, then brings it in line.</td></tr>
+<tr><td><code>/vibe-ready:engineering-manager</code></td><td>Engineering manager</td><td>Says where the project stands at the start of a session and what is next: reads the handover, compares it with reality.</td></tr>
+<tr><td><code>/vibe-ready:project-manager</code></td><td>Project manager</td><td>The orchestrator. Plans the sprint in the tracker and runs it through the fixed path, calling the other roles at their step.</td></tr>
+<tr><td><code>/vibe-ready:product-manager</code></td><td>Product manager</td><td>Takes feedback in and turns a bug report, a screenshot or an idea into stories with acceptance criteria and priorities.</td></tr>
+<tr><td><code>/vibe-ready:security-architect</code></td><td>Security architect</td><td>Builds security into the specification, the design, the build, QA and the release.</td></tr>
+<tr><td><code>/vibe-ready:qa-analyst</code></td><td>QA analyst</td><td>Runs the QA plan and keeps its record.</td></tr>
+<tr><td><code>/vibe-ready:release-manager</code></td><td>Release manager</td><td>Asks the owner, brings <code>main</code> forward, checks the deployment and the live site, records the release.</td></tr>
+<tr><td><code>/vibe-ready:technical-writer</code></td><td>Technical writer</td><td>Rewrites the handover and keeps the documents true, so that the next session can continue on any computer.</td></tr>
 </tbody></table></div>
 <h4>2. On claude.ai, for cloud sessions</h4>
 <p>Create an empty repository for the project first. Then open claude.ai and go to Customize, Plugins, Add, Add marketplace. Enter:</p>
 <div class="cb" data-l="Marketplace"><pre>KeyboardMonkey/claude-ready</pre></div>
-<p>Start a new session on that repository and type <code>/ready:build</code>. Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, its hooks and its rules. For that reason <code>/ready:build</code> copies six skills into each project. Inside the project they are typed without a prefix:</p>
-<div class="cb" data-l="Skills inside a project"><pre>/resume
-/sprint
-/qa
-/release
-/handover
-/feedback</pre></div>
+<p>Start a new session on that repository and type <code>/vibe-ready:build</code>. Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, its hooks and its rules. For that reason <code>/vibe-ready:build</code> copies seven skills into each project. Inside the project they are typed without a prefix:</p>
+<div class="cb" data-l="Skills inside a project"><pre>/engineering-manager
+/project-manager
+/product-manager
+/security-architect
+/qa-analyst
+/release-manager
+/technical-writer</pre></div>
 <h4>3. Without any plugin, with any assistant</h4>
-<p>This works in a chat in the Claude apps, in ChatGPT and in other assistants that can read a web page. The kit does not rely on the plugin reaching a chat. Where the Claude app offers it, single skills from <code>plugins/ready/skills/</code> can be uploaded as well. Tell the assistant:</p>
+<p>This works in a chat in the Claude apps, in ChatGPT and in other assistants that can read a web page. The kit does not rely on the plugin reaching a chat. Where the Claude app offers it, single skills from <code>plugins/vibe-ready/skills/</code> can be uploaded as well. Tell the assistant:</p>
 <div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.</pre></div>
 <h3>A project from idea to release</h3>
-<p>This is the order <code>/ready:build</code> works in. Each step has its own section in this guide.</p>
+<p>This is the order <code>/vibe-ready:build</code> works in for a new project. Each step has its own section in this guide. In a folder that already holds a project, step 1 is the same and the CTO takes over after it: see <a href="#cleanup">Clean-up</a>.</p>
 <ol>
-  <li><strong>Preflight.</strong> The doctor checks tools, connectors, rules and hooks. Nothing is created before it is settled. See <a href="#setup">Setup by environment</a>.</li>
+  <li><strong>Preflight.</strong> The DevOps engineer checks tools, connectors, plugins, skills, settings, rules and hooks. What is missing is set up with the owner, one step at a time. Nothing is created before it is settled. See <a href="#setup">Setup by environment</a>.</li>
   <li><strong>Who the owner is.</strong> The commit identity, an optional signature, the user-level rules.</li>
   <li><strong>Intake.</strong> Fourteen questions and three more, each a choice between named options. See <a href="#planning">Ideation and planning</a>.</li>
   <li><strong>Tracker and overview page.</strong> One epic, the first stories, one page. See <a href="#management">Project management</a>.</li>
   <li><strong>Repository.</strong> The first commit on <code>main</code>, with rules, settings, hooks, skills and documents. See <a href="#development">Development</a>.</li>
-  <li><strong>Show before building.</strong> A journey flowchart, an architecture diagram, a clickable wireframe. See <a href="#design">Design</a> and <a href="#prototyping">Evolutionary prototyping</a>.</li>
+  <li><strong>Show before building.</strong> A journey flowchart, an architecture diagram, a clickable wireframe. The security architect fills the sections "Security" of the specification and the design. See <a href="#design">Design</a> and <a href="#prototyping">Evolutionary prototyping</a>.</li>
   <li><strong>Hosting, data, domain.</strong> See <a href="#deployment">Deployment</a>.</li>
-  <li><strong>First sprint.</strong> Build with tests, QA, a release the owner agreed to. See <a href="#qa">Testing and QA</a>.</li>
+  <li><strong>First sprint.</strong> The project manager runs it: build with tests, QA with the security pass, a release the owner agreed to. See <a href="#qa">Testing and QA</a>.</li>
   <li><strong>Handover.</strong> The state is written down for the next session. See <a href="#documentation">Documentation</a>.</li>
 </ol>
 <h3>What is in the repository</h3>
 <div class="cb" data-l="File tree"><pre>claude-ready/
 ├── BOOTSTRAP.md            instructions for any assistant that was pointed at the repository
 ├── guide/index.html        this guide
-├── plugins/ready/          the plugin: skills, references, templates
+├── plugins/vibe-ready/     the plugin: ten skills, references, templates
 ├── setup/
 │   ├── linux/
 │   │   ├── global/         mirrors the home folder; install.sh
@@ -291,11 +294,11 @@ claude plugin install ready@claude-ready</pre></div>
   <li>What does success look like, in something that can be checked?</li>
   <li>What is the smallest version worth releasing?</li>
   <li>What is out of scope?</li>
-  <li>Which data does it store, and whose? This decides the database region, the access rules and the legal pages.</li>
+  <li>Which data does it store, and whose, and is any of it personal data (a name, an address, an email address, a location, anything that points to one person)? This decides the database region, the access rules and the legal pages.</li>
   <li>Which other services does it integrate with?</li>
   <li>Where does it run, and under which address? Default: Vercel for a web app, Supabase for data in the region the data must stay in, a subdomain of the owner's domain through a CNAME at Cloudflare.</li>
-  <li>Sign-in and security: who may see what?</li>
-  <li>Limits: budget, time, things that must not happen.</li>
+  <li>Sign-in and security: do people sign in, by which method, which roles exist, and who may see and change what?</li>
+  <li>Limits: budget, time, and the things that must never happen (for example one user reading another user's data, or a bill that grows without a cap).</li>
   <li>Private or public repository? Default: private.</li>
   <li>The short name. It becomes the repository name, the tracker label <code>app-&lt;name&gt;</code>, the story prefix and the title of the overview page.</li>
   <li>Where is the work tracked? Which Jira project (the session lists the existing ones, or offers to create one), and which Confluence space and parent page for the overview page. Without a tracker: <code>docs/BACKLOG.md</code>.</li>
@@ -317,11 +320,11 @@ Cover:
 3. What success looks like, in something that can be checked.
 4. The smallest version worth releasing.
 5. What is out of scope.
-6. Which data it stores and whose.
+6. Which data it stores and whose, and whether any of it is personal data.
 7. Integrations with other services.
 8. Where it runs and under which address.
-9. Sign-in and security: who may see what.
-10. Limits: budget, time, things that must not happen.
+9. Sign-in and security: whether people sign in, by which method, which roles exist, who may see and change what.
+10. Limits: budget, time, and the things that must never happen.
 11. Private or public repository.
 12. The short name for the repository, the tracker label and the story prefix.
 13. Where the work is tracked: which Jira project and which Confluence space and parent page, or docs/BACKLOG.md without a tracker.
@@ -338,7 +341,7 @@ Write the answers into docs/spec/spec.md (what and why), docs/spec/design.md (ex
 <tr><td><code>docs/spec/design.md</code></td><td>The experience, the architecture, the choices and their reasons, the guardrails.</td></tr>
 <tr><td><code>docs/spec/build-plan.md</code></td><td>The milestones, the smallest releasable version first.</td></tr>
 </tbody></table></div>
-<p>The specification has seven parts. Requirements are numbered and never renumbered. An owner decision is marked as one, with its date.</p>
+<p>The specification has eight parts. Part 6, "Security", is filled by the security architect. Requirements are numbered and never renumbered. An owner decision is marked as one, with its date.</p>
 <div class="cb" data-l="docs/spec/spec.md"><pre># &lt;Project&gt;: specification
 
 ## 1. Purpose
@@ -362,12 +365,31 @@ Write the answers into docs/spec/spec.md (what and why), docs/spec/design.md (ex
 | --- | --- | --- | --- |
 | &lt;What&gt; | &lt;Whose&gt; | &lt;Browser, database and region&gt; | &lt;Who&gt; |
 
-## 6. Owner decisions
+## 6. Security
+### Threat model
+- Worth protecting: &lt;data, accounts, money, the owner's name&gt;.
+- Who could misuse it: &lt;a stranger, a signed-in user, a former user, a script&gt;.
+- The three most likely abuses, each with the requirement that prevents it.
+
+### Data classification
+| Data | Personal data | Where it is stored | Kept for |
+| --- | --- | --- | --- |
+| &lt;What&gt; | &lt;yes, no&gt; | &lt;Browser, database and region, third party&gt; | &lt;How long&gt; |
+
+### Sign-in and roles
+| Role | Signs in with | May read | May change |
+| --- | --- | --- | --- |
+| &lt;Visitor, user, admin&gt; | &lt;Method, or "no sign-in"&gt; | &lt;What&gt; | &lt;What&gt; |
+
+### What must never happen
+- &lt;For example: one user reads another user's rows.&gt;
+
+## 7. Owner decisions
 | Date | Decision |
 | --- | --- |
 | &lt;date&gt; | &lt;What was decided, and between which options.&gt; |
 
-## 7. Backlog
+## 8. Backlog
 Ideas and later versions, each with its story key. Nothing here is promised.</pre></div>
 <h3>The overview page</h3>
 <p>One page per project, in the Confluence space the owner uses for project ideas. It is the overview for a reader outside the repository.</p>
@@ -436,18 +458,18 @@ Labels:  app-&lt;name&gt;, area-app | area-setup | area-deploy, agent-ready | ne
   <li>Nothing secret goes into Jira or Confluence.</li>
 </ul>
 <h3>A sprint</h3>
-<p>Every piece of work follows the same path. No step is skipped. For a small change a step can be one paragraph.</p>
+<p>Every piece of work follows the same path. No step is skipped. For a small change a step can be one paragraph. The project manager (<code>/project-manager</code>) runs the sprint and calls the other roles at their step. The column "Security" says what the security architect (<code>/security-architect</code>) adds.</p>
 <div class="tw"><table>
-<thead><tr><th>Step</th><th>What happens</th><th>Written down in</th></tr></thead>
+<thead><tr><th>Step</th><th>What happens</th><th>Security</th><th>Written down in</th></tr></thead>
 <tbody>
-<tr><td>1. Plan</td><td>Pick stories from the epic. Each has a "Done when" list. If one is missing, the session writes it and the owner confirms it. The story is marked as started.</td><td>Jira</td></tr>
-<tr><td>2. Specify</td><td>Add or change the numbered requirement. Mark the owner's decisions with their date.</td><td><code>docs/spec/spec.md</code></td></tr>
-<tr><td>3. Design</td><td>Say how it will be built and what it touches, before building. For anything a user sees, show a wireframe or a prototype first and wait for the owner's feedback.</td><td><code>docs/spec/design.md</code></td></tr>
-<tr><td>4. Build plan</td><td>Steps that can each be checked, and how each is checked.</td><td>The story, <code>docs/spec/build-plan.md</code></td></tr>
-<tr><td>5. Build</td><td>Small commits on the working branch, each passing the checks. Tests are written with the change.</td><td>Git</td></tr>
-<tr><td>6. Check</td><td>The QA plan, in full for a release. Findings are fixed or become stories.</td><td><code>docs/QA.md</code></td></tr>
-<tr><td>7. Release</td><td>With the owner's agreement: bring <code>main</code> forward, check the deployment, check the live site.</td><td><code>docs/DEVELOPMENT.md</code>, releases table</td></tr>
-<tr><td>8. Hand over</td><td>Handover, stories, overview page.</td><td><code>docs/HANDOVER.md</code>, Jira, Confluence</td></tr>
+<tr><td>1. Plan</td><td>Pick stories from the epic. Each has a "Done when" list. If one is missing, the session writes it and the owner confirms it. The story is marked as started.</td><td>Open findings are stories with a severity. High ones come first.</td><td>Jira</td></tr>
+<tr><td>2. Specify</td><td>Add or change the numbered requirement. Mark the owner's decisions with their date.</td><td>Threat model, data classification, sign-in and roles, what must never happen.</td><td><code>docs/spec/spec.md</code></td></tr>
+<tr><td>3. Design</td><td>Say how it will be built and what it touches, before building. For anything a user sees, show a wireframe or a prototype first and wait for the owner's feedback.</td><td>Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits.</td><td><code>docs/spec/design.md</code></td></tr>
+<tr><td>4. Build plan</td><td>Steps that can each be checked, and how each is checked.</td><td>A test for each policy and each endpoint is in the plan.</td><td>The story, <code>docs/spec/build-plan.md</code></td></tr>
+<tr><td>5. Build</td><td>Small commits on the working branch, each passing the checks. Tests are written with the change.</td><td>Input validated at the boundary, parameterised queries, no secret in client code, dependency audit.</td><td>Git</td></tr>
+<tr><td>6. Check</td><td>The QA analyst runs the QA plan, in full for a release. Findings are fixed or become stories.</td><td>The security pass, area H.</td><td><code>docs/QA.md</code></td></tr>
+<tr><td>7. Release</td><td>The release manager, with the owner's agreement: bring <code>main</code> forward, check the deployment, check the live site.</td><td>The gate: no open finding of severity high.</td><td><code>docs/DEVELOPMENT.md</code>, releases table</td></tr>
+<tr><td>8. Hand over</td><td>The technical writer: handover, stories, overview page.</td><td>Findings and what was not tested are in the handover.</td><td><code>docs/HANDOVER.md</code>, Jira, Confluence</td></tr>
 </tbody></table></div>
 <p><strong>Done means:</strong> the checks pass. What is visible was looked at. The specification and the design describe the product as it now is. The work is committed and pushed. Story, handover and overview page are current. The report says what was checked and what was not.</p>
 <h3>The working agreement</h3>
@@ -565,8 +587,9 @@ Show me each one and wait for my feedback. Change the wireframe until I say it i
 <tr><td>3. Structure of the code</td><td>One table: path, responsibility, depends on.</td></tr>
 <tr><td>4. Design decisions</td><td>One table: decision, alternatives considered, why this one.</td></tr>
 <tr><td>5. Guardrails</td><td>The hooks and rules chosen for this project and what each enforces. The skills and plugins its sessions use.</td></tr>
-<tr><td>6. Testing</td><td>One table: what, how it is tested, where.</td></tr>
-<tr><td>7. Known simplifications</td><td>Where the product is simpler than reality, on purpose, and what that means for a user.</td></tr>
+<tr><td>6. Security</td><td>Trust boundaries, where secrets live, row level security per table and role, least privilege, third parties, security headers and content security policy, rate limits. Filled by the security architect before code is written.</td></tr>
+<tr><td>7. Testing</td><td>One table: what, how it is tested, where.</td></tr>
+<tr><td>8. Known simplifications</td><td>Where the product is simpler than reality, on purpose, and what that means for a user.</td></tr>
 </tbody></table></div>
 <h3>The design decisions table</h3>
 <p>Each decision gets one row: what was chosen, what else was considered, and why this one.</p>
@@ -585,7 +608,7 @@ Show me each one and wait for my feedback. Change the wireframe until I say it i
 | --- | --- | --- |
 | &lt;What&gt; | &lt;What else&gt; | &lt;Reason&gt; |
 
-## 7. Known simplifications
+## 8. Known simplifications
 
 - &lt;Where the product is simpler than reality, on purpose, and what that means for a user.&gt;</pre></div>
 <p>A decision by the owner is also recorded in the specification and in the decision log of the overview page, each time with its date.</p>
@@ -611,10 +634,13 @@ Show me each one and wait for my feedback. Change the wireframe until I say it i
 <h3>Data and security by design</h3>
 <ul>
   <li>The app works without an account wherever that is possible. Data that can stay in the browser stays there.</li>
-  <li>Every table that holds a person's data has row-level access rules from the start. A signed-in user reads and changes only their own rows.</li>
+  <li>Every table has row level security from the start, with a policy per role and a test per policy. A signed-in user reads and changes only their own rows.</li>
+  <li>Secrets live in the hosting's environment variables, never in the repository. <code>.env.example</code> holds names only. In Next.js only names that begin with <code>NEXT_PUBLIC_</code> reach the browser, so nothing secret may carry that prefix.</li>
+  <li>Anything that costs money or sends messages has a rate limit with a number.</li>
   <li>There is no tracking, no advertising and no third-party script without a decision by the owner.</li>
   <li>Third-party material such as pictures, textures and catalogues is used only with a licence that allows it. Its source is recorded in <code>docs/</code>.</li>
 </ul>
+<p>The security architect (<code>/security-architect</code>) writes these decisions into section 6 of <code>docs/spec/design.md</code> and the threat model into section 6 of <code>docs/spec/spec.md</code>. Security is part of every step of a sprint. The pass before a release is area H in <a href="#qa">Testing and QA</a>.</p>
 </section>
 
 <!-- ===================================================================== 5 -->
@@ -682,7 +708,7 @@ Show me each one and wait for my feedback. Change the wireframe until I say it i
 ├── .claude/
 │   ├── settings.json       permissions, hooks, attribution switched off (shared, committed)
 │   ├── hooks/              the checks that run by themselves
-│   └── skills/             the steps of the method, so they work in cloud sessions too
+│   └── skills/             the seven roles of the method, so they work in cloud sessions too
 ├── docs/
 │   ├── HANDOVER.md         where it stands, what is next, what waits for the owner; read first
 │   ├── PROCESS.md          how the work is done in this project
@@ -830,17 +856,18 @@ npm run build</pre></div>
 <div class="cb" data-l="Terminal, test a hook by pipe"><pre>echo '{"tool_input":{"command":"git push origin HEAD:main"}}' | node .claude/hooks/guard-push.mjs</pre></div>
 <p>The guard answers with a JSON object whose <code>permissionDecision</code> is <code>ask</code>. A command that is no push to production produces no output.</p>
 <div class="note"><p class="note-h">From the first project</p><p>A push to production was bundled with registering the guard that would have asked about it, and was refused. A hook is never registered and bypassed in one step. When a guard would stop the very action that is about to happen, the right move is to ask the owner.</p></div>
-<h3>The six skills in every project</h3>
-<p><code>/ready:build</code> copies them into <code>.claude/skills/</code>. They are the steps of the method, and they work in cloud sessions, which have no plugins from the repository.</p>
+<h3>The seven skills in every project</h3>
+<p><code>/vibe-ready:build</code> copies them into <code>.claude/skills/</code>. They are the roles of the method, named after the roles of a software shop, and they work in cloud sessions, which have no plugins from the repository.</p>
 <div class="tw"><table>
-<thead><tr><th>Skill</th><th>When</th></tr></thead>
+<thead><tr><th>Skill</th><th>The role</th><th>When</th></tr></thead>
 <tbody>
-<tr><td><code>/resume</code></td><td>At the start of a session: read the state, compare it with reality, say what comes next.</td></tr>
-<tr><td><code>/sprint</code></td><td>To take a story from plan to handover.</td></tr>
-<tr><td><code>/qa</code></td><td>To run a QA round and record it.</td></tr>
-<tr><td><code>/release</code></td><td>To bring <code>main</code> forward with the owner's agreement and check the live site.</td></tr>
-<tr><td><code>/handover</code></td><td>At the end of a session that changed something.</td></tr>
-<tr><td><code>/feedback</code></td><td>When someone reports that something is wrong, confusing or missing.</td></tr>
+<tr><td><code>/engineering-manager</code></td><td>Says where the project stands and what is next.</td><td>At the start of a session: read the state, compare it with reality, say what comes next.</td></tr>
+<tr><td><code>/project-manager</code></td><td>The orchestrator: plans the sprint and runs it through the fixed path, calling the other roles at their step.</td><td>To take a story from plan to handover.</td></tr>
+<tr><td><code>/product-manager</code></td><td>Turns feedback into stories with acceptance criteria and priorities.</td><td>When someone reports that something is wrong, confusing or missing.</td></tr>
+<tr><td><code>/security-architect</code></td><td>Builds security into the specification, the design, the build, QA and the release.</td><td>At each step of a sprint, and before every release.</td></tr>
+<tr><td><code>/qa-analyst</code></td><td>Runs the QA plan and keeps its record.</td><td>To run a QA round and record it.</td></tr>
+<tr><td><code>/release-manager</code></td><td>Releases after the owner's yes and verifies the live result.</td><td>To bring <code>main</code> forward with the owner's agreement and check the live site.</td></tr>
+<tr><td><code>/technical-writer</code></td><td>Rewrites the handover and keeps the documents true.</td><td>At the end of a session that changed something.</td></tr>
 </tbody></table></div>
 <h3>Settings with values</h3>
 <p>Settings that are public by design, such as a publishable key or a project address, are still kept in environment variables and out of git, like every <code>.env</code> file. <code>.env.example</code> lists the names. The values live in the hosting project and in <code>.env.local</code>, which git ignores.</p>
@@ -867,14 +894,14 @@ scripts/visual/out/</pre></div>
 <!-- ===================================================================== 7 -->
 <section role="tabpanel" id="panel-feedback" aria-labelledby="tab-feedback" tabindex="0">
 <h2><span class="n">Section 7</span>Feedback intake</h2>
-<p class="intro">A bug report, a screenshot, a complaint or an idea is taken in the same way every time. The path leads from the report as it was given to work that was checked.</p>
+<p class="intro">A bug report, a screenshot, a complaint or an idea is taken in by the product manager, the same way every time. The path leads from the report as it was given to work that was checked.</p>
 <h3>The eight steps</h3>
 <ol>
   <li><strong>Record it as it was given.</strong> The owner's words, the screenshot, the device and the address. The session does not rephrase the report into what it thinks was meant.</li>
   <li><strong>Reproduce it.</strong> Find the exact case and an address that shows it. If the product cannot show a case by address, that is the first thing to add. If the session cannot reproduce the report, it says so and says what it tried. It does not guess a fix.</li>
   <li><strong>Find the cause behind the symptom.</strong> Say what happens, why, and since when. Check whether the same cause shows elsewhere.</li>
   <li><strong>Classify it with the owner.</strong> One question with three named options: defect, change or idea.</li>
-  <li><strong>Write the story</strong> with why, what, and "Done when". One report can become several stories. They are kept small.</li>
+  <li><strong>Write the story</strong> with why, what, and "Done when": the acceptance criteria, each a sentence that can be checked. It gets a priority with the owner. One report can become several stories. They are kept small.</li>
   <li><strong>For a defect:</strong> write a test that fails, fix the cause, see the test pass, run all checks, and look at the fixed case in a browser. If the report was about something visible, the check that proves the fix looks at the picture as well as the data.</li>
   <li><strong>Look for the class of the mistake.</strong> If one answer was wrong, read a sample of the others. If one page broke, sweep the pages. A report is one sighting of something that may occur many times.</li>
   <li><strong>Close the loop.</strong> Tell the owner what was wrong, what was changed, how it was checked and what was not checked. Update the QA plan if the round would not have caught this.</li>
@@ -898,8 +925,8 @@ scripts/visual/out/</pre></div>
 <tr><td>A question was marked false with no reason, and nothing said which manoeuvre was meant.</td><td>Every answer shows its reason. Whatever decides the answer and is hard to see is also said in words.</td></tr>
 </tbody></table></div>
 <h3>How to give feedback that can be acted on</h3>
-<p>The owner helps the session most with four things: the words as they come, a screenshot, the device, and the address of the page. With the project skill the message starts with <code>/feedback</code>. With the plugin it starts with <code>/ready:feedback</code>.</p>
-<div class="cb" data-l="Feedback report"><pre>/feedback
+<p>The owner helps the session most with four things: the words as they come, a screenshot, the device, and the address of the page. With the project skill the message starts with <code>/product-manager</code>. With the plugin it starts with <code>/vibe-ready:product-manager</code>.</p>
+<div class="cb" data-l="Feedback report"><pre>/product-manager
 What I saw: &lt;in your own words&gt;
 Address: &lt;the link that shows it&gt;
 Device and browser: &lt;phone or computer, which browser&gt;
@@ -910,7 +937,7 @@ Screenshot: &lt;attached&gt;</pre></div>
 2. Reproduce it. Find the exact case and an address that shows it. If you cannot reproduce it, say so and say what you tried. Do not guess a fix.
 3. Find the cause behind the symptom: what happens, why, since when, and whether the same cause shows elsewhere.
 4. Ask me one question: is this a defect (fix now), a change (specify first) or an idea (backlog)?
-5. Write the story with why, what and a list headed "Done when". Keep stories small.
+5. Write the story with why, what and a list headed "Done when", and give it a priority with me. Keep stories small.
 6. For a defect: write a test that fails, fix the cause, see the test pass, run all checks, and look at the fixed case in a browser.
 7. Look for the class of the mistake: read a sample of similar cases or sweep the pages.
 8. Tell me what was wrong, what you changed, how you checked it and what you did not check. Update the QA plan if a round would not have caught this.
@@ -921,14 +948,14 @@ My feedback: &lt;your words, the address, the device, the screenshot&gt;</pre></
 <div class="cb" data-l="docs/PROCESS.md, feedback"><pre class="wrap">1. Write it down as it was given, with the screenshot or the address that shows it.
 2. Reproduce it. An address that shows the exact case goes into the story.
 3. Decide with the owner whether it is a defect (fix now), a change (specify first) or an idea (backlog).
-4. It becomes a story with "Done when". A defect also gets a test that fails without the fix.</pre></div>
+4. It becomes a story with "Done when" and a priority. A defect also gets a test that fails without the fix.</pre></div>
 </section>
 
 <!-- ===================================================================== 8 -->
 <section role="tabpanel" id="panel-qa" aria-labelledby="tab-qa" tabindex="0">
 <h2><span class="n">Section 8</span>Testing and QA</h2>
 <p class="intro">Quality assurance has a standing plan and a record of every round. Both live in <code>docs/QA.md</code>. A round reports numbers, and it names what the checks cannot tell.</p>
-<h3>The plan: areas A to G</h3>
+<h3>The plan: areas A to H</h3>
 <div class="tw"><table class="wide">
 <thead><tr><th>Area</th><th>Question</th><th>How</th></tr></thead>
 <tbody>
@@ -939,26 +966,40 @@ My feedback: &lt;your words, the address, the device, the screenshot&gt;</pre></
 <tr><th>E. Pages</th><td>Does every page load without errors in three window sizes, by day and by night? Is anything sticking out sideways, failing to load, too small for a finger, too low in contrast?</td><td>A page sweep with measurements taken in the page.</td></tr>
 <tr><th>F. Keyboard</th><td>Can it be used without a mouse, and is the focus visible?</td><td>Part of the flows.</td></tr>
 <tr><th>G. Build</th><td>Lint, types, production build.</td><td>The check commands.</td></tr>
+<tr><th>H. Security</th><td>Can a stranger, or a signed-in user, read or change what is not theirs? Does a secret leave the server?</td><td>The security architect's pass: database advisor, a test per policy, refused requests, headers, secret scan, a short penetration pass against the preview address only.</td></tr>
 </tbody></table></div>
 <h3>Limits and timing</h3>
 <ul>
   <li>Tap targets are at least 24 by 24 CSS pixels.</li>
   <li>Text contrast is at least 4.5:1, or 3:1 for large text. Both limits come from WCAG 2.2, criteria 2.5.8 and 1.4.3.</li>
   <li>Area G and the tests run on every commit.</li>
-  <li>Everything runs on every release.</li>
+  <li>Everything, areas A to H, runs on every release.</li>
+  <li>Area H also runs after every change to sign-in, access rules or secrets.</li>
   <li>A fresh content read happens whenever the logic or a text template changes.</li>
 </ul>
 <p>Areas C to F need a browser. The method uses Playwright with Chromium. Cloud sessions have both preinstalled. On a computer they are installed in the project as a development dependency.</p>
 <h3>A round</h3>
 <ol>
-  <li>Run everything. Record the numbers: "140 of 140", never "all good".</li>
+  <li>Run everything, areas A to H. Record the numbers: "140 of 140", never "all good".</li>
   <li>For content, print a sample as plain text. Give it to reviewers who have not seen the code's reasoning and who work each case out themselves.</li>
   <li><strong>Check every finding against the code before changing anything.</strong> Reviewers are wrong too.</li>
   <li>Fix what is confirmed. Each fix that can recur becomes a test, and the rule behind it joins the plan.</li>
-  <li>What stays open gets a story and a line in the record with the reason.</li>
+  <li>What stays open gets a story and a line in the record with the reason. A security finding gets a severity. One of severity high blocks the release.</li>
   <li>After the release, run the main checks again against the live site and record that too.</li>
 </ol>
-<p>With the plugin a round is started with <code>/ready:qa</code>. Inside a project it is <code>/qa</code>.</p>
+<p>With the plugin a round is started with <code>/vibe-ready:qa-analyst</code>. Inside a project it is <code>/qa-analyst</code>.</p>
+<h3>Area H: the security pass</h3>
+<p>The security architect runs it before every release, with <code>/security-architect</code> inside a project or <code>/vibe-ready:security-architect</code> with the plugin. Six things are recorded with numbers:</p>
+<ol>
+  <li>The database advisor reports no error. For Supabase this is the security advisor, after the last migration.</li>
+  <li>Every policy has a test that proves a user cannot read or change another user's rows.</li>
+  <li>A signed-out request and a wrong-user request to every endpoint are refused.</li>
+  <li>The response headers are checked on the preview address.</li>
+  <li>The repository history is scanned for secrets, with the patterns of the keys in use.</li>
+  <li>A short penetration pass runs against the preview address only: authorisation bypass, injection in every input, oversized input, forced browsing to admin paths.</li>
+</ol>
+<p>A finding is a story with a severity, and it is never fixed silently. Testing happens only against the owner's own project and its preview address, never against anything the owner does not own. The gate before a release: no open finding of severity high, a secret that ever reached the repository or a log was rotated, and the findings and what was not tested are written into <code>docs/QA.md</code> and the handover.</p>
+<div class="cb" data-l="Terminal, dependency audit"><pre>npm audit --omit=dev</pre></div>
 <h3>The content read by independent reviewers</h3>
 <p>Tests check what someone thought of. A read finds what nobody thought of. The reviewers get the sample as plain text, with everything a user sees. They do not get the code's reasoning. Each works every case out alone. Two independent reviewers find more than one. Sub-agents can do this read. They are models, and the record says so.</p>
 <div class="note"><p class="note-h">From the first project</p><p>The first round found a wrong answer key in 9 of 234 generated questions. All automated tests had passed. Reviewers also reported findings that were wrong, which is why every finding is checked against the code before anything changes.</p></div>
@@ -994,10 +1035,11 @@ Number your findings.
 | Speed and heat on a real device | A headless browser with software rendering says nothing about speed. | The owner, on a phone and a computer | &lt;Key&gt; |
 | Other browsers | &lt;Which are not run&gt; | &lt;Who&gt; | &lt;Key&gt; |
 | Screen reader output | Needs a person with the tool | &lt;Who&gt; | &lt;Key&gt; |
-| Professional sign-off of content | Needs a qualified person | &lt;Who&gt; | &lt;Key&gt; |</pre></div>
+| Professional sign-off of content | Needs a qualified person | &lt;Who&gt; | &lt;Key&gt; |
+| A full penetration test | The pass of area H is short and runs against the preview address only | A security professional | &lt;Key&gt; |</pre></div>
 <p>Anything that needs the owner's mailbox belongs in the same table.</p>
 <h3>The record of a round</h3>
-<p>Each round is added to <code>docs/QA.md</code>: date, version, one line per area with its numbers, the findings with what was done about each, and the check of the live site.</p>
+<p>Each round is added to <code>docs/QA.md</code>: date, version, one line per area A to H with its numbers, the findings with what was done about each, what was not tested, and the check of the live site.</p>
 <div class="cb" data-l="docs/QA.md, section 4"><pre>### Round &lt;n&gt;, &lt;date&gt;, version &lt;x&gt;
 
 | Area | Result |
@@ -1009,9 +1051,12 @@ Number your findings.
 | E. Pages | &lt;n of n&gt; |
 | F. Keyboard | &lt;result&gt; |
 | G. Build | &lt;result&gt; |
+| H. Security | &lt;advisor result, n of n policy tests, n of n endpoints refused, headers, secret scan, penetration pass; findings by severity&gt; |
 | Live site after release | &lt;what was run, result&gt; |
 
-Findings: &lt;numbered, each with what was done: fixed in commit, or story key and reason&gt;.</pre></div>
+Findings: &lt;numbered, each with what was done: fixed in commit, or story key and reason; security findings with their severity&gt;.
+
+Not tested in this round: &lt;what, and why&gt;.</pre></div>
 <h3>Tests in daily work</h3>
 <ul>
   <li>Tests are written with the change.</li>
@@ -1092,12 +1137,13 @@ supabase link --project-ref &lt;id&gt;</pre></div>
 <h4>Before</h4>
 <ul>
   <li>All check commands pass on the commit that is to be released: lint, tests, type check, build.</li>
-  <li>The QA plan was run in full and the round is recorded in <code>docs/QA.md</code>.</li>
+  <li>The QA plan was run in full, areas A to H, and the round is recorded in <code>docs/QA.md</code>.</li>
+  <li>The security gate: no open finding of severity high. A secret that ever reached the repository or a log was rotated. The findings and what was not tested are written into <code>docs/QA.md</code>.</li>
   <li>The working branch is pushed and its preview deployment is ready. The session looks at the preview.</li>
   <li>The specification and the design describe what is about to go live.</li>
 </ul>
 <h4>Ask</h4>
-<p>The session tells the owner in a few lines what goes live, what was checked with numbers, what was not checked, and how to roll back. The question whether to release is the last paragraph of the message. The session proceeds only on a yes.</p>
+<p>The session tells the owner in a few lines what goes live, what was checked with numbers, which security findings stay open and with which severity, what was not checked, and how to roll back. The question whether to release is the last paragraph of the message. The session proceeds only on a yes.</p>
 <h4>Release</h4>
 <ol>
   <li>Fast-forward the production branch to the checked commit.</li>
@@ -1180,16 +1226,18 @@ Do not delete anything. Give me the list and wait for my yes on each branch. If 
 <h3>Secrets</h3>
 <p>No secret belongs in the repository or its history. A secret found in the history is reported at once. Rotating it is the owner's step and comes before anything else.</p>
 <h3>The audit checklist</h3>
-<p>This is checklist 15.2 of the playbook. <code>/ready:adopt</code> works through it and records what it saw for each line, with the evidence. The ticks on this page are not saved.</p>
+<p>This is checklist 15.2 of the playbook. The CTO, <code>/vibe-ready:cto</code>, works through it and records what it saw for each line, with the evidence. The ticks on this page are not saved.</p>
 <div class="cl" data-title="15.2 Audit of an existing project"><ul class="checklist">
 <li><label><input type="checkbox" autocomplete="off"><span>Default branch and production branch are <code>main</code>; no branch without a purpose</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered in <code>.claude/settings.json</code> and answer a piped sample event</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The seven project skills are in <code>.claude/skills/</code> under their role names: <code>engineering-manager</code>, <code>project-manager</code>, <code>product-manager</code>, <code>qa-analyst</code>, <code>release-manager</code>, <code>technical-writer</code>, <code>security-architect</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with a "Done when" list</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>An overview page names the live version and what was and was not checked</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A QA plan exists and has at least one recorded round</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The specification and the design each have their section "Security", filled; the QA plan has area H, and the last round recorded it</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>No secret in the repository or its history; <code>.env.example</code> lists the names</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Commits carry the owner's identity with a noreply address and no tool attribution</span></label></li>
@@ -1199,11 +1247,12 @@ Do not delete anything. Give me the list and wait for my yes on each branch. If 
 <ol>
   <li><strong>Read.</strong> The README, any <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>.claude/</code> folder, <code>docs/</code>, the package manifest, the CI configuration, the last thirty commits, the branches and the open pull requests.</li>
   <li><strong>Audit.</strong> Each line of the checklist, with what was seen.</li>
-  <li><strong>Report and wait.</strong> One table: line, state, evidence, proposal. Then the order of work, smallest risk first, and the steps only the owner can do. The session waits for the go-ahead.</li>
-  <li><strong>Bring it into line,</strong> on a working branch: add what is missing from the templates, merge where a file exists, test each hook by pipe before registering it, turn found work into stories, run the checks, commit in small steps.</li>
+  <li><strong>Show the differences and consult the owner.</strong> One table: item, what exists, what is missing, what differs, what is proposed. Then the order of work, smallest risk first, and the steps only the owner can do. The session asks per file before it changes or overwrites it, and waits for the go-ahead.</li>
+  <li><strong>Bring it in line,</strong> on a working branch, and only for the files the owner agreed to: add what is missing from the templates, merge where a file exists, test each hook by pipe before registering it, turn found work into stories, run the checks, commit in small steps.</li>
   <li><strong>Hand over.</strong> The report says which lines of the audit are now true, which are still open and why.</li>
 </ol>
-<div class="cb" data-l="Claude Code"><pre>/ready:adopt</pre></div>
+<p><code>/vibe-ready:build</code> goes this way by itself when it is typed in a folder that already holds a project. The CTO can also be called directly:</p>
+<div class="cb" data-l="Claude Code"><pre>/vibe-ready:cto</pre></div>
 </section>
 
 <!-- ===================================================================== 11 -->
@@ -1331,7 +1380,7 @@ Stories that start with a specification or a decision: &lt;keys&gt;.
 </tbody></table></div>
 <p>Four consequences:</p>
 <ol>
-  <li><strong>Everything a project needs is committed in the project.</strong> Rules, hooks and skills in the repository work in all three places that have a machine. That is why <code>/ready:build</code> copies them in.</li>
+  <li><strong>Everything a project needs is committed in the project.</strong> Rules, hooks and skills in the repository work in all three places that have a machine. That is why <code>/vibe-ready:build</code> copies them in.</li>
   <li><strong>User-level files are a convenience for local work.</strong> They make every project on that computer follow the rules, including ones without the project files.</li>
   <li><strong>A chat gets the rules as text.</strong> Paste the text of <code>setup/web/instructions.md</code> into the instructions field of the account, with your own identity in place of its placeholders. To start a project in a chat, tell the assistant to read <code>BOOTSTRAP.md</code> and follow it.</li>
   <li><strong>A cloud session cannot do everything.</strong> Typically it cannot push tags, delete branches, or change repository or hosting settings. These go into the handover with the exact clicks for the owner.</li>
@@ -1355,15 +1404,15 @@ claude doctor</pre></div>
 <h3>Install the plugin</h3>
 <p>Inside Claude Code:</p>
 <div class="cb" data-l="Claude Code"><pre>/plugin marketplace add KeyboardMonkey/claude-ready
-/plugin install ready@claude-ready</pre></div>
+/plugin install vibe-ready@claude-ready</pre></div>
 <p>From a shell:</p>
 <div class="cb" data-l="Terminal"><pre>claude plugin marketplace add KeyboardMonkey/claude-ready
-claude plugin install ready@claude-ready</pre></div>
+claude plugin install vibe-ready@claude-ready</pre></div>
 <p>For cloud sessions: create an empty repository for the project. On claude.ai open Customize, Plugins, Add, Add marketplace, and enter <code>KeyboardMonkey/claude-ready</code>. Then start a new session on that repository. A chat in the Claude apps takes the way of <code>BOOTSTRAP.md</code>: the kit does not rely on the plugin reaching a chat.</p>
-<p>Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, hooks and rules. Inside a project that was set up with <code>/ready:build</code>, the six skills <code>/resume</code>, <code>/sprint</code>, <code>/qa</code>, <code>/release</code>, <code>/handover</code> and <code>/feedback</code> therefore work without the plugin.</p>
+<p>Cloud sessions do not load plugins that a repository's settings name. They load the repository's own <code>.claude/skills</code>, hooks and rules. Inside a project that was set up with <code>/vibe-ready:build</code>, the seven skills <code>/engineering-manager</code>, <code>/project-manager</code>, <code>/product-manager</code>, <code>/security-architect</code>, <code>/qa-analyst</code>, <code>/release-manager</code> and <code>/technical-writer</code> therefore work without the plugin.</p>
 <h3>Check the session</h3>
-<p>The doctor finds out where it runs and checks every tool, connector, rule and hook. It ends with one table: item, state, what to do. It changes nothing by itself.</p>
-<div class="cb" data-l="Claude Code"><pre>/ready:doctor</pre></div>
+<p>The DevOps engineer finds out where the session runs and checks every tool, connector, plugin, skill, setting, rule and hook. It ends with one table: item, state, what to do. It changes nothing by itself. For what only the owner can set up it gives the exact clicks or the exact command, one step at a time, and waits for the owner to confirm each. <code>/vibe-ready:build</code> runs this check as its first step.</p>
+<div class="cb" data-l="Claude Code"><pre>/vibe-ready:devops-engineer</pre></div>
 <p>The tool checks it runs in a session with a shell:</p>
 <div class="cb" data-l="Terminal"><pre>git --version
 node --version
@@ -1446,7 +1495,7 @@ setup/linux/project/install.sh /path/to/repo</pre></div>
 <div class="tw"><table>
 <thead><tr><th>What</th><th>Used for</th></tr></thead>
 <tbody>
-<tr><td>This plugin (<code>ready@claude-ready</code>)</td><td>Starting, adopting and running projects</td></tr>
+<tr><td>This plugin (<code>vibe-ready@claude-ready</code>)</td><td>Starting, aligning and running projects, with the roles of a software shop as skills</td></tr>
 <tr><td>A design skill, for example <code>frontend-design</code> or <code>artifact-design</code></td><td>Wireframes and prototypes</td></tr>
 <tr><td>A code review skill</td><td>A read of the change before a release</td></tr>
 <tr><td>A session-start skill, where offered</td><td>Writing the SessionStart hook of an unusual project</td></tr>
@@ -1462,24 +1511,24 @@ setup/linux/project/install.sh /path/to/repo</pre></div>
 <h2><span class="n">Section 13</span>Prompts and checklists</h2>
 <p class="intro">Everything on this page is meant to be copied. Text in angle brackets is yours to fill in. The ticks in the checklists are not saved: a reload clears them.</p>
 <h3>Kickoff: start a new project</h3>
-<p>With the plugin:</p>
-<div class="cb" data-l="Claude Code"><pre>/ready:build</pre></div>
+<p>With the plugin, one command. It also works in a folder that already holds a project, where it compares and aligns:</p>
+<div class="cb" data-l="Claude Code"><pre>/vibe-ready:build</pre></div>
 <p>Without the plugin, with an agent that can read the repository:</p>
 <div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.
 I want to set up a new project "&lt;name&gt;": &lt;one sentence on what it is and for whom&gt;.</pre></div>
 <h3>Bootstrap: any assistant, no plugin</h3>
 <div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/BOOTSTRAP.md and follow it.</pre></div>
-<h3>Adopt: bring an existing repository into line</h3>
-<p>With the plugin:</p>
-<div class="cb" data-l="Claude Code"><pre>/ready:adopt</pre></div>
+<h3>Align: bring an existing repository in line</h3>
+<p>With the plugin, type <code>/vibe-ready:build</code> in the repository, or call the CTO directly:</p>
+<div class="cb" data-l="Claude Code"><pre>/vibe-ready:cto</pre></div>
 <p>Without the plugin:</p>
-<div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/plugins/ready/skills/adopt/SKILL.md and follow it on this repository.
+<div class="cb" data-l="Prompt"><pre class="wrap">Read https://github.com/KeyboardMonkey/claude-ready/blob/main/plugins/vibe-ready/skills/cto/SKILL.md and follow it on this repository.
 Read the repository first: README, rules, docs, package manifest, CI configuration, the last thirty commits, the branches and the open pull requests.
-Audit it against the checklist and give me one table: line, state, evidence, what you propose. Then the order you would work in, smallest risk first, and the steps only I can do.
-Overwrite nothing and delete nothing. Wait for my go-ahead before you change anything.</pre></div>
+Audit it against the checklist and give me one table: item, what exists, what is missing, what differs, what you propose. Then the order you would work in, smallest risk first, and the steps only I can do.
+Overwrite nothing and delete nothing. Ask me per file before you change it, and wait for my go-ahead.</pre></div>
 <h3>Start of a session</h3>
 <p>Inside a project:</p>
-<div class="cb" data-l="Claude Code"><pre>/resume</pre></div>
+<div class="cb" data-l="Claude Code"><pre>/engineering-manager</pre></div>
 <p>As text:</p>
 <div class="cb" data-l="Prompt"><pre class="wrap">Start this session with the handshake.
 1. Read AGENTS.md and CLAUDE.md, then docs/HANDOVER.md, then docs/DEVELOPMENT.md.
@@ -1490,7 +1539,7 @@ Overwrite nothing and delete nothing. Wait for my go-ahead before you change any
 6. If the handover is wrong about something, correct it in this session.</pre></div>
 <h3>End of a session</h3>
 <p>Inside a project:</p>
-<div class="cb" data-l="Claude Code"><pre>/handover</pre></div>
+<div class="cb" data-l="Claude Code"><pre>/technical-writer</pre></div>
 <p>As text:</p>
 <div class="cb" data-l="Prompt"><pre class="wrap">End this session with the handshake.
 1. Run the checks. If one fails and cannot be fixed now, say so at the top of the handover.
@@ -1501,7 +1550,7 @@ Overwrite nothing and delete nothing. Wait for my go-ahead before you change any
 6. Give me the report: the result first; what you verified, with numbers; what you did not verify and why; what waits for me, in order; assumptions in their own section at the bottom. If something failed, was refused or was skipped, say so plainly.</pre></div>
 <h3>The release question</h3>
 <p>To ask a session for a release:</p>
-<div class="cb" data-l="Prompt"><pre class="wrap">Prepare a release. Confirm that lint, tests, type check and build pass on the commit to be released, that the QA plan was run in full and the round is recorded in docs/QA.md, and that the preview deployment is ready. Then tell me what goes live, what was checked with numbers, what was not checked and how to roll back. Ask me whether to release as the last paragraph of your message. Push to main only on my yes.</pre></div>
+<div class="cb" data-l="Prompt"><pre class="wrap">Prepare a release. Confirm that lint, tests, type check and build pass on the commit to be released, that the QA plan was run in full, areas A to H, and the round is recorded in docs/QA.md, that no security finding of severity high is open, and that the preview deployment is ready. Then tell me what goes live, what was checked with numbers, what was not checked and how to roll back. Ask me whether to release as the last paragraph of your message. Push to main only on my yes.</pre></div>
 <p>The question a session puts to the owner has this form:</p>
 <div class="cb" data-l="Release question"><pre class="wrap">Release &lt;version&gt;.
 
@@ -1522,7 +1571,8 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root; the project section of <code>AGENTS.md</code> has its ten parts</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.claude/settings.json</code>: attribution off, allow list, five hooks registered; each hook tested by pipe</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>docs/</code> with HANDOVER, PROCESS, DEVELOPMENT, QA, and <code>docs/spec/</code> with spec, design, build plan</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span><code>.claude/skills/</code> with resume, sprint, qa, release, handover, feedback</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>.claude/skills/</code> with the seven roles: engineering-manager, project-manager, product-manager, security-architect, qa-analyst, release-manager, technical-writer</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The sections "Security" of <code>docs/spec/spec.md</code> and <code>docs/spec/design.md</code> are filled, and <code>docs/QA.md</code> has area H</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.gitignore</code> and <code>.env.example</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.github/workflows/checks.yml</code> with the project's own check commands; its first run passed</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Hosting connected after <code>main</code> existed; production branch is <code>main</code></span></label></li>
@@ -1534,11 +1584,13 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <li><label><input type="checkbox" autocomplete="off"><span>Default branch and production branch are <code>main</code>; no branch without a purpose</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered in <code>.claude/settings.json</code> and answer a piped sample event</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The seven project skills are in <code>.claude/skills/</code> under their role names: <code>engineering-manager</code>, <code>project-manager</code>, <code>product-manager</code>, <code>qa-analyst</code>, <code>release-manager</code>, <code>technical-writer</code>, <code>security-architect</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with a "Done when" list</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>An overview page names the live version and what was and was not checked</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A QA plan exists and has at least one recorded round</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The specification and the design each have their section "Security", filled; the QA plan has area H, and the last round recorded it</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>No secret in the repository or its history; <code>.env.example</code> lists the names</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Commits carry the owner's identity with a noreply address and no tool attribution</span></label></li>
@@ -1555,7 +1607,8 @@ Shall I release? I will push to main only on a yes.</pre></div>
 </ul></div>
 <h3>Checklist 15.4: release</h3>
 <div class="cl" data-title="15.4 Release"><ul class="checklist">
-<li><label><input type="checkbox" autocomplete="off"><span>The QA plan was run in full and the round is recorded</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The QA plan was run in full, areas A to H, and the round is recorded</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>No open security finding of severity high</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The owner agreed to this release</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>main</code> brought forward</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Deployment ready and from the right commit</span></label></li>
@@ -1615,6 +1668,7 @@ Shall I release? I will push to main only on a yes.</pre></div>
 
 <footer class="foot">
   <p>Part of the claude-ready repository: https://github.com/KeyboardMonkey/claude-ready. Commands and addresses were read from the vendors' documentation on 22 December 2026.</p>
+  <p>Credits: method and kit by Syed Ishaq B. | <a href="https://ishaqzafar.com">ishaqzafar.com</a></p>
 </footer>
 <p class="sr" id="live" aria-live="polite"></p>
 

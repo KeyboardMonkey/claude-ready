@@ -38,4 +38,4 @@ Claude Code lists skills by their `description`, so write it as "what it does, a
 
 | Skill | What it does | Tested on | Notes |
 | --- | --- | --- | --- |
-| `resume`, `sprint`, `qa`, `release`, `handover`, `feedback` | The steps of running a project. They live in `plugins/ready/skills/` and are copied into a repository by `/ready:build` | Written from a project run in cloud sessions | Copy a folder from `plugins/ready/skills/` if you want one without the plugin |
+| `engineering-manager`, `project-manager`, `product-manager`, `security-architect`, `qa-analyst`, `release-manager`, `technical-writer` | The seven roles that run a project. They live in `plugins/vibe-ready/skills/` and are copied into a repository by `/vibe-ready:build` | Written from a project run in cloud sessions | Copy a folder from `plugins/vibe-ready/skills/` if you want one without the plugin |

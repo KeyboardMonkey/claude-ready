@@ -53,6 +53,7 @@ Run all of them before every commit that is pushed. For anything visible, look a
 ### Security considerations
 
 - No secret in the repository, in a hook, in a story or on a page. `.env.example` lists the names of the settings; the values live in the hosting project and in `.env.local`, which git ignores.
+- Security is part of every step of the path: the sections "Security" of `docs/spec/spec.md` and `docs/spec/design.md`, area H of `docs/QA.md`, and the gate before a release (no open finding of severity high).
 - <Data that must never leave the repo, auth or deployment gotchas.>
 
 ### Where things are

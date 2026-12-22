@@ -20,7 +20,8 @@ project/
         check-text.mjs            reports a house-style violation in a written file
         stop-check.mjs            reports uncommitted or unpushed work at the end of a turn
       skills/
-        resume/ sprint/ qa/ release/ handover/ feedback/     each with a SKILL.md
+        engineering-manager/ project-manager/ product-manager/ security-architect/
+        qa-analyst/ release-manager/ technical-writer/              each with a SKILL.md
     docs/
       HANDOVER.md                 where the project stands, what is next, what waits for the owner
       PROCESS.md                  how the work is done
@@ -57,7 +58,7 @@ Then:
 '{"tool_input":{"command":"git push origin HEAD:main"}}' | node .claude\hooks\guard-push.mjs
 ```
 
-The plugin does all of this for you: `/ready:build` for a new project, `/ready:adopt` for an existing one.
+The plugin does all of this for you with one command, `/vibe-ready:build`: in an empty folder it starts a new project, and in a folder that already holds a project it calls the CTO (`/vibe-ready:cto`), who compares first and changes a file only after you agreed to it.
 
 ## Notes
 
@@ -66,6 +67,6 @@ The plugin does all of this for you: `/ready:build` for a new project, `/ready:a
 - In a monorepo, add a smaller `AGENTS.md` in each package. The file closest to the edited code wins.
 - Gemini CLI reads `GEMINI.md` by default. Point it at `AGENTS.md` with `{"contextFileName": "AGENTS.md"}` in `.gemini/settings.json`. Aider: add `read: AGENTS.md` to `.aider.conf.yml`.
 
-These files are written by `scripts/sync.mjs` from `plugins/ready/templates/project`. Change them there.
+These files are written by `scripts/sync.mjs` from `plugins/vibe-ready/templates/project`. Change them there.
 
 > The installer `install.ps1` has not been run on Windows itself. Use `-DryRun` first.

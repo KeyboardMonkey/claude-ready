@@ -1,4 +1,4 @@
-// Tests for the project hooks (plugins/ready/templates/project/.claude/hooks).
+// Tests for the project hooks (plugins/vibe-ready/templates/project/.claude/hooks).
 // Each case pipes a sample hook input into the script, as Claude Code does, and checks the answer.
 // Run: node --test setup/tests/project-hooks.test.mjs
 import { test } from "node:test";
@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const hooks = join(here, "..", "..", "plugins", "ready", "templates", "project", ".claude", "hooks");
+const hooks = join(here, "..", "..", "plugins", "vibe-ready", "templates", "project", ".claude", "hooks");
 const DASH = String.fromCharCode(0x2014);
 
 function repo() {

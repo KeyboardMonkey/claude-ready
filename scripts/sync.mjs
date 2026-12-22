@@ -1,6 +1,6 @@
 // Keeps the copies in this repository identical to their one source.
 //
-// The sources are in plugins/ready (the plugin has to be complete on its own, because an installed plugin
+// The sources are in plugins/vibe-ready (the plugin has to be complete on its own, because an installed plugin
 // cannot read the rest of the repository). Everything under setup/<system>/ that mirrors a real path on disk
 // is written from there, and so are docs/PLAYBOOK.md and this repository's own .claude/hooks.
 //
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-const plugin = join(root, "plugins", "ready");
+const plugin = join(root, "plugins", "vibe-ready");
 const read = (...parts) => readFileSync(join(...parts), "utf8");
 
 function walk(dir, base = dir) {
@@ -29,12 +29,12 @@ const out = new Map();
 const rules = read(plugin, "templates", "global", "AGENTS.md");
 const body = rules.slice(rules.indexOf("## 1. "));
 const projectAgents = read(plugin, "templates", "parts", "AGENTS.project-head.md").trimEnd() + "\n\n" + body;
-out.set("plugins/ready/templates/project/AGENTS.md", projectAgents);
+out.set("plugins/vibe-ready/templates/project/AGENTS.md", projectAgents);
 
 // 2. The skills a project carries itself, so they work in sessions without the plugin.
-const PROJECT_SKILLS = ["resume", "sprint", "qa", "release", "handover", "feedback"];
+const PROJECT_SKILLS = ["engineering-manager", "project-manager", "product-manager", "qa-analyst", "release-manager", "technical-writer", "security-architect"];
 for (const skill of PROJECT_SKILLS) {
-  out.set(`plugins/ready/templates/project/.claude/skills/${skill}/SKILL.md`, read(plugin, "skills", skill, "SKILL.md"));
+  out.set(`plugins/vibe-ready/templates/project/.claude/skills/${skill}/SKILL.md`, read(plugin, "skills", skill, "SKILL.md"));
 }
 
 // 3. The project template, mirrored once per system under setup/<system>/project/_REPO_/.
@@ -42,7 +42,7 @@ const SYSTEMS = { linux: "home/_USER_", mac: "Users/_USER_", windows: "Users/_US
 const template = join(plugin, "templates", "project");
 const projectFiles = new Map(walk(template).map((file) => [file.split("\\").join("/"), read(template, file)]));
 for (const [target, text] of out) {
-  const prefix = "plugins/ready/templates/project/";
+  const prefix = "plugins/vibe-ready/templates/project/";
   if (target.startsWith(prefix)) projectFiles.set(target.slice(prefix.length), text);
 }
 for (const system of Object.keys(SYSTEMS)) {

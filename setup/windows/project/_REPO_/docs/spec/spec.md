@@ -28,12 +28,41 @@ What the product must do, for whom, and what it will not do. Requirements are nu
 | --- | --- | --- | --- |
 | <What> | <Whose> | <Browser, database and region> | <Who> |
 
-## 6. Owner decisions
+## 6. Security
+
+Filled by the security architect (`/security-architect`, section "Specification") and kept true with every change.
+
+### Threat model
+
+- Worth protecting: <data, accounts, money, the owner's name>.
+- Who could misuse it: <a stranger, a signed-in user, a former user, a script>.
+- The three most likely abuses, each with the requirement that prevents it:
+  1. <Abuse> (requirement <#>)
+  2. <Abuse> (requirement <#>)
+  3. <Abuse> (requirement <#>)
+
+### Data classification
+
+| Data | Personal data | Where it is stored | Kept for |
+| --- | --- | --- | --- |
+| <What> | <yes, no> | <Browser, database and region, third party> | <How long> |
+
+### Sign-in and roles
+
+| Role | Signs in with | May read | May change |
+| --- | --- | --- | --- |
+| <Visitor, user, admin> | <Method, or "no sign-in"> | <What> | <What> |
+
+### What must never happen
+
+- <For example: one user reads another user's rows.>
+
+## 7. Owner decisions
 
 | Date | Decision |
 | --- | --- |
 | <date> | <What was decided, and between which options.> |
 
-## 7. Backlog
+## 8. Backlog
 
 Ideas and later versions, each with its story key. Nothing here is promised.

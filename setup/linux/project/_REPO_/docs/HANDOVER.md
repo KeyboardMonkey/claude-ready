@@ -12,6 +12,7 @@ Last updated: <date>, <which session>.
 | Branches | `main` is default and production. <Working branches and what each is for.> |
 | Checks | <Which checks pass, with numbers. Which QA round was the last.> |
 | Open work | <Tracker project and epic. What is done, what is in progress.> |
+| Security | <Date of the last security pass. Open findings with their severity, or "none open". What was not tested.> |
 
 ## 2. What the last sessions did
 

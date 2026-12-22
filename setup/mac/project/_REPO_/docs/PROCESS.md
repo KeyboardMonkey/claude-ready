@@ -28,29 +28,31 @@ The rules are in `AGENTS.md`. This file gives the reasons and the detail. Change
 
 ## 3. A sprint
 
-A sprint is one coherent piece of work that ends with a release.
+A sprint is one coherent piece of work that ends with a release. The project manager (`/project-manager`) runs it and calls the other roles at their step. Security is part of every step: the column "Security" says what the security architect (`/security-architect`) adds.
 
-| Step | What happens | Written down in |
-| --- | --- | --- |
-| 1. Plan | Pick stories. Each has a "Done when" list. | Tracker |
-| 2. Specify | Add or change the numbered requirement. Mark the owner's decisions. | `docs/spec/spec.md` |
-| 3. Design | Say how it will be built and what it touches, before building. For something visible: a wireframe or a prototype the owner has seen. | `docs/spec/design.md` |
-| 4. Build plan | Steps that can each be checked, and how. | The story, `docs/spec/build-plan.md` |
-| 5. Build | Small commits on the working branch. Tests are written with the change. | Git |
-| 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | `docs/QA.md` |
-| 7. Release | With the owner's agreement: bring `main` forward, check the deployment, check the live site. | `docs/DEVELOPMENT.md`, releases table |
-| 8. Hand over | Handover, stories, overview page. | `docs/HANDOVER.md`, tracker |
+| Step | What happens | Security | Who | Written down in |
+| --- | --- | --- | --- | --- |
+| 1. Plan | Pick stories. Each has a "Done when" list. | Open findings are stories with a severity; high ones come first. | Project manager | Tracker |
+| 2. Specify | Add or change the numbered requirement. Mark the owner's decisions. | Threat model, data classification, sign-in and roles, what must never happen. | Project manager, security architect | `docs/spec/spec.md` |
+| 3. Design | Say how it will be built and what it touches, before building. For something visible: a wireframe or a prototype the owner has seen. | Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. | Project manager, security architect | `docs/spec/design.md` |
+| 4. Build plan | Steps that can each be checked, and how. | A test for each policy and each endpoint is in the plan. | Project manager | The story, `docs/spec/build-plan.md` |
+| 5. Build | Small commits on the working branch. Tests are written with the change. | Input validated at the boundary, parameterised queries, no secret in client code, dependency audit. | Project manager, security architect | Git |
+| 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | The security pass, area H. | QA analyst (`/qa-analyst`), security architect | `docs/QA.md` |
+| 7. Release | With the owner's agreement: bring `main` forward, check the deployment, check the live site. | The gate: no open finding of severity high. | Release manager (`/release-manager`) | `docs/DEVELOPMENT.md`, releases table |
+| 8. Hand over | Handover, stories, overview page. | Findings and what was not tested are in the handover. | Technical writer (`/technical-writer`) | `docs/HANDOVER.md`, tracker |
+
+A session starts with the engineering manager (`/engineering-manager`), who says where the project stands and what is next.
 
 **Done means:** the checks pass; what is visible was looked at; the specification and the design describe the product as it now is; the work is committed and pushed; story, handover and overview page are current; the report says what was checked and what was not.
 
 ## 4. Feedback
 
-Feedback from the owner or a user is taken in the same way every time:
+Feedback from the owner or a user is taken in by the product manager (`/product-manager`), the same way every time:
 
 1. Write it down as it was given, with the screenshot or the address that shows it.
 2. Reproduce it. An address that shows the exact case goes into the story.
 3. Decide with the owner whether it is a defect (fix now), a change (specify first) or an idea (backlog).
-4. It becomes a story with "Done when". A defect also gets a test that fails without the fix.
+4. It becomes a story with "Done when" and a priority. A defect also gets a test that fails without the fix.
 
 ## 5. Hooks
 
