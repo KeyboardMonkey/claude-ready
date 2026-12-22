@@ -1,7 +1,14 @@
 {
   "name": "claude-ready",
+  "description": "The claude-ready working method as a plugin: start, adopt and run software projects with rules, hooks, documents and a fixed path from plan to handover.",
   "owner": {
     "name": "KeyboardMonkey"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "ready",
+      "source": "./ready",
+      "description": "Start, adopt and run a software project so that any later session can continue it: preflight, intake, tracker, repository skeleton with rules, hooks and documents, sprints, QA, releases and handovers."
+    }
+  ]
 }

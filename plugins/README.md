@@ -1,57 +1,63 @@
 # Plugins
 
-Plugins I have trialed and tested. This folder holds two things:
-
-1. My own plugins, one folder each, published through the local marketplace in `.claude-plugin/marketplace.json`.
-2. A catalog of third-party plugins worth installing, with the exact install command.
+This folder holds the plugins of this repository and a catalog of third-party plugins worth installing.
 
 ## Layout
 
 ```
 plugins/
   .claude-plugin/
-    marketplace.json    lists my own plugins (name, owner, plugins[])
+    marketplace.json    the same marketplace as at the repository root, for a local clone
+  ready/                the claude-ready method as a plugin: nine skills, references, templates
   _template/            copy this to start a new plugin
     .claude-plugin/
       plugin.json       manifest; only "name" is required
-    skills/             <name>/SKILL.md per skill
-    commands/           slash commands
-    agents/             sub-agents
-    hooks/hooks.json    hooks, under a top-level "hooks" key
-    .mcp.json           MCP servers the plugin brings
 ```
 
-Every folder besides `.claude-plugin/` sits at the plugin root. Sources: [plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
+Every folder of a plugin besides `.claude-plugin/` sits at the plugin root: `skills/<name>/SKILL.md`, `agents/`, `hooks/hooks.json`, `.mcp.json`. Sources: [plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
 
-## Add one of my plugins
+The marketplace that GitHub users add is `.claude-plugin/marketplace.json` at the repository root. A plugin name must not begin with "claude-"; the validator refuses it.
 
-1. Copy `_template` to `plugins/<plugin-name>`, set `name` in its `plugin.json`, and add the parts it needs.
-2. Add an entry to `.claude-plugin/marketplace.json`:
+## Install
 
-```json
-{ "name": "<plugin-name>", "source": "./<plugin-name>", "description": "What it does" }
-```
-
-3. Check it:
+From GitHub:
 
 ```bash
-claude plugin validate ./plugins
+claude plugin marketplace add KeyboardMonkey/claude-ready
 ```
 
-## Install on a new machine
+```bash
+claude plugin install ready@claude-ready
+```
+
+From a local clone, run from the repository root:
 
 ```bash
 claude plugin marketplace add ./plugins
 ```
 
+For one session without installing:
+
 ```bash
-claude plugin install <plugin-name>@claude-ready
+claude --plugin-dir ./plugins/ready
 ```
 
-Run both from the root of your claude-ready clone.
+## Add a plugin
 
-## Catalog: third-party plugins
+1. Copy `_template` to `plugins/<plugin-name>`, set `name` in its `plugin.json`, and add the parts it needs.
+2. Add an entry to both marketplace files: `"source": "./plugins/<plugin-name>"` at the root, `"source": "./<plugin-name>"` in this folder.
+3. Check it:
 
-| Plugin | Marketplace | Install | What I use it for | Tested on |
+```bash
+claude plugin validate ./plugins/<plugin-name>
+```
+
+```bash
+claude plugin validate .
+```
+
+## Catalog
+
+| Plugin | Marketplace | Install | Used for | Tested on |
 | --- | --- | --- | --- | --- |
-| _none yet_ | | | | |
+| `ready` | `claude-ready` (this repository) | `claude plugin install ready@claude-ready` | Starting, adopting and running projects | Validated with Claude Code 2.1.354 on Linux; the skills were written from a project run in cloud sessions |
