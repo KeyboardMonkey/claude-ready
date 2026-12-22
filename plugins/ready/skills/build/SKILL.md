@@ -79,7 +79,7 @@ Nothing secret goes into either tool.
 2. **Make the first commit on `main` and push `main` first.** The Git host takes the first pushed branch as default, and the hosting takes the default as production. A project that starts on a session branch needs a manual repair of both settings later. In a cloud session that was given its own working branch, say so and ask the owner to confirm that pushing `main` first is allowed.
 3. Copy everything from `templates/project/` into the repository. Rename `gitignore` to `.gitignore`. Keep the folder layout exactly: `AGENTS.md` and `CLAUDE.md` at the root, `.claude/settings.json`, `.claude/hooks/`, `.claude/skills/`, `docs/`, `docs/spec/`.
 4. Fill in every `<...>` placeholder you can from the intake and every `{{...}}` placeholder from step 2. Leave none standing that you have an answer for; list the rest in the handover.
-5. Adapt `.claude/settings.json`: the allow list gets this project's own check commands. Adapt `PRODUCTION` in `.claude/hooks/guard-push.mjs` if the production branch is not `main`.
+5. Adapt `.claude/settings.json`: the allow list gets this project's own check commands. Put the same commands into `.github/workflows/checks.yml`, which runs them on the Git host for every push; after the first push, look at its run and fix what fails. Adapt `PRODUCTION` in `.claude/hooks/guard-push.mjs` if the production branch is not `main`.
 6. Test each hook by piping a sample event into it before the first commit, for example:
 
 ```bash

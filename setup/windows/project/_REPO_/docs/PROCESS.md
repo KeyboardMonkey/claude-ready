@@ -64,6 +64,8 @@ Feedback from the owner or a user is taken in the same way every time:
 
 A hook is tested by piping a sample event into it before it is registered, and it is never registered and bypassed in one step.
 
+On the Git host, `.github/workflows/checks.yml` runs the check commands for every push and every pull request. It is the same idea as a hook: a rule a program can check.
+
 ## 6. Continuing from a new computer
 
 The test for all of the above: on a computer that has never seen the project, install Claude Code, sign in with the owner's account and open the repository. The session reads `AGENTS.md`, the hook prints the state, the handover says what is next, the connectors give access to tracker, hosting and database. If a step needs something that is in none of these, the documentation has a defect, and it is fixed there.

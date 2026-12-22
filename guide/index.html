@@ -1120,8 +1120,8 @@ supabase link --project-ref &lt;id&gt;</pre></div>
 </ul>
 <h3>What a cloud session cannot do</h3>
 <p>Typically a cloud session cannot push tags, delete branches, change repository settings, or set the production branch on the hosting. These steps go into the handover and the story with the exact clicks for the owner. The session says so early and does not look for a way around.</p>
-<h3>Next step for every project</h3>
-<p>Run the checks on every push in GitHub Actions, and protect <code>main</code> so that it only accepts commits that passed.</p>
+<h3>Checks on every push</h3>
+<p>The project template carries <code>.github/workflows/checks.yml</code>. It runs the same check commands on the Git host for every push and every pull request. Once it has passed for the first time, the owner can protect <code>main</code> so that it only accepts commits that passed.</p>
 <h3>Before a public announcement</h3>
 <p>Before a site that collects personal data is announced publicly in Germany, it needs an Impressum (legal notice), a Datenschutzerklärung (privacy notice), and a mail provider of its own for sign-in mails.</p>
 </section>
@@ -1567,6 +1567,10 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <tr><td>Applying two dependency updates made the bot close its pull requests and remove its branches.</td><td>An action whose side effect is a removal is announced before it is taken. See <a href="#cleanup">Clean-up</a>.</td></tr>
 <tr><td>A first check of the playback reported 0 % because it hid the whole picture.</td><td>Make every check fail on purpose once.</td></tr>
 <tr><td>Settings on GitHub and the hosting could not be changed from a cloud session.</td><td>Write the exact clicks into the handover and the story, and say so early.</td></tr>
+<tr><td>After a new build, the server that was still running served the old files and answered errors for the new ones. A dozen browser checks failed and looked like bugs in the page.</td><td>Stop the server by its process, start it again, wait until it answers. When many checks fail at once, suspect the setup before the code.</td></tr>
+<tr><td>A learning section in a foreign language passed every automated check with wrong advice in eleven places and nine faulty sentences.</td><td>Content in a language is read in full by independent reviewers who check facts against sources and words against a dictionary. Each finding is verified before a change. Nothing is added from memory: every entry names the page it was taken from.</td></tr>
+<tr><td>The view switch that was added to a picture lay over a sign on a phone.</td><td>Whatever is laid over a picture gets a rule and a test for what may never be under it.</td></tr>
+<tr><td>The owner went to sleep and wanted the work to go on.</td><td>Ask every open question before, as choices. Record a release approval as a dated file that ends by itself. Park a blocker in the handover and go on with what does not depend on it.</td></tr>
 </tbody></table></div>
 <h3>Two habits that mattered more than any tool</h3>
 <ul>

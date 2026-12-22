@@ -10,6 +10,7 @@ project/
     CLAUDE.md                     imports AGENTS.md, adds what is specific to Claude Code
     .env.example                  names of the settings, without values
     .gitignore
+    .github/workflows/checks.yml  the check commands, run on every push
     .claude/
       settings.json               attribution off, permissions, the five hooks
       hooks/

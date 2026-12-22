@@ -328,7 +328,7 @@ Lessons that cost time:
 - **Dependency updates** proposed by a bot are applied on the working branch, checked like any change, and released with the next release. The bot closes its own pull requests and removes its branches once the base has the versions; tell the owner beforehand, because that is a removal.
 - **Tags** mark releases (`v1.0`). A cloud session cannot push them; the owner does, or a session on a computer.
 - **What a cloud session cannot do**: push tags, delete branches, change repository settings, set the production branch on the hosting. These go into the handover with the exact clicks.
-- **Next step for every project**: run the checks on every push in GitHub Actions and protect `main` so that it only accepts commits that passed.
+- **Checks on every push**: a workflow in `.github/workflows/checks.yml` runs the same check commands on the Git host for every push and pull request. Once it has passed for the first time, the owner can protect `main` so that it only accepts commits that passed.
 
 ## 12. Jira and Confluence
 
@@ -374,6 +374,7 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 - [ ] `docs/` with HANDOVER, PROCESS, DEVELOPMENT, QA, and `docs/spec/` with spec, design, build plan
 - [ ] `.claude/skills/` with resume, sprint, qa, release, handover, feedback
 - [ ] `.gitignore` and `.env.example`
+- [ ] `.github/workflows/checks.yml` with the project's own check commands; its first run passed
 - [ ] Hosting connected after `main` existed; production branch is `main`
 - [ ] Database in the region the data must stay in, with row-level access rules
 - [ ] Identifiers recorded in `docs/DEVELOPMENT.md`
@@ -425,3 +426,7 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 | Applying two dependency updates made the bot close its pull requests and remove its branches. | An action whose side effect is a removal is announced before it is taken. |
 | A first check of the playback reported 0 % because it hid the whole picture. | Make every check fail on purpose once. |
 | Settings on GitHub and the hosting could not be changed from a cloud session. | Write the exact clicks into the handover and the story, and say so early. |
+| After a new build, the server that was still running served the old files and answered errors for the new ones. A dozen browser checks failed and looked like bugs in the page. | Stop the server by its process, start it again, wait until it answers. When many checks fail at once, suspect the setup before the code. |
+| A learning section in a foreign language passed every automated check with wrong advice in eleven places and nine faulty sentences. | Content in a language is read in full by independent reviewers who check facts against sources and words against a dictionary. Each finding is verified before a change. Nothing is added from memory: every entry names the page it was taken from. |
+| The view switch that was added to a picture lay over a sign on a phone. | Whatever is laid over a picture gets a rule and a test for what may never be under it. |
+| The owner went to sleep and wanted the work to go on. | Ask every open question before, as choices. Record a release approval as a dated file that ends by itself. Park a blocker in the handover and go on with what does not depend on it. |

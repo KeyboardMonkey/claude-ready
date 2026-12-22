@@ -10,7 +10,7 @@ Last updated: 22 December 2026, the session that turned the kit into a reusable 
 | --- | --- |
 | Public address | https://github.com/KeyboardMonkey/claude-ready, branch `main` |
 | Plugin | `ready`, version 1.0.0, in the marketplace `claude-ready`. Passes `claude plugin validate` (Claude Code 2.1.354) |
-| Checks | Sync check: 88 of 88 generated files match. Project hooks: 12 of 12 tests. User-level Bash hooks: 100 of 100 (50 cases, two modes) for linux and for mac |
+| Checks | Sync check: all generated files match. Project hooks: 12 of 12 tests. User-level Bash hooks: 100 of 100 (50 cases, two modes) for linux and for mac |
 | Not run | Anything on Windows or macOS itself: the PowerShell installers, the PowerShell hooks after this change, the Node hooks on Windows. The skills have not been run end to end from an installed plugin |
 
 ## 2. What the last session did
@@ -20,6 +20,7 @@ Last updated: 22 December 2026, the session that turned the kit into a reusable 
 - Added `guide/index.html`: the method as a tabbed page with copy buttons, and `docs/PLAYBOOK.md`: the same as one Markdown file.
 - Project files now mirror real paths under `setup/<system>/project/_REPO_/` and are the same on every system: five Node hooks in exec form, six skills, seven documents. The flat project files (18, among them the Bash and PowerShell project hooks) were removed; they remain in the git history.
 - The rules no longer carry one person's commit identity and signature. They hold placeholders, and the installers ask for the values (`--name`, `--email`, `--signature`).
+- The project template carries `.github/workflows/checks.yml`, which runs the check commands on every push (action versions read from their README on 22 December 2026; the same workflow passed its first run in the first project).
 - Added installers for the project files, the cloud page, MCP entries for the stack, and `scripts/sync.mjs`, which writes every copy from its one source.
 - This repository now uses its own rules and hooks (`AGENTS.md`, `CLAUDE.md`, `.claude/`).
 
@@ -42,7 +43,6 @@ Last updated: 22 December 2026, the session that turned the kit into a reusable 
 | --- | --- |
 | A workflow that runs the checks of section 1 on every push | The kit asks every project to do this and does not do it itself yet |
 | An end-to-end test of `/ready:build` in a scratch repository, recorded | The skills are written from experience but have not been run as a plugin |
-| A `.github/workflows/checks.yml` in the project template | Verified action versions are needed first |
 | Icons for the plugin, once the name is confirmed | The directory warns without one |
 
 ## 5. Things a new session trips over

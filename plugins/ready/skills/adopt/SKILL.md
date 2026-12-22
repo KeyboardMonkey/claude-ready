@@ -25,7 +25,7 @@ Check each line and record what you saw, with the evidence:
 - [ ] Every open piece of work is a story with a "Done when" list
 - [ ] An overview page names the live version and what was and was not checked
 - [ ] A QA plan exists and has at least one recorded round
-- [ ] The check commands (lint, test, type check, build) exist and pass
+- [ ] The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push
 - [ ] No secret in the repository or its history; `.env.example` lists the names
 - [ ] Commits carry the owner's identity with a noreply address and no tool attribution
 - [ ] Identifiers of hosting, database, domain and tracker are recorded in `docs/DEVELOPMENT.md`
