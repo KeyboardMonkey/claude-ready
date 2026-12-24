@@ -38,6 +38,7 @@ The files that hold the method, all under `plugins/vibe-ready/`:
 | `references/playbook.md` | The whole method with its reasons. Read it once. |
 | `references/stack.md` | GitHub, Vercel, Cloudflare, Supabase, Atlassian: setting up and checking each. |
 | `references/environments.md` | What differs between terminal, desktop, cloud and chat, and between Windows, macOS and Linux. |
+| `references/launch-checklist.md` | The eleven points to settle before the first public release, each with when it applies and when it does not. |
 | `templates/project/` | The files a new repository gets, in the folders where they belong. |
 
 ## Step 3: run the preflight

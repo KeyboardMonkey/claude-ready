@@ -2,19 +2,24 @@
 
 Where this repository stands, what is next and what waits for the owner. Read this first in a new session, and bring it up to date before the session ends.
 
-Last updated: 22 December 2026, after the plugin was renamed to `vibe-ready` and its skills were named after the roles of a software shop.
+Last updated: 24 December 2026, after the MIT licence was added and the launch checklist became part of the method.
 
 ## 1. State
 
 | | |
 | --- | --- |
 | Public address | https://github.com/KeyboardMonkey/claude-ready, branch `main` |
-| Plugin | `vibe-ready`, version 2.0.0, in the marketplace `claude-ready`: ten skills named after roles, seven of them copied into every project. Passes `claude plugin validate` for the plugin and for both marketplace files (Claude Code 2.1.354). The validator's directory checks still name two gaps: no licence, no icon |
-| Checks | Sync check: all 95 generated files match. Project hooks: 12 of 12 tests. Bash installers: 24 of 24 tests (12 for linux, 12 for mac, run on Linux). User-level Bash hooks: 100 of 100 (50 cases, two modes) for linux and for mac |
-| Not run | Anything on Windows or macOS itself: the PowerShell installers (changed in the consistency audit and not run on any system since), the PowerShell hooks, the Node hooks on Windows. The skills have not been run end to end from an installed plugin, in a cloud session or by a chat assistant: no real session has typed `/vibe-ready:build`. The security architect's pass has not been run against a real project |
+| Plugin | `vibe-ready`, version 2.0.0, in the marketplace `claude-ready`: ten skills named after roles, seven of them copied into every project. Licence: MIT (`LICENSE` at the root, `license` in `plugin.json` and in both marketplace files). Passes `claude plugin validate` for the plugin and for both marketplace files (Claude Code 2.1.357). The validator's directory checks name one gap: no icon |
+| Checks | Sync check: all 98 generated files match. Project hooks: 12 of 12 tests. Bash installers: 24 of 24 tests (12 for linux, 12 for mac, run on Linux). User-level Bash hooks: 100 of 100 (50 cases, two modes) for linux and for mac |
+| Not run | Anything on Windows or macOS itself: the PowerShell installers (changed in the consistency audit and not run on any system since), the PowerShell hooks, the Node hooks on Windows. The skills have not been run end to end from an installed plugin, in a cloud session or by a chat assistant: no real session has typed `/vibe-ready:build`. The security architect's pass has not been run against a real project. The launch checklist was applied to one real project by hand, before it was written into the skills; no session has yet run it from the skills |
 
 ## 2. What the last session did
 
+- **24 December 2026. MIT licence, and the launch checklist.** Nothing was committed or pushed by the session that made these changes; they wait in the working tree for the session that integrates them.
+  - **Licence.** The owner chose MIT on 24 December 2026. `LICENSE` at the root holds the standard text with the owner's name in the copyright line. `plugin.json` and the plugin entry of both marketplace files carry `"license": "MIT"`. Both READMEs have a section "Licence". `AGENTS.md` names the copyright line as a place where the owner's name stands. The validator no longer reports a missing licence. The plugin folder itself carries no copy of the text: the validator accepts the file at the repository root for a plugin in a sub-folder.
+  - **The launch checklist.** Eleven points to settle before a product is shown to the public: privacy policy, terms of service, refund policy, cookie policy, cookie consent banner, form consents, only needed data, third-party SDKs, dark patterns, hidden fees, and an eleventh that came out of the first project: say what the product costs and what it tracks, in one line, where people see it. Each point gets a verdict, "applies" with what settles it or "does not apply" with the reason, and nothing is built for a point that does not apply. The source is `plugins/vibe-ready/references/launch-checklist.md` (what each point means, when it applies and when not, what to produce, how to check it).
+  - **Where it is wired in.** The `security-architect` skill has a part "The privacy audit" in its section "Release" (points 6 to 8, answered from the code with file references). The `product-manager` skill has a section "What the product says about itself" (who is responsible, free or paid, the line of point 11). The `release-manager` skill has the gate and the table of the eleven points, so that it works in a project without the plugin. The `build` skill lists the reference and asks in questions 6 and 14 who is responsible, how people reach them and whether anything is sold; the count of fourteen questions is unchanged. The project template has an eighth document, `docs/LAUNCH.md`, with the eleven rows to fill; `docs/PROCESS.md` and the project `AGENTS.md` name it. The playbook has section 13.2, a line in checklists 15.1, 15.2 and 15.4, and the file in the tree of section 4. The guide has the block "The launch checklist" in the Deployment tab under "Before a public announcement", and the same lines in its tree, its documents table, its release steps, its intake questions and its three checklists. `README.md` has a row in "What you get". `BOOTSTRAP.md` and the three `setup/<system>/project/README.md` files list the new files. `scripts/sync.mjs` needed no change: it copies the whole project template, so the new document is generated into `setup/<system>/project/_REPO_/docs/` by itself.
+  - **Run:** `node scripts/sync.mjs --check` (98 files match), the project hook tests and the Bash installer tests (36 of 36 together), the user-level Bash hook tests for linux, `claude plugin validate` for the plugin and the root marketplace file, the search for em dashes (none). **Not run:** nothing on Windows or macOS; no session has run the checklist from the skills; the guide was not opened in a browser after the change.
 - **22 December 2026. The plugin is `vibe-ready`, and its skills are the roles of a software shop.** The owner decided the name, the roles and the credits. The marketplace and the repository keep the name `claude-ready`. The install line is `vibe-ready@claude-ready`, the commands are `/vibe-ready:<skill>`, the version is 2.0.0. Folders were renamed with `git mv`; nothing was deleted.
 
   | Until 1.0.0 | From 2.0.0 | The role in one line |
@@ -44,7 +49,7 @@ Last updated: 22 December 2026, after the plugin was renamed to `vibe-ready` and
 - Added the plugin with nine skills, three reference pages and the templates for a new repository. It was called `ready` then; see the entry above for its names now.
 - Added `BOOTSTRAP.md`: what an assistant does when it is pointed at this repository, for local, cloud and chat.
 - Added `guide/index.html`: the method as a tabbed page with copy buttons, and `docs/PLAYBOOK.md`: the same as one Markdown file.
-- Project files now mirror real paths under `setup/<system>/project/_REPO_/` and are the same on every system: five Node hooks in exec form, six skills (seven since the rename), seven documents. The flat project files (18, among them the Bash and PowerShell project hooks) were removed; they remain in the git history.
+- Project files now mirror real paths under `setup/<system>/project/_REPO_/` and are the same on every system: five Node hooks in exec form, six skills (seven since the rename), seven documents (eight since the launch checklist). The flat project files (18, among them the Bash and PowerShell project hooks) were removed; they remain in the git history.
 - The rules no longer carry one person's commit identity and signature. They hold placeholders, and the installers ask for the values (`--name`, `--email`, `--signature`).
 - The project template carries `.github/workflows/checks.yml`, which runs the check commands on every push (action versions read from their README on 22 December 2026; the same workflow passed its first run in the first project).
 - Added installers for the project files, the cloud page, MCP entries for the stack, and `scripts/sync.mjs`, which writes every copy from its one source.
@@ -56,7 +61,7 @@ Last updated: 22 December 2026, after the plugin was renamed to `vibe-ready` and
 | # | What | Where |
 | --- | --- | --- |
 | 1 | People who installed `ready@claude-ready` have to install `vibe-ready@claude-ready` once. This includes your own computers and your Claude account. The `renames` entry in the marketplace moves the entry in the settings; the new files came only with the install in the test. The earlier open item, confirming the plugin name, is settled: the name is `vibe-ready` | `claude plugin install vibe-ready@claude-ready`, or `/plugin install vibe-ready@claude-ready` |
-| 2 | Choose a licence. The plugin directory refuses a plugin without one, and without a licence nobody is formally allowed to reuse the kit | A `LICENSE` file at the root, or say which licence |
+| 2 | The licence is settled: MIT, chosen on 24 December 2026. What is left for you: read `plugins/vibe-ready/references/launch-checklist.md` once and say what to change. It is written from one project and is not legal advice; the wording of when a point applies is a judgement | The file, or `guide/index.html`, Deployment tab |
 | 3 | Run it once on Windows and once on macOS: `install.ps1 -DryRun`, then install, `/hooks`, one test edit; and the project hooks in a repository | The computers |
 | 4 | Install the plugin from GitHub in a fresh Claude Code and run `/vibe-ready:build` on a throwaway project, once in an empty folder and once in a folder that already holds a project. Note where a beginner would get stuck | A fresh profile or a second account |
 | 5 | Save the plugin to your Claude account if you want it in cloud sessions: Customize, Plugins, Add, Add marketplace, `KeyboardMonkey/claude-ready` | claude.ai |
@@ -73,6 +78,7 @@ Last updated: 22 December 2026, after the plugin was renamed to `vibe-ready` and
 | An end-to-end test of `/vibe-ready:build` in a scratch repository, recorded, in an empty folder and in an existing project | The skills are written from experience but have not been run as a plugin, and the two ways of `build` are new |
 | One run of the security architect's pass on a real project with a preview address | The pass is written from the stack's documentation and has not been run |
 | An icon for the plugin | The directory warns without one. The name is settled now |
+| One run of the launch checklist from the skills, on a project that is about to go public | It was applied by hand once. Whether the three skills lead a fresh session to a filled `docs/LAUNCH.md` has not been seen |
 
 ## 5. Things a new session trips over
 
@@ -82,6 +88,6 @@ Last updated: 22 December 2026, after the plugin was renamed to `vibe-ready` and
 - **The two Bash global installers are one text.** `setup/linux/global/install.sh` and `setup/mac/global/install.sh` differ in their header and in the source folder only, and the two project installers are identical. A change goes into both, comes with a case in `setup/tests/installers.test.mjs`, and is mirrored by hand in the PowerShell installer, which has no test.
 - **A plugin skill may use only `name` and `description` in its frontmatter** if it is also to work when uploaded to the Claude apps.
 - **Cloud sessions do not load plugins named in a repository's settings.** They load the repository's own `.claude/skills`. That is why seven skills are copied into every project.
-- **A number or a list that is repeated.** "Ten skills", "seven project skills", QA areas "A to H", the fourteen intake questions and the checklists 15.1 and 15.2 stand in the READMEs, the playbook, the guide, `BOOTSTRAP.md` and the skills. A change to one is made in all, then searched for.
+- **A number or a list that is repeated.** "Ten skills", "seven project skills", QA areas "A to H", the fourteen intake questions, the eleven points of the launch checklist and the checklists 15.1 and 15.2 stand in the READMEs, the playbook, the guide, `BOOTSTRAP.md` and the skills. A change to one is made in all, then searched for.
 - **A plugin is never renamed without an entry in `renames`** of both marketplace files. The entries are history: a later rename adds a line and changes none.
 - **Every `SKILL.md` ends with the credit line.** The files that become a user's own rules never carry it.

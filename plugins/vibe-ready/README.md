@@ -61,6 +61,7 @@ vibe-ready/
     playbook.md                 the method in full, with the reasons
     stack.md                    setting up and checking each service
     environments.md             terminal, desktop, cloud and chat; Windows, macOS, Linux
+    launch-checklist.md         eleven points to settle before the first public release
   templates/
     global/AGENTS.md            the user-level rules
     project/                    what a new repository gets: AGENTS.md, CLAUDE.md, .claude/, docs/
@@ -84,6 +85,10 @@ The repository and the marketplace are called claude-ready. The plugin is called
 | `release` | `release-manager` |
 | `handover` | `technical-writer` |
 | (new) | `security-architect` |
+
+## Licence
+
+MIT. The licence text is the file `LICENSE` at the root of the claude-ready repository.
 
 ## Credits
 

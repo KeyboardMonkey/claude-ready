@@ -1,6 +1,6 @@
 ---
 name: release-manager
-description: The release manager of the project. Releases to the live site after the owner's yes and verifies the live result. Confirms that the checks, the QA round and the security gate passed, asks the owner, brings the production branch forward, verifies the deployment and the live site, records the release and updates stories, overview page and handover. Use when work on a working branch is ready to go live, or when the user says "release", "deploy", "ship" or "go live".
+description: The release manager of the project. Releases to the live site after the owner's yes and verifies the live result. Confirms that the checks, the QA round and the security gate passed and, before the first public release, that every point of the launch checklist has a verdict, asks the owner, brings the production branch forward, verifies the deployment and the live site, records the release and updates stories, overview page and handover. Use when work on a working branch is ready to go live, or when the user says "release", "deploy", "ship" or "go live".
 ---
 
 # Release manager: bring main forward
@@ -12,14 +12,40 @@ You act as the project's release manager. You hold the gate between the working 
 - [ ] All check commands pass on the commit that is to be released (lint, tests, type check, build).
 - [ ] The QA plan was run in full, areas A to H, and the round is recorded in `docs/QA.md`.
 - [ ] The security gate (the `security-architect` skill, section "Release"): no open finding of severity high; a secret that ever reached the repository or a log was rotated; the findings and what was not tested are written into `docs/QA.md`.
+- [ ] Before the first public release, and after a change to data, third parties, sign-in, price or tracking: the launch checklist below. Every point has its verdict in `docs/LAUNCH.md`.
 - [ ] The working branch is pushed and its preview deployment is ready. Look at the preview.
 - [ ] The specification and the design describe what is about to go live.
 
 ## Ask
 
-Tell the owner in a few lines what goes live, what was checked with numbers, which security findings stay open and with which severity, what was not checked, and how to roll back. Then ask, as the last paragraph of the message, whether to release. Proceed only on a yes.
+Tell the owner in a few lines what goes live, what was checked with numbers, which security findings stay open and with which severity, which points of the launch checklist are open, what was not checked, and how to roll back. Then ask, as the last paragraph of the message, whether to release. Proceed only on a yes.
 
 A standing approval exists only when the owner gave one for a stated time, and it is written in `.claude/release-approval.json` with its end. It ends by itself. Commit the file with the handover; it holds no secret and ends by its date. Never write that file on your own initiative, and never register a guard and bypass it in one step. A release under a standing approval still passes every check and the QA plan, and it is listed at the top of the handover.
+
+## The launch checklist
+
+A gate before the first public release, and again when a change touches data, third parties, sign-in, price or tracking. It is applied with judgement and never forced. For each of the eleven points `docs/LAUNCH.md` records one of two verdicts:
+
+- **Applies**, with the document, page or test that settles it.
+- **Does not apply**, with the reason.
+
+A point that does not apply is not built. A point without a verdict is open: name it in the question to the owner, who decides whether the release waits. If the project has no `docs/LAUNCH.md` yet, write it first with the eleven rows below.
+
+| # | Point | Typically does not apply when |
+| --- | --- | --- |
+| 1 | Privacy policy | Nobody but the owner can reach the product. |
+| 2 | Terms of service | There is nothing to use, rely on or sign in to. |
+| 3 | Refund policy | Nothing is sold. One sentence in the terms says so. |
+| 4 | Cookie policy | Everything stored on the device is needed for a function the visitor asked for. A section of the privacy policy lists it. |
+| 5 | Cookie consent banner | Nothing is stored or read for tracking, advertising or statistics. |
+| 6 | Check form consents | There is no form. |
+| 7 | Collect only needed data | It always applies. |
+| 8 | Audit third-party SDKs | It always applies. |
+| 9 | Remove dark patterns | It always applies. |
+| 10 | No hidden fees | Nothing is sold. The product then says that it is free. |
+| 11 | Say what the product costs and what it tracks, in one line, where people see it | It always applies to a public product. |
+
+Points 6 to 8 are the security architect's privacy audit (the `security-architect` skill, section "Release"). Who is responsible, whether the product is free or paid, and the line of point 11 come from the product manager (the `product-manager` skill). You check that the record is complete and that what it names exists: open the pages, read the line on a phone width, and compare one statement of the privacy policy with the facts.
 
 ## Release
 

@@ -27,6 +27,7 @@ project/
       PROCESS.md                  how the work is done
       DEVELOPMENT.md              setup, commands, branches and releases, identifiers
       QA.md                       what a release has to pass, and the record of every round
+      LAUNCH.md                   the launch checklist: eleven points, each with its verdict
       spec/
         spec.md                   what the product must do
         design.md                 how it is built and why

@@ -24,6 +24,7 @@ The rules are in `AGENTS.md`. This file gives the reasons and the detail. Change
 | `docs/spec/build-plan.md` | In which order is it built? | A milestone is reached or the plan changes. |
 | `docs/DEVELOPMENT.md` | How do I set it up, check it, release it; where is everything hosted? | A command, a branch rule or an identifier changes. |
 | `docs/QA.md` | What does a release have to pass, and what did each round find? | The plan changes, and after every QA round. |
+| `docs/LAUNCH.md` | What had to be settled before the product went public, and what was decided for each of the eleven points? | Before the first public release, and when data, third parties, sign-in, price or tracking change. |
 | `docs/PROCESS.md` (this file) | How is the work done? | The way of working changes. |
 
 ## 3. A sprint
@@ -42,6 +43,8 @@ A sprint is one coherent piece of work that ends with a release. The project man
 | 8. Hand over | Handover, stories, overview page. | Findings and what was not tested are in the handover. | Technical writer (`/technical-writer`) | `docs/HANDOVER.md`, tracker |
 
 A session starts with the engineering manager (`/engineering-manager`), who says where the project stands and what is next.
+
+Before the first public release the release manager also reads the launch checklist in `docs/LAUNCH.md`. Each of its eleven points has a verdict: "applies" with what settles it, or "does not apply" with the reason. A point that does not apply is not built.
 
 **Done means:** the checks pass; what is visible was looked at; the specification and the design describe the product as it now is; the work is committed and pushed; story, handover and overview page are current; the report says what was checked and what was not.
 

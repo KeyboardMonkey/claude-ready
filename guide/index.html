@@ -294,7 +294,7 @@ claude plugin install vibe-ready@claude-ready</pre></div>
   <li>What does success look like, in something that can be checked?</li>
   <li>What is the smallest version worth releasing?</li>
   <li>What is out of scope?</li>
-  <li>Which data does it store, and whose, and is any of it personal data (a name, an address, an email address, a location, anything that points to one person)? This decides the database region, the access rules and the legal pages.</li>
+  <li>Which data does it store, and whose, and is any of it personal data (a name, an address, an email address, a location, anything that points to one person)? This decides the database region, the access rules and the legal pages. For a product that will be public, also: who is named on its pages as responsible and how do people reach them (the name, a contact address, and whether a postal address is published)?</li>
   <li>Which other services does it integrate with?</li>
   <li>Where does it run, and under which address? Default: Vercel for a web app, Supabase for data in the region the data must stay in, a subdomain of the owner's domain through a CNAME at Cloudflare.</li>
   <li>Sign-in and security: do people sign in, by which method, which roles exist, and who may see and change what?</li>
@@ -302,7 +302,7 @@ claude plugin install vibe-ready@claude-ready</pre></div>
   <li>Private or public repository? Default: private.</li>
   <li>The short name. It becomes the repository name, the tracker label <code>app-&lt;name&gt;</code>, the story prefix and the title of the overview page.</li>
   <li>Where is the work tracked? Which Jira project (the session lists the existing ones, or offers to create one), and which Confluence space and parent page for the overview page. Without a tracker: <code>docs/BACKLOG.md</code>.</li>
-  <li>Is the project personal and non-commercial, or commercial? The answer weighs on fair use and licences, and it is recorded in the specification as an owner decision.</li>
+  <li>Is the project personal and non-commercial, or commercial, and is anything sold: free with every feature, or paid, and for what? The answer weighs on fair use and licences, and it is recorded in the specification as an owner decision.</li>
 </ol>
 <p>Three more questions follow the list:</p>
 <ul>
@@ -320,7 +320,7 @@ Cover:
 3. What success looks like, in something that can be checked.
 4. The smallest version worth releasing.
 5. What is out of scope.
-6. Which data it stores and whose, and whether any of it is personal data.
+6. Which data it stores and whose, and whether any of it is personal data. For a public product also who is named as responsible and how people reach them.
 7. Integrations with other services.
 8. Where it runs and under which address.
 9. Sign-in and security: whether people sign in, by which method, which roles exist, who may see and change what.
@@ -328,7 +328,7 @@ Cover:
 11. Private or public repository.
 12. The short name for the repository, the tracker label and the story prefix.
 13. Where the work is tracked: which Jira project and which Confluence space and parent page, or docs/BACKLOG.md without a tracker.
-14. Whether the project is personal and non-commercial or commercial.
+14. Whether the project is personal and non-commercial or commercial, and whether anything is sold.
 
 Then ask: which existing apps feel the way this one should and what I like about each; which guardrails to enforce as hooks or rules; which skills and plugins to use in this project's sessions.
 
@@ -720,6 +720,7 @@ Show me each one and wait for my feedback. Change the wireframe until I say it i
 │   │   └── wireframe/      the clickable wireframe, later the prototype
 │   ├── DEVELOPMENT.md      setup, commands, branches and releases, hosting identifiers, releases table
 │   ├── QA.md               what a release has to pass; the record of every round
+│   ├── LAUNCH.md           the launch checklist: eleven points, each with its verdict
 │   └── &lt;content records&gt;   for apps with content: its sources, its reviews, its bank
 ├── scripts/                helpers that are run by hand; each folder with a README
 │   ├── visual/             browser checks: screenshots and flows
@@ -1139,11 +1140,12 @@ supabase link --project-ref &lt;id&gt;</pre></div>
   <li>All check commands pass on the commit that is to be released: lint, tests, type check, build.</li>
   <li>The QA plan was run in full, areas A to H, and the round is recorded in <code>docs/QA.md</code>.</li>
   <li>The security gate: no open finding of severity high. A secret that ever reached the repository or a log was rotated. The findings and what was not tested are written into <code>docs/QA.md</code>.</li>
+  <li>Before the first public release, and after a change to data, third parties, sign-in, price or tracking: every point of the launch checklist has its verdict in <code>docs/LAUNCH.md</code>. See <em>Before a public announcement</em> below.</li>
   <li>The working branch is pushed and its preview deployment is ready. The session looks at the preview.</li>
   <li>The specification and the design describe what is about to go live.</li>
 </ul>
 <h4>Ask</h4>
-<p>The session tells the owner in a few lines what goes live, what was checked with numbers, which security findings stay open and with which severity, what was not checked, and how to roll back. The question whether to release is the last paragraph of the message. The session proceeds only on a yes.</p>
+<p>The session tells the owner in a few lines what goes live, what was checked with numbers, which security findings stay open and with which severity, which points of the launch checklist are open, what was not checked, and how to roll back. The question whether to release is the last paragraph of the message. The session proceeds only on a yes.</p>
 <h4>Release</h4>
 <ol>
   <li>Fast-forward the production branch to the checked commit.</li>
@@ -1182,6 +1184,24 @@ supabase link --project-ref &lt;id&gt;</pre></div>
 <p>The project template carries <code>.github/workflows/checks.yml</code>. It runs the same check commands on the Git host for every push and every pull request. Once it has passed for the first time, the owner can protect <code>main</code> so that it only accepts commits that passed.</p>
 <h3>Before a public announcement</h3>
 <p>Before a site that collects personal data is announced publicly in Germany, it needs an Impressum (legal notice), a Datenschutzerklärung (privacy notice), and a mail provider of its own for sign-in mails.</p>
+<h4>The launch checklist</h4>
+<p>Before a product is shown to the public for the first time, eleven points are settled. They are applied with judgement and never forced. For each point <code>docs/LAUNCH.md</code> records one of two verdicts: <strong>applies</strong>, with the document, page or test that settles it, or <strong>does not apply</strong>, with the reason. A point that does not apply is not built: a site that stores nothing for tracking gets no cookie banner, and a product that sells nothing gets no refund policy.</p>
+<div class="tw"><table class="wide">
+<thead><tr><th>#</th><th>Point</th><th>Typically does not apply when</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Privacy policy</td><td>Nobody but the owner can reach the product.</td></tr>
+<tr><td>2</td><td>Terms of service</td><td>There is nothing to use, rely on or sign in to.</td></tr>
+<tr><td>3</td><td>Refund policy</td><td>Nothing is sold. One sentence in the terms says so.</td></tr>
+<tr><td>4</td><td>Cookie policy</td><td>Everything stored on the device is needed for a function the visitor asked for. A section of the privacy policy lists it.</td></tr>
+<tr><td>5</td><td>Cookie consent banner</td><td>Nothing is stored or read for tracking, advertising or statistics.</td></tr>
+<tr><td>6</td><td>Check form consents</td><td>There is no form.</td></tr>
+<tr><td>7</td><td>Collect only needed data</td><td>It always applies.</td></tr>
+<tr><td>8</td><td>Audit third-party SDKs</td><td>It always applies.</td></tr>
+<tr><td>9</td><td>Remove dark patterns</td><td>It always applies.</td></tr>
+<tr><td>10</td><td>No hidden fees</td><td>Nothing is sold. The product then says that it is free.</td></tr>
+<tr><td>11</td><td>Say what the product costs and what it tracks, in one line, where people see it</td><td>It always applies to a public product.</td></tr>
+</tbody></table></div>
+<p>The intake asks who is responsible for the product, how people reach them and whether anything is sold. The security architect answers points 6 to 8 from the code and the project settings and writes the facts down with file references; the privacy policy says nothing those facts do not support. The product manager writes the one line of point 11. The release manager holds the gate: no verdict is missing before the first public release. The checklist is run again after a change to what is stored, to who receives data, to the sign-in, to a price or to tracking. The full text is <code>references/launch-checklist.md</code> of the plugin. It is not legal advice.</p>
 </section>
 
 <!-- ===================================================================== 10 -->
@@ -1232,7 +1252,7 @@ Do not delete anything. Give me the list and wait for my yes on each branch. If 
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered in <code>.claude/settings.json</code> and answer a piped sample event</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The seven project skills are in <code>.claude/skills/</code> under their role names: <code>engineering-manager</code>, <code>project-manager</code>, <code>product-manager</code>, <code>qa-analyst</code>, <code>release-manager</code>, <code>technical-writer</code>, <code>security-architect</code></span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/LAUNCH.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with a "Done when" list</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>An overview page names the live version and what was and was not checked</span></label></li>
@@ -1270,6 +1290,7 @@ Do not delete anything. Give me the list and wait for my yes on each branch. If 
 <tr><td><code>docs/spec/build-plan.md</code></td><td>In which order is it built?</td><td>A milestone is reached or the plan changes.</td></tr>
 <tr><td><code>docs/DEVELOPMENT.md</code></td><td>How do I set it up, check it, release it? Where is everything hosted?</td><td>A command, a branch rule or an identifier changes.</td></tr>
 <tr><td><code>docs/QA.md</code></td><td>What does a release have to pass, and what did each round find?</td><td>The plan changes, and after every QA round.</td></tr>
+<tr><td><code>docs/LAUNCH.md</code></td><td>What had to be settled before the product went public, and what was decided for each of the eleven points?</td><td>Before the first public release, and when data, third parties, sign-in, price or tracking change.</td></tr>
 <tr><td><code>docs/PROCESS.md</code></td><td>How is the work done?</td><td>The way of working changes.</td></tr>
 </tbody></table></div>
 <p>Two more records live outside the repository: the stories in Jira and the overview page in Confluence. The overview page is for a reader who never opens the repository.</p>
@@ -1570,7 +1591,7 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <li><label><input type="checkbox" autocomplete="off"><span>Repository created; first commit on <code>main</code>; <code>main</code> pushed first</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root; the project section of <code>AGENTS.md</code> has its ten parts</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.claude/settings.json</code>: attribution off, allow list, five hooks registered; each hook tested by pipe</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span><code>docs/</code> with HANDOVER, PROCESS, DEVELOPMENT, QA, and <code>docs/spec/</code> with spec, design, build plan</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>docs/</code> with HANDOVER, PROCESS, DEVELOPMENT, QA, LAUNCH, and <code>docs/spec/</code> with spec, design, build plan</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.claude/skills/</code> with the seven roles: engineering-manager, project-manager, product-manager, security-architect, qa-analyst, release-manager, technical-writer</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The sections "Security" of <code>docs/spec/spec.md</code> and <code>docs/spec/design.md</code> are filled, and <code>docs/QA.md</code> has area H</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.gitignore</code> and <code>.env.example</code></span></label></li>
@@ -1585,7 +1606,7 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered in <code>.claude/settings.json</code> and answer a piped sample event</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The seven project skills are in <code>.claude/skills/</code> under their role names: <code>engineering-manager</code>, <code>project-manager</code>, <code>product-manager</code>, <code>qa-analyst</code>, <code>release-manager</code>, <code>technical-writer</code>, <code>security-architect</code></span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/LAUNCH.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with a "Done when" list</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>An overview page names the live version and what was and was not checked</span></label></li>
@@ -1609,6 +1630,7 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <div class="cl" data-title="15.4 Release"><ul class="checklist">
 <li><label><input type="checkbox" autocomplete="off"><span>The QA plan was run in full, areas A to H, and the round is recorded</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>No open security finding of severity high</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>Before the first public release, and after a change to data, third parties, sign-in, price or tracking: every point of the launch checklist has its verdict in <code>docs/LAUNCH.md</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The owner agreed to this release</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>main</code> brought forward</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Deployment ready and from the right commit</span></label></li>

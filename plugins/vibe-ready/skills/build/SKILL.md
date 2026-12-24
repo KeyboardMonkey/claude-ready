@@ -49,6 +49,7 @@ All inside this plugin (this file sits in `skills/build/`; the plugin root is tw
 - `references/playbook.md`: the method in full, with the reasons. Read it once before step 3.
 - `references/stack.md`: how each service of the stack is set up and checked.
 - `references/environments.md`: what differs between the terminal, the desktop app, cloud sessions and chat, and between Windows, macOS and Linux.
+- `references/launch-checklist.md`: the eleven points to settle before the first public release, each with when it applies and when it does not.
 - `templates/project/`: the files every new repository gets.
 - `templates/global/AGENTS.md`: the user-level rules.
 
@@ -100,7 +101,7 @@ Ask the fourteen questions below, each as a choice between named options with th
 3. What success looks like, in something that can be checked.
 4. The smallest version worth releasing.
 5. What is out of scope.
-6. Which data it stores and whose, and whether any of it is personal data (a name, an address, an email address, a location, anything that points to one person). This decides the database region, the access rules and the legal pages.
+6. Which data it stores and whose, and whether any of it is personal data (a name, an address, an email address, a location, anything that points to one person). This decides the database region, the access rules and the legal pages. For a product that will be public, also who is named on its pages as responsible and how people reach them: the name, a contact address, and whether a postal address is published.
 7. Integrations with other services.
 8. Where it runs and under which address. Default: Vercel for a web app, Supabase for data in the region the data must stay in, a subdomain through a CNAME at Cloudflare.
 9. Sign-in and security: whether people sign in, by which method, which roles exist, and who may see and change what.
@@ -108,7 +109,7 @@ Ask the fourteen questions below, each as a choice between named options with th
 11. Private or public repository. Default: private.
 12. The short name. It becomes the repository name, the tracker label `app-<name>`, the story prefix and the title of the overview page.
 13. Where the work is tracked: which Jira project (list the existing ones, or offer to create one) and which Confluence space and parent page for the overview page. Without a tracker: `docs/BACKLOG.md`.
-14. Whether the project is personal and non-commercial or commercial. The answer weighs on fair use and licences, and it is recorded in the specification as an owner decision.
+14. Whether the project is personal and non-commercial or commercial, and whether anything is sold: free with every feature, or paid, and for what. The answer weighs on fair use and licences, and it is recorded in the specification as an owner decision.
 
 Then ask:
 
@@ -119,6 +120,8 @@ Then ask:
 Do not assume an answer. If the user says "you decide", decide, say what you chose and why, and record it as your choice.
 
 The answers to questions 6, 9 and 10 are the security architect's input. Read the section "Specification" of `skills/security-architect/SKILL.md` now, and ask what it still needs before you go on.
+
+The answers to questions 6 and 14 on who is responsible, how people reach them and whether anything is sold go into section 1 of `docs/LAUNCH.md` in step 5. Never invent a name, a contact or an address: what is published about the owner is the owner's decision.
 
 ## Step 4: tracker and overview page
 
@@ -181,6 +184,8 @@ What a session cannot reach (repository settings, production branch, DNS, mailbo
 ## Step 8: first sprint
 
 Mark the milestones that steps 5 to 7 completed as done in `docs/spec/build-plan.md`. Run the `project-manager` skill on the first milestone that is still open, normally "First version". The project manager runs the sprint through the fixed path and calls the security architect, the QA analyst, the release manager and the technical writer at their step. A sprint ends with QA, a release the owner agreed to, and a handover.
+
+Before the first public release the release manager checks the launch checklist (`references/launch-checklist.md`): each of its eleven points has a verdict in `docs/LAUNCH.md`, "applies" with what settles it or "does not apply" with the reason. Nothing is built for a point that does not apply.
 
 ## Step 9: hand over
 

@@ -8,5 +8,6 @@
   },
   "homepage": "https://github.com/KeyboardMonkey/claude-ready",
   "repository": "https://github.com/KeyboardMonkey/claude-ready",
+  "license": "MIT",
   "keywords": ["workflow", "project-setup", "spec-driven", "security", "qa", "handover", "hooks", "vibe-coding"]
 }

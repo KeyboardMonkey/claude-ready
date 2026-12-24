@@ -53,9 +53,9 @@ A session takes one role at a time. Each role is a skill of the plugin; the seve
 | Engineering manager | `engineering-manager` | Says where the project stands at the start of a session and what is next (7.1). | project |
 | Project manager | `project-manager` | The orchestrator: plans the sprint in the tracker and runs it through the fixed path, calling the other roles at their step (8). | project |
 | Product manager | `product-manager` | Takes feedback in and turns it into stories with acceptance criteria and priorities (8). | project |
-| Security architect | `security-architect` | Builds security into the specification, the design, the build, QA and the release (13.1). | project |
+| Security architect | `security-architect` | Builds security into the specification, the design, the build, QA and the release (13.1), and does the privacy audit of the launch checklist (13.2). | project |
 | QA analyst | `qa-analyst` | Runs the QA plan and keeps its record (10). | project |
-| Release manager | `release-manager` | Releases after the owner's yes and verifies the live result (11). | project |
+| Release manager | `release-manager` | Releases after the owner's yes and verifies the live result (11). Holds the launch checklist as a gate before the first public release (13.2). | project |
 | Technical writer | `technical-writer` | Rewrites the handover and keeps the documents true (7.4). | project |
 
 With the plugin a role is typed as `/vibe-ready:<skill>`. Inside a project it is typed without the prefix, for example `/project-manager`.
@@ -146,6 +146,7 @@ Write the specification and the design for the smallest version worth releasing,
 │   │   └── wireframe/      the clickable wireframe, later the prototype
 │   ├── DEVELOPMENT.md      setup, commands, branches and releases, hosting identifiers, releases table
 │   ├── QA.md               what a release has to pass; the record of every round
+│   ├── LAUNCH.md           the launch checklist: eleven points, each with its verdict
 │   └── <content records>   for apps with content: its sources, its reviews, its bank (section 10.4)
 ├── scripts/                helpers that are run by hand; each folder with a README
 │   ├── visual/             browser checks: screenshots and flows
@@ -384,7 +385,7 @@ Rules: a story is closed only when every line of its "Done when" is true, and th
 - Every table has row level security from the start, with a policy per role: a signed-in user reads and changes only their own rows. Check with the database's own security advisor after each schema change.
 - The app works without an account wherever that is possible. Data that can stay in the browser stays there.
 - No tracking, no advertising, no third-party scripts without a decision by the owner.
-- Before a site that collects personal data is announced publicly in Germany: Impressum (legal notice) and Datenschutzerklärung (privacy notice), and a mail provider of its own for sign-in mails.
+- Before a site that collects personal data is announced publicly in Germany: Impressum (legal notice) and Datenschutzerklärung (privacy notice), and a mail provider of its own for sign-in mails. Section 13.2 has the whole list of what is settled before a product goes public.
 - Third-party material (pictures, textures, catalogues) is used only with a licence that allows it, and its source is recorded in `docs/`.
 
 ### 13.1 Security in every step
@@ -400,6 +401,28 @@ Security is not a step at the end. The security architect (`security-architect`)
 | Release | The gate: no open finding of severity high; a secret that ever reached the repository or a log was rotated; the findings and what was not tested are in `docs/QA.md` and the handover. | All three are true. |
 
 Rules: a finding is a story in the tracker with a severity. A finding is never fixed silently. Testing happens only against the owner's own project and its preview address, never against anything the owner does not own.
+
+### 13.2 The launch checklist
+
+Before a product is shown to the public for the first time, eleven points are settled. They are applied with judgement and never forced. For each point `docs/LAUNCH.md` records one of two verdicts: **applies**, with the document, page or test that settles it, or **does not apply**, with the reason. A point that does not apply is not built: a site that stores nothing for tracking gets no cookie banner, and a product that sells nothing gets no refund policy.
+
+| # | Point | Typically does not apply when |
+|---|---|---|
+| 1 | Privacy policy | Nobody but the owner can reach the product. |
+| 2 | Terms of service | There is nothing to use, rely on or sign in to. |
+| 3 | Refund policy | Nothing is sold. One sentence in the terms says so. |
+| 4 | Cookie policy | Everything stored on the device is needed for a function the visitor asked for. A section of the privacy policy lists it. |
+| 5 | Cookie consent banner | Nothing is stored or read for tracking, advertising or statistics. |
+| 6 | Check form consents | There is no form. |
+| 7 | Collect only needed data | It always applies. |
+| 8 | Audit third-party SDKs | It always applies. |
+| 9 | Remove dark patterns | It always applies. |
+| 10 | No hidden fees | Nothing is sold. The product then says that it is free. |
+| 11 | Say what the product costs and what it tracks, in one line, where people see it | It always applies to a public product. |
+
+Who does what: the intake asks who is responsible for the product, how people reach them and whether anything is sold (`build`, questions 6 and 14). The security architect answers points 6 to 8 from the code and the project settings and writes the facts down with file references; the privacy policy says nothing those facts do not support. The product manager writes the one line of point 11 and keeps it true. The release manager holds the gate: no verdict is missing before the first public release, and a point that could not be judged is named in the question to the owner.
+
+The checklist is run again after a change to what is stored, to who receives data, to the sign-in, to a price or to tracking. The full text, with what to produce and how to check each point, is `references/launch-checklist.md` of the plugin. It is not legal advice: where a verdict rests on a reading of the law, the record says so and the owner decides whether a lawyer reads it.
 
 ## 14. How a session reports
 
@@ -419,7 +442,7 @@ Rules: a finding is a story in the tracker with a severity. A finding is never f
 - [ ] Repository created; first commit on `main`; `main` pushed first
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root; the project section of `AGENTS.md` has its ten parts
 - [ ] `.claude/settings.json`: attribution off, allow list, five hooks registered; each hook tested by pipe
-- [ ] `docs/` with HANDOVER, PROCESS, DEVELOPMENT, QA, and `docs/spec/` with spec, design, build plan
+- [ ] `docs/` with HANDOVER, PROCESS, DEVELOPMENT, QA, LAUNCH, and `docs/spec/` with spec, design, build plan
 - [ ] `.claude/skills/` with the seven roles: engineering-manager, project-manager, product-manager, security-architect, qa-analyst, release-manager, technical-writer
 - [ ] The sections "Security" of `docs/spec/spec.md` and `docs/spec/design.md` are filled, and `docs/QA.md` has area H
 - [ ] `.gitignore` and `.env.example`
@@ -434,7 +457,7 @@ Rules: a finding is a story in the tracker with a severity. A finding is never f
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root, current, with the working agreement and the hooks table
 - [ ] The five hooks exist, are registered in `.claude/settings.json` and answer a piped sample event
 - [ ] The seven project skills are in `.claude/skills/` under their role names: `engineering-manager`, `project-manager`, `product-manager`, `qa-analyst`, `release-manager`, `technical-writer`, `security-architect`
-- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`
+- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/LAUNCH.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`
 - [ ] A new session could continue from `docs/HANDOVER.md` alone
 - [ ] Every open piece of work is a story with a "Done when" list
 - [ ] An overview page names the live version and what was and was not checked
@@ -458,6 +481,7 @@ Rules: a finding is a story in the tracker with a severity. A finding is never f
 
 - [ ] The QA plan was run in full, areas A to H, and the round is recorded
 - [ ] No open security finding of severity high
+- [ ] Before the first public release, and after a change to data, third parties, sign-in, price or tracking: every point of the launch checklist has its verdict in `docs/LAUNCH.md`
 - [ ] The owner agreed to this release
 - [ ] `main` brought forward
 - [ ] Deployment ready and from the right commit

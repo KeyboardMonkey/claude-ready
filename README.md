@@ -63,6 +63,7 @@ With the plugin a role is typed as `/vibe-ready:<skill>`. The last seven are cop
 | **A structured start** | In a new project `/vibe-ready:build` asks the intake questions as multiple choice, creates the overview page, the epic and the first stories, the repository with `main` first, a wireframe before any code, hosting, database and domain. |
 | **A repository that explains itself** | `AGENTS.md` and `CLAUDE.md` at the root, settings and five hooks under `.claude/`, and documents under `docs/` that say where the project stands, how it is built, how it is checked and how it is released. |
 | **A fixed path for every change** | Plan, specification, design, build plan, build with tests, QA, release, handover. Seven roles carry it inside every project: `/engineering-manager`, `/project-manager`, `/product-manager`, `/security-architect`, `/qa-analyst`, `/release-manager`, `/technical-writer`. |
+| **A launch checklist** | Before the first public release eleven points get a verdict each: privacy policy, terms, refunds, cookies, consent banner, forms, data, third parties, dark patterns, fees, and one line on what the product costs and what it tracks. A point either applies, with the document that settles it, or does not apply, with the reason. Nothing is built for a point that does not apply. |
 | **Security in every step** | The security architect writes the threat model into the specification, the trust boundaries, secrets and row level security into the design, and runs a security pass before every release. A finding of severity high blocks the release. |
 | **Guards that do not rely on memory** | A push to the production branch asks first. AI attribution in commits is blocked. Uncommitted or unpushed work is reported at the end of a turn. |
 | **An existing project brought in line** | The CTO, `/vibe-ready:cto`, audits a repository against the checklist and changes nothing before you agree. `/vibe-ready:build` calls it by itself when the folder already holds a project. |
@@ -73,6 +74,7 @@ Folders under `setup/` mirror the real paths on disk. `_USER_` stands for your u
 
 ```
 claude-ready/
+  LICENSE                   the MIT licence
   BOOTSTRAP.md              instructions for an assistant that was pointed at this repository
   guide/index.html          the method as a tabbed page with copy buttons
   docs/PLAYBOOK.md          the method as one Markdown file
@@ -170,6 +172,10 @@ claude plugin validate ./plugins/vibe-ready
 - PowerShell installers: changed on 22 December 2026 and not run since, on any system. They have no test.
 - The project hooks' exec form was proven to fire in a live Claude Code session on Linux.
 - The plugin `vibe-ready`, version 2.0.0, passes `claude plugin validate` and installs from a local marketplace with its ten skills. No session has typed `/vibe-ready:build` yet.
+
+## Licence
+
+MIT. The text is in [`LICENSE`](./LICENSE). You may use, copy, change and pass on the kit, also commercially, as long as the copyright notice and the licence text stay with it.
 
 ## Credits
 
