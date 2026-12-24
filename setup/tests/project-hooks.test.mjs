@@ -71,6 +71,61 @@ test("guard-push honours a standing approval until it expires", () => {
   assert.equal(decision(run("guard-push.mjs", bash("git push origin HEAD:main", dir), dir)), "ask", "broken file");
 });
 
+const reason = (answer) => answer?.hookSpecificOutput?.permissionDecisionReason ?? "";
+const head = (git) => git("rev-parse", "HEAD").toString().trim();
+function record(dir, git, text) {
+  mkdirSync(join(dir, "docs"), { recursive: true });
+  writeFileSync(join(dir, "docs", "SECURITY_TESTS.md"), text);
+  git("add", "-A");
+  git("commit", "-q", "-m", "record");
+}
+
+test("guard-push says when no security test round covers the pushed commit", () => {
+  const { dir, git } = repo();
+  const push = () => run("guard-push.mjs", bash("git push origin HEAD:main", dir), dir);
+  assert.doesNotMatch(reason(push()), /security test round/, "a project without the record is asked as before");
+  record(dir, git, "# Security tests\n\n### Round <n>\n\nCommit: <full hash of the release candidate>\n");
+  assert.equal(decision(push()), "ask");
+  assert.match(reason(push()), /no security test round for commit [0-9a-f]{7}\./, "the unfilled template");
+  record(dir, git, "### Round 1\n\nCommit: 0123456789abcdef0123456789abcdef01234567\n");
+  assert.match(reason(push()), /no security test round/, "a round for another commit");
+});
+
+test("guard-push accepts a round for the pushed commit, and documents changed since", () => {
+  const { dir, git } = repo();
+  const push = (command = "git push origin HEAD:main") => run("guard-push.mjs", bash(command, dir), dir);
+  const tested = head(git);
+  record(dir, git, `### Round 1\n\nCommit: ${tested}\n`);
+  assert.equal(decision(push()), "ask", "the owner is still asked");
+  assert.doesNotMatch(reason(push()), /security test round/, "only the record changed since the round");
+  writeFileSync(join(dir, "README.md"), "notes\n");
+  git("add", "-A");
+  git("commit", "-q", "-m", "docs");
+  assert.doesNotMatch(reason(push("git push origin work:main")), /security test round/, "documents only, short hash of the round is enough");
+  writeFileSync(join(dir, "a.txt"), "changed\n");
+  git("add", "-A");
+  git("commit", "-q", "-m", "code");
+  assert.match(reason(push()), /no security test round/, "code changed after the round");
+  record(dir, git, `### Round 1\n\nCommit: ${tested}\n\n### Round 2\n\nCommit: \`${head(git).slice(0, 12)}\`\n`);
+  assert.doesNotMatch(reason(push()), /security test round/, "a second round, named by a short hash");
+});
+
+test("guard-push asks in spite of a standing approval when the round is missing", () => {
+  const { dir, git } = repo();
+  mkdirSync(join(dir, ".claude"));
+  writeFileSync(join(dir, ".claude", "release-approval.json"), JSON.stringify({ until: new Date(Date.now() + 3600e3).toISOString(), by: "owner" }));
+  git("add", "-A");
+  git("commit", "-q", "-m", "approval");
+  const push = () => run("guard-push.mjs", bash("git push origin HEAD:main", dir), dir);
+  const tested = head(git);
+  record(dir, git, "### Round 1\n\nCommit: <hash>\n");
+  assert.equal(decision(push()), "ask");
+  assert.match(reason(push()), /standing approval does not cover/);
+  record(dir, git, `### Round 1\n\nCommit: ${tested}\n`);
+  assert.equal(push(), null, "approval in force and the round recorded");
+  assert.equal(run("guard-push.mjs", bash("git push -u origin work", dir), dir), null, "a working branch is never asked about");
+});
+
 test("block-attribution denies attribution in commits and pull requests", () => {
   const { dir } = repo();
   writeFileSync(join(dir, "msg.txt"), "Fix bug\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n");
