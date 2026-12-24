@@ -32,7 +32,7 @@ Find out with `git log --oneline -5`, `git status --short` and a listing of the 
 | --- | --- | --- |
 | DevOps engineer | `devops-engineer` | Step 1, the preflight |
 | CTO | `cto` | Instead of steps 2 to 9, when the folder already holds a project |
-| Security architect | `security-architect` | Steps 3, 6 and 7: intake, specification, design, hosting and data |
+| Security architect | `security-architect` | Steps 3, 6 and 7: intake, specification, design, hosting and data. Inside a sprint: the review of each feature and the dedicated security test round before a release |
 | Project manager | `project-manager` | Step 8: the first sprint, and every sprint after it |
 | QA analyst | `qa-analyst` | Inside a sprint, before a release |
 | Release manager | `release-manager` | Inside a sprint, after the owner's yes |
@@ -50,6 +50,8 @@ All inside this plugin (this file sits in `skills/build/`; the plugin root is tw
 - `references/stack.md`: how each service of the stack is set up and checked.
 - `references/environments.md`: what differs between the terminal, the desktop app, cloud sessions and chat, and between Windows, macOS and Linux.
 - `references/launch-checklist.md`: the eleven points to settle before the first public release, each with when it applies and when it does not.
+- `references/security-baseline.md`: the security controls every product has to meet, the extended ones that are decided with the owner, and the origin lock for an application behind a proxy.
+- `references/security-testing.md`: the dedicated security test round before go-live.
 - `templates/project/`: the files every new repository gets.
 - `templates/global/AGENTS.md`: the user-level rules.
 
@@ -119,7 +121,7 @@ Then ask:
 
 Do not assume an answer. If the user says "you decide", decide, say what you chose and why, and record it as your choice.
 
-The answers to questions 6, 9 and 10 are the security architect's input. Read the section "Specification" of `skills/security-architect/SKILL.md` now, and ask what it still needs before you go on.
+The answers to questions 6, 9 and 10 are the security architect's input. Read the section "Specification" of `skills/security-architect/SKILL.md` now, and ask what it still needs before you go on. The answer to question 8 says whether a proxy stands in front of the hosting. If the owner relies on it as a protection, record that: the design then locks the origin.
 
 The answers to questions 6 and 14 on who is responsible, how people reach them and whether anything is sold go into section 1 of `docs/LAUNCH.md` in step 5. Never invent a name, a contact or an address: what is published about the owner is the owner's decision.
 
@@ -140,7 +142,7 @@ Nothing secret goes into either tool.
 2. Start on `main`: `git init -b main` in a new folder, or check out `main` in a clone of the empty repository. Never make the first commit on a session branch.
 3. Copy everything from `templates/project/` into the repository. Rename `gitignore` to `.gitignore`. Keep the folder layout exactly: `AGENTS.md` and `CLAUDE.md` at the root, `.claude/settings.json`, `.claude/hooks/`, `.claude/skills/`, `docs/`, `docs/spec/`. Write a `README.md` of a few lines: what the project is, how to run it, and that `docs/HANDOVER.md` is read first.
 4. Fill in every `<...>` placeholder you can from the intake and every `{{...}}` placeholder from step 2. Leave none standing that you have an answer for; list the rest in the handover. If the owner wants no signature, replace the text under the heading `### Signature` in `AGENTS.md` with the one line "This project carries no signature." so that no later session asks again. Then remove the sentence that begins "Replace every `<...>` placeholder" from the first paragraph of `AGENTS.md`: it is an instruction for this step and would be read as an order in every later session.
-5. Adapt `.claude/settings.json`: the allow list gets this project's own check commands. Put the same commands into `.github/workflows/checks.yml`, which runs them on the Git host for every push. Adapt `PRODUCTION` in `.claude/hooks/guard-push.mjs` if the production branch is not `main`.
+5. Adapt `.claude/settings.json`: the allow list gets this project's own check commands. Put the same commands into `.github/workflows/checks.yml`, which runs them on the Git host for every push, together with the dependency audit. Pin each action of the workflow to a full commit hash, read from the action's own repository on that day. Adapt `PRODUCTION` in `.claude/hooks/guard-push.mjs` if the production branch is not `main`.
 6. Test each hook by piping a sample event into it, for example:
 
 ```bash
@@ -153,7 +155,7 @@ echo '{"tool_input":{"command":"git push origin HEAD:main"}}' | node .claude/hoo
 git -c user.name="<user>" -c user.email="<noreply address>" commit -m "Set up the project skeleton"
 ```
 
-8. **Push `main` first.** The Git host takes the first pushed branch as default, and the hosting takes the default as production. A project that starts on a session branch needs a manual repair of both settings later. In a cloud session that was given its own working branch, say so and ask the owner to confirm that pushing `main` first is allowed.
+8. **Push `main` first.** The Git host takes the first pushed branch as default, and the hosting takes the default as production. A project that starts on a session branch needs a manual repair of both settings later. The push guard asks, and adds that `docs/SECURITY_TESTS.md` holds no round for this commit. That is expected for the skeleton, which holds no application code; say so to the owner. In a cloud session that was given its own working branch, say so and ask the owner to confirm that pushing `main` first is allowed.
 9. Look at the first run of the workflow on the Git host and fix what fails.
 
 No reference to an AI tool as author or contributor, anywhere.
@@ -168,7 +170,7 @@ Make these, show them, and wait for the owner's feedback on each. This is where 
 
 Write the intake into `docs/spec/spec.md` (numbered requirements, owner decisions with their date, among them the answer to question 14), the choices into `docs/spec/design.md`, and the milestones into `docs/spec/build-plan.md`, smallest releasable version first.
 
-Then act as the security architect (`skills/security-architect/SKILL.md`, sections "Specification" and "Design"): fill the section "Security" of `docs/spec/spec.md` (threat model, data classification, sign-in and roles, what must never happen) and the section "Security" of `docs/spec/design.md` (trust boundaries drawn into the architecture diagram, where secrets live, row level security, least privilege, third parties, headers, rate limits). Show both to the owner with the diagrams. The step is done when the owner has seen them and no heading is left as a placeholder without a reason.
+Then act as the security architect (`skills/security-architect/SKILL.md`, sections "Specification" and "Design"): fill the section "Security" of `docs/spec/spec.md` (threat model, data classification, sign-in and roles, what must never happen) and the section "Security" of `docs/spec/design.md` (trust boundaries drawn into the architecture diagram, where secrets live, row level security, least privilege, third parties, headers, rate limits). Then write the security specification, `docs/SECURITY.md`: every baseline control marked "applies" or "does not apply" with the reason, the lists of entry points, public names and outside hosts, and the extended controls put to the owner as choices, each with what it costs and when it becomes proportionate. Show all three to the owner with the diagrams. The step is done when the owner has seen them, has decided on the extended controls, and no heading is left as a placeholder without a reason.
 
 ## Step 7: hosting, data, domain
 
@@ -178,12 +180,15 @@ Follow `references/stack.md` for each. In short:
 2. Create the database project in the region the data must stay in. Switch on row level security before the first table holds data, with a policy per role, as the security section of the design says. Check with the database's own security advisor after each schema change.
 3. Put the settings into the hosting project's environment variables and their names into `.env.example`. No secret goes into the repository, and nothing secret carries a name that reaches the browser.
 4. Point the domain. Record every identifier (project ids, references, addresses) in `docs/DEVELOPMENT.md`.
+5. Set what the security specification asks of the platforms, as far as the session can reach it (the DevOps engineer's section "Security groundwork"): previews behind a sign-in, secrets as write-only variables per environment, dependency alerts, the scans in the workflow, and the origin lock when a proxy is a protection the product relies on. What only the owner can do, such as the second factor on every account, goes into section 5 of `docs/SECURITY.md` and into the handover with the exact clicks.
 
 What a session cannot reach (repository settings, production branch, DNS, mailboxes) goes into the handover with the exact clicks. Do not look for a way around.
 
 ## Step 8: first sprint
 
-Mark the milestones that steps 5 to 7 completed as done in `docs/spec/build-plan.md`. Run the `project-manager` skill on the first milestone that is still open, normally "First version". The project manager runs the sprint through the fixed path and calls the security architect, the QA analyst, the release manager and the technical writer at their step. A sprint ends with QA, a release the owner agreed to, and a handover.
+Mark the milestones that steps 5 to 7 completed as done in `docs/spec/build-plan.md`. Run the `project-manager` skill on the first milestone that is still open, normally "First version". The project manager runs the sprint through the fixed path and calls the security architect, the QA analyst, the release manager and the technical writer at their step. A sprint ends with QA, the dedicated security test round, a release the owner agreed to, and a handover.
+
+Before every release the security architect leads the security test round (`references/security-testing.md`): testers who did not write the code, a confirmer who tries to refute each finding before it is fixed, and a record in `docs/SECURITY_TESTS.md` for the commit that is released. The release manager refuses a release without it.
 
 Before the first public release the release manager checks the launch checklist (`references/launch-checklist.md`): each of its eleven points has a verdict in `docs/LAUNCH.md`, "applies" with what settles it or "does not apply" with the reason. Nothing is built for a point that does not apply.
 
@@ -198,6 +203,6 @@ Run the `technical-writer` skill. End with a report: the result first; what was 
 - One decision per question, as a choice between named options.
 - Verify facts about tools, versions and services against the current documentation before stating them.
 - If a tool refuses an action, that is a blocker: finish what does not depend on it, then ask. Never work around a hook or an access limit.
-- Security is part of every step, not a step of its own. A finding is a story with a severity, and it is never fixed silently.
+- Security is part of every step, and it has a step of its own before every release: the dedicated security test round. A finding is a story with a severity, and it is never fixed silently.
 
 Credits: Syed Ishaq B. | ishaqzafar.com

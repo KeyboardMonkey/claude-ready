@@ -30,7 +30,7 @@ What the product must do, for whom, and what it will not do. Requirements are nu
 
 ## 6. Security
 
-Filled by the security architect (`/security-architect`, section "Specification") and kept true with every change.
+Filled by the security architect (`/security-architect`, section "Specification") and kept true with every change. The controls that follow from it, with their status and the owner's decisions, are in `docs/SECURITY.md`.
 
 ### Threat model
 

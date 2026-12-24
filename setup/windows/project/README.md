@@ -15,7 +15,7 @@ project/
       settings.json               attribution off, permissions, the five hooks
       hooks/
         session-start.mjs         installs dependencies in a cloud session, prints the state
-        guard-push.mjs            a push to a production branch asks first
+        guard-push.mjs            a push to a production branch asks first, and names a missing security test round
         block-attribution.mjs     blocks AI attribution in commits and pull requests
         check-text.mjs            reports a house-style violation in a written file
         stop-check.mjs            reports uncommitted or unpushed work at the end of a turn
@@ -27,6 +27,8 @@ project/
       PROCESS.md                  how the work is done
       DEVELOPMENT.md              setup, commands, branches and releases, identifiers
       QA.md                       what a release has to pass, and the record of every round
+      SECURITY.md                 the security specification: controls, their status, the owner's decisions
+      SECURITY_TESTS.md           the dedicated security test round: rules and the record of every round
       LAUNCH.md                   the launch checklist: eleven points, each with its verdict
       spec/
         spec.md                   what the product must do

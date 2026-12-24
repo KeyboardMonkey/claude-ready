@@ -26,6 +26,8 @@ A cloud session runs on a temporary machine that starts from a fresh clone of th
 
 Typically: push tags, delete branches, change repository settings, change the production branch on the hosting. Write the exact clicks for the owner into `docs/HANDOVER.md`. Do not look for a way around.
 
+A cloud session reaches the internet through a gateway. A test of whether an origin answers past its proxy, and a scan of TLS, can therefore judge the gateway instead of the target (observed in one cloud session on 24 December 2026). The security test round runs such checks from a workflow on the repository host or from the owner's computer: `plugins/vibe-ready/references/security-testing.md`, section 8.
+
 ## What gets lost
 
 Everything that is not committed and pushed when the session ends. The Stop hook of the project template says so once per turn; commit and push when a step is finished.

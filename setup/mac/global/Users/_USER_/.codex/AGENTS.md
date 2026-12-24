@@ -44,6 +44,15 @@ Every HTML page or app (except resumes and similar documents where it makes no s
 - The chosen state persists in `localStorage`, with every read and write wrapped in try/catch.
 - The pattern is fixed; colours, typography and shape follow the page's own design.
 
+### A block that is a link reacts as a whole
+
+When a whole card or row is a link or a button:
+
+- Pointing at it and reaching it with the keyboard change the background of the entire block. An underline alone is not enough.
+- Pressing it shows a pressed state.
+- No hover effect stays stuck after a tap on a touch screen: apply the hover style only where the device can hover.
+- The text keeps its contrast in every state, and reduced motion is respected.
+
 ### Signature
 
 A project is signed once: in the main file of the final deliverable, and in no other file. A single generated file outside a project (a script or an HTML page longer than about 15 lines) is signed in that file.
@@ -115,7 +124,7 @@ These hold in every project, in every session, without being asked. A project's 
 1. **The repository is the memory.** A conversation ends with its session. What a later session needs is written into the repository or the tracker in the same piece of work that made it true. `docs/HANDOVER.md` says where the project stands, what is next and what waits for me. Read it first, and rewrite it at the end of every session that changed something.
 2. **Local and remote hold the same thing.** Commit and push when a step is finished and before a session ends. A cloud session's copy disappears.
 3. **The tracker says what is open, the repository says what is true.** Work that is found becomes a story with a list headed "Done when". A story is updated when it starts, changes or ends, and closed only when every line of that list is true.
-4. **Every piece of work follows the same path:** plan in the tracker, specification, design, build plan, build with tests, QA, release, handover. A change is finished when the documents describe it.
+4. **Every piece of work follows the same path:** plan in the tracker, specification, design, build plan, build with tests, QA, security test, release, handover. Security is specified before the code and tested in a round of its own before the release, by someone who did not write the code. A change is finished when the documents describe it.
 5. **A release is my decision.** Prepare everything, then ask before the push that changes the live site. `main` is the one long-lived branch; work happens on a short-lived working branch that gets a preview.
 6. **Say what was checked and what was not.** Give numbers ("140 of 140"), name the gaps, and never report a check that did not run.
 7. **A rule that a program can check becomes a hook or a test.** Rules and hooks are changed together. Never work around a hook; if one is wrong, fix it and say so.

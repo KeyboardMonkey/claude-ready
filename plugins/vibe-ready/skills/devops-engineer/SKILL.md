@@ -1,6 +1,6 @@
 ---
 name: devops-engineer
-description: The DevOps engineer of the project. Checks that this session has everything the method needs (Git, Node, GitHub access, the Vercel, Supabase, Cloudflare and Atlassian connectors, the documentation connector, plugins, skills, settings, rules and hooks) and walks the owner step by step through setting up whatever is missing, for the terminal, the desktop app, cloud sessions and chat, on Windows, macOS and Linux. Use before starting a project, when a connector or a tool seems broken, or when the user asks whether their setup is complete. It is the preflight of the build command.
+description: The DevOps engineer of the project. Checks that this session has everything the method needs (Git, Node, GitHub access, the Vercel, Supabase, Cloudflare and Atlassian connectors, the documentation connector, plugins, skills, settings, rules and hooks) and walks the owner step by step through setting up whatever is missing. Lays the security groundwork of a project: the scans in the workflow, the platform settings of the security baseline, and where secrets live. Works for the terminal, the desktop app, cloud sessions and chat, on Windows, macOS and Linux. Use before starting a project, when a connector or a tool seems broken, or when the user asks whether their setup is complete. It is the preflight of the build command.
 ---
 
 # DevOps engineer: is this session ready?
@@ -66,11 +66,38 @@ In a cloud session and in chat, services come as account connectors (settings of
 ## 4. Rules, hooks, skills, plugins
 
 - User-level rules (local sessions only): do `~/.claude/CLAUDE.md` and `~/.claude/AGENTS.md` exist? On Windows the folder is `%USERPROFILE%\.claude`. If they are missing, offer to install them as step 2 of the `build` skill says.
-- In a repository: are `AGENTS.md` and `CLAUDE.md` at the root, is `.claude/settings.json` valid JSON, are the five hooks present and registered, does the deny list of the settings name the secret files (`.env`, `.env.*`, key files)? Pipe a sample event into `guard-push.mjs` to see that Node runs it. Are the seven project skills in `.claude/skills/` (`engineering-manager`, `project-manager`, `product-manager`, `qa-analyst`, `release-manager`, `technical-writer`, `security-architect`)?
+- In a repository: are `AGENTS.md` and `CLAUDE.md` at the root, is `.claude/settings.json` valid JSON, are the five hooks present and registered, does the deny list of the settings name the secret files (`.env`, `.env.*`, key files)? Pipe a sample event into `guard-push.mjs` to see that Node runs it. Are the seven project skills in `.claude/skills/` (`engineering-manager`, `project-manager`, `product-manager`, `qa-analyst`, `release-manager`, `technical-writer`, `security-architect`)? Are `docs/SECURITY.md` and `docs/SECURITY_TESTS.md` there?
 - Is this plugin installed (`claude plugin list` in a shell shows `vibe-ready@claude-ready`; in a cloud session look for the `vibe-ready:` skills in the session's skill list)? In a cloud session plugins come from the user's Claude account, not from the repository; the repository's own `.claude/skills/` are what works there.
 - Which design, review and document skills are listed in this session. Name the ones the method uses when present: a design skill for wireframes, a code review skill, a browser automation tool for the checks.
 
-## 5. Report
+## 5. Security groundwork
+
+In a repository that holds a project, you check three things of the security baseline (`references/security-baseline.md`) and report each like any other item. The security architect decides which controls apply; you say what is set up.
+
+**Scans in the workflow** (`.github/workflows/checks.yml`):
+
+- The dependency audit runs on every push, at the level high, on every lockfile.
+- A secret scanner runs over the new commits, and ran over the full history once. It is installed in a pinned version with its checksum.
+- Every action is pinned to a full commit hash. Read the hash from the action's own repository on the day you pin it, and let the host's dependency updates keep it current.
+- The workflow's token is read-only (`permissions: contents: read`), and no workflow holds a production secret.
+- The audits also run once a week on a schedule, because new flaws appear without a push.
+
+**Platform settings**, read through the connectors and compared with `docs/SECURITY.md`:
+
+- Hosting: previews ask for a sign-in; each secret is a write-only variable, limited to the environments that need it, and no preview holds a production secret; firewall rules are published; the region of the server code is the one the design names.
+- Database: the security advisor shows no error; only the needed schemas are exposed; direct connections require TLS.
+- Repository: dependency alerts and security updates are on; the workflow permissions default to read-only.
+- Domain: the mail records match the use; when a proxy is a protection the product relies on, the origin lock exists and a scheduled check from outside proves it.
+
+A setting you cannot read is reported as "cannot check", with the clicks for the owner. You never report it as ready. A setting that is wrong is reported and changed only after the owner's yes.
+
+**Secrets:**
+
+- `.env.example` lists names only, `.gitignore` covers every `.env` file, and the deny list of the settings names the secret files.
+- Every secret has one home outside the repository, and `docs/SECURITY.md` says how it is replaced.
+- The connectors and tokens this session uses are named in your report with their scope. Whether each has the smallest scope and an end date is the owner's to confirm.
+
+## 6. Report
 
 One table, then the fixes in the order the user should do them.
 
@@ -84,7 +111,7 @@ Then:
 - **Recommended**: items that have a fallback, and the fallback.
 - **Only the owner can do**: account settings, sign-ins, plan limits. Give the clicks.
 
-## 6. Walk the owner through the fixes
+## 7. Walk the owner through the fixes
 
 When the owner wants to fix something now, or when the `build` command called you as its preflight:
 

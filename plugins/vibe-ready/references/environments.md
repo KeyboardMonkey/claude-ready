@@ -21,6 +21,7 @@ Consequences:
 2. **User-level files are a convenience for local work.** They make every project on that computer follow the rules, including ones without the project files.
 3. **A chat gets the rules as text.** Paste the text of https://github.com/KeyboardMonkey/claude-ready/blob/main/setup/web/instructions.md into the instructions field of the account, with your own identity in place of its placeholders. To start a project in a chat, tell the assistant to read `BOOTSTRAP.md` of that repository and follow it.
 4. **A cloud session cannot do everything.** Typically not: push tags, delete branches, change repository or hosting settings. These go into the handover with the exact clicks for the owner.
+5. **A cloud session sees the internet through a gateway.** A test of TLS, or of whether an origin answers past its proxy, can judge the gateway instead of the target. Such tests run from a runner of the repository host or from the owner's computer (`security-testing.md`, section 8, observed in one cloud session on 24 December 2026).
 
 ## Installing Claude Code
 

@@ -11,4 +11,4 @@ Milestones in the order they are built, the smallest version worth releasing fir
 
 ## How a milestone is worked
 
-One sprint per milestone: `docs/PROCESS.md`, section 3. The owner's feedback on what they see decides the next milestone; the plan is changed here when it changes.
+One sprint per milestone: `docs/PROCESS.md`, section 3. Every milestone that ends with a release has the security test round of that release among its stories. The owner's feedback on what they see decides the next milestone; the plan is changed here when it changes.

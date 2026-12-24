@@ -21,6 +21,10 @@ This page is not legal advice. It names what to look at. Which law applies depen
 | Release manager | Holds the gate: before the first public release every point has its verdict in `docs/LAUNCH.md`, and every point that applies names what settles it. |
 | QA analyst | Checks the pages that came out of it like every other page. |
 
+## What this checklist does not cover
+
+The eleven points settle what the product says and asks of people. Whether the product is secure is settled elsewhere and has its own gate: the controls in `security-baseline.md`, written into `docs/SECURITY.md` of the project, and the dedicated security test round in `security-testing.md`, recorded in `docs/SECURITY_TESTS.md`. The two meet in one place. A statement of the privacy policy is compared with a measurement of the live site before each release (`PRI-03` of the baseline), because a host or a proxy can add scripts, cookies and reports that no line of the product's own code shows.
+
 ## When the checklist is run
 
 - Before the first public release: all eleven points.

@@ -2,6 +2,8 @@
 
 One section per service. Each says what it is for, how a session reaches it, how to check that it works, and what only the owner can do. Commands and addresses were read from the vendors' documentation on 22 December 2026 and are cited; vendors change them, so check the cited page when a command fails.
 
+What each service needs for security (settings, plans, limits and their sources, read on 24 December 2026) is in `security-baseline.md`, section 7. Each section below ends with a pointer to it.
+
 How a session reaches a service depends on where it runs:
 
 | Where | How services are reached |
@@ -22,6 +24,7 @@ The command form for a local MCP server: `claude mcp add --transport http <name>
 - **Set up a new repository**: create it empty, make the first commit on `main`, push `main` first. Locally start with `git init -b main`.
 - **Commit identity**: the GitHub user name and the noreply address `ID+USERNAME@users.noreply.github.com` (GitHub, Settings, Emails, "Keep my email addresses private").
 - **Only the owner**: repository settings, the default branch (Settings, Default branch), branch protection, deleting branches and pushing tags where the session's access forbids it.
+- **Security**: `security-baseline.md`, section 7.5: what a free plan enforces for a private repository, dependency alerts, pinned actions, a secret scan in the workflow.
 
 ## Vercel
 
@@ -31,6 +34,7 @@ The command form for a local MCP server: `claude mcp add --transport http <name>
 - **Set up**: create the project and connect it to the repository after `main` exists. Confirm the production branch: Project Settings, Environments, Production, Branch Tracking (https://vercel.com/docs/git). Put the settings into Environment Variables.
 - **Domain**: Project Settings, Domains, Add Existing. Vercel shows the record to create; the CNAME target is specific to the project (https://vercel.com/docs/domains/working-with-domains/add-a-domain).
 - **Only the owner**: the production branch setting, where the session's access cannot change it; plan and billing.
+- **Security**: `security-baseline.md`, section 7.2: previews behind a sign-in, secrets as write-only variables, firewall rules, the region, logs and usage alerts. The plan decides whether tests against the live site are allowed (`security-testing.md`, section 2).
 
 ## Cloudflare
 
@@ -39,6 +43,7 @@ The command form for a local MCP server: `claude mcp add --transport http <name>
 - **Check**: list the zones. If the connected server has no DNS tools, DNS is the owner's step in the dashboard.
 - **Set up**: add the record Vercel shows for the domain. Set it to "DNS only"; if it is proxied, SSL/TLS must be "Full (strict)" (https://vercel.com/kb/guide/cloudflare-with-vercel).
 - **Only the owner**: usually the DNS record itself. Write the exact record (type, name, target, proxy off) into the handover.
+- **Security**: "DNS only" leaves Cloudflare out of the traffic. When the owner wants its firewall and bot defence in front of the product, the record is proxied and the origin is locked: a visitor who asks the hosting's own address would otherwise get the product without the proxy. `security-baseline.md`, sections 6, 7.4 and 7.6.
 
 ## Supabase
 
@@ -48,6 +53,7 @@ The command form for a local MCP server: `claude mcp add --transport http <name>
 - **Set up**: create the project in the region the data must stay in. The region cannot be changed afterwards; for residency in the EU pick an exact EU region (https://supabase.com/docs/guides/platform/regions). Enable row-level security on every table in an exposed schema before it holds data (https://supabase.com/docs/guides/database/postgres/row-level-security). Keep schema changes as migration files in the repository. Run the security advisor after each schema change; the security architect's pass (QA area H) needs it to report no error.
 - **Keys**: the publishable key (`sb_publishable_...`) may be in the browser; the secret key (`sb_secret_...`) stays on the server. The older `anon` and `service_role` keys are being retired (https://supabase.com/docs/guides/api/api-keys). Both live in environment variables, never in git.
 - **Only the owner**: plan and billing, the mail provider for sign-in mails.
+- **Security**: `security-baseline.md`, section 7.3. The browser talks to Supabase directly, so row level security, grants, the sign-in settings and the limits are the whole protection there.
 
 ## Atlassian (Jira and Confluence)
 

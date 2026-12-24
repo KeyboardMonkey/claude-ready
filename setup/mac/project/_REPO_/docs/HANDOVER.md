@@ -1,6 +1,6 @@
 # <Project>: handover
 
-Where the project stands, what is next and what waits for the owner. **Read this first in a new session, and bring it up to date before the session ends.** It is a snapshot; the lasting descriptions are in `spec/spec.md`, `spec/design.md`, `DEVELOPMENT.md`, `QA.md` and `PROCESS.md`.
+Where the project stands, what is next and what waits for the owner. **Read this first in a new session, and bring it up to date before the session ends.** It is a snapshot; the lasting descriptions are in `spec/spec.md`, `spec/design.md`, `DEVELOPMENT.md`, `QA.md`, `SECURITY.md`, `SECURITY_TESTS.md` and `PROCESS.md`.
 
 Last updated: <date>, <which session>.
 
@@ -12,7 +12,7 @@ Last updated: <date>, <which session>.
 | Branches | `main` is default and production. <Working branches and what each is for.> |
 | Checks | <Which checks pass, with numbers. Which QA round was the last.> |
 | Open work | <Tracker project and epic. What is done, what is in progress.> |
-| Security | <Date of the last security pass. Open findings with their severity, or "none open". What was not tested.> |
+| Security | <Date, kind (full or short) and commit of the last security test round. Open findings with their severity, or "none open". What the round did not cover. Recurring checks that are overdue.> |
 
 ## 2. What the last sessions did
 

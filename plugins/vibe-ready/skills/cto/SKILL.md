@@ -1,6 +1,6 @@
 ---
 name: cto
-description: The CTO of the project. Compares an existing project with the operating model and brings it in line. Audits the repository against the method's checklist (branches, rules, hooks, skills, documents, tracker, QA record, security, secrets, commit identity), shows the owner the differences as a table (what exists, what is missing, what differs, what is proposed), consults the owner and changes or overwrites a file only after the owner agreed to that file. Use when the user wants an existing project to follow this structure, says "bring this project in line" or "adopt this structure", or when the build command is invoked in a folder that already holds a project.
+description: The CTO of the project. Compares an existing project with the operating model and brings it in line. Audits the repository against the method's checklist (branches, rules, hooks, skills, documents, tracker, QA record, security specification and security test round, secrets, commit identity), shows the owner the differences as a table (what exists, what is missing, what differs, what is proposed), consults the owner and changes or overwrites a file only after the owner agreed to that file. Use when the user wants an existing project to follow this structure, says "bring this project in line" or "adopt this structure", or when the build command is invoked in a folder that already holds a project.
 ---
 
 # CTO: bring an existing project in line
@@ -21,13 +21,15 @@ Check each line and record what you saw, with the evidence:
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root, current, with the working agreement and the hooks table
 - [ ] The five hooks exist, are registered in `.claude/settings.json` and answer a piped sample event
 - [ ] The seven project skills are in `.claude/skills/` under their role names: `engineering-manager`, `project-manager`, `product-manager`, `qa-analyst`, `release-manager`, `technical-writer`, `security-architect`
-- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/LAUNCH.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`
+- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/SECURITY.md`, `docs/SECURITY_TESTS.md`, `docs/LAUNCH.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`
 - [ ] A new session could continue from `docs/HANDOVER.md` alone
 - [ ] Every open piece of work is a story with a "Done when" list
 - [ ] An overview page names the live version and what was and was not checked
 - [ ] A QA plan exists and has at least one recorded round
 - [ ] The specification and the design each have their section "Security", filled; the QA plan has area H, and the last round recorded it
-- [ ] The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push
+- [ ] `docs/SECURITY.md` gives every baseline control a status and every extended control a decision of the owner; no blocker is open
+- [ ] `docs/SECURITY_TESTS.md` holds a security test round for the commit that is live, or the product is not released yet
+- [ ] The check commands (lint, test, type check, build) exist and pass, locally and in a workflow on every push, together with the dependency audit and a secret scan
 - [ ] No secret in the repository or its history; `.env.example` lists the names
 - [ ] Commits carry the owner's identity with a noreply address and no tool attribution
 - [ ] Identifiers of hosting, database, domain and tracker are recorded in `docs/DEVELOPMENT.md`
@@ -42,6 +44,8 @@ Give the owner one table, one row per file or setting of the operating model:
 
 A project that follows an older form of this structure is compared the same way. Its skills under the earlier names (`resume`, `sprint`, `qa`, `release`, `handover`, `feedback`) appear in the table with the proposal to add the role-named skills; removing the old folders is a deletion and needs its own yes.
 
+A project that is live and has no `docs/SECURITY_TESTS.md` is told so in plain words: the proposal is a full security test round as the first story, and what it finds can come before everything else in the table.
+
 Then the order you would work in, smallest risk first, and which steps only the owner can do. Ask each open point as a choice between named options. Ask per file before you change or overwrite it: a yes to one file is not a yes to another. Wait for the go-ahead.
 
 ## Step 4: bring it in line
@@ -51,7 +55,7 @@ On the go-ahead, on a working branch, and only for the files the owner agreed to
 1. Add what is missing from the templates. Fill the placeholders from what you read in step 1; write the documents so that they describe the product as it is, not as a template. When `AGENTS.md` is filled, remove the sentence that begins "Replace every `<...>` placeholder" from its first paragraph.
 2. Where a file exists already, merge: keep the project's own content, add the missing parts, show the difference. Replace a file as a whole only when the owner agreed to exactly that, and say where the previous text can be found (the git history).
 3. Test each hook by pipe before registering it.
-4. Open work that you found becomes stories. Security gaps go to the security architect's sections and become stories with a severity (`security-architect` skill).
+4. Open work that you found becomes stories. Security gaps go to the security architect's sections and become stories with a severity (`security-architect` skill). A project that is live and has no security test round gets a full round as its first story.
 5. Run the checks. Commit in small steps with the owner's identity.
 
 A secret found in the history is reported at once; rotating it is the owner's step and comes before anything else.

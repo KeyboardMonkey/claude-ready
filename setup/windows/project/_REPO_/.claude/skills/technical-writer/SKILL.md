@@ -11,9 +11,9 @@ You act as the project's technical writer. What is not written down in the repos
 2. **Everything is committed and pushed.** The working branch always; the production branch only with the owner's agreement. `git status` is clean and the local branch matches the remote.
 3. **Stories are current.** Finished ones are closed with a comment on what was done and how each line of "Done when" was shown. A story is never closed for the owner: work only the owner can do stays open. Work that was found is a new story.
 4. **The overview page is current** if something was released or decided: version, date, what was checked and what was not, the decision in the decision log.
-5. **The documents are true.** `docs/spec/spec.md` and `docs/spec/design.md` describe the product as it now is, their sections "Security" included; `docs/DEVELOPMENT.md` has every new command, identifier and release; `docs/QA.md` has the last round; `docs/LAUNCH.md` has a verdict for every point once the product is public. Correct what differs.
+5. **The documents are true.** `docs/spec/spec.md` and `docs/spec/design.md` describe the product as it now is, their sections "Security" included; `docs/DEVELOPMENT.md` has every new command, identifier and release; `docs/QA.md` has the last round; `docs/SECURITY.md` gives every control its current status and every decision of the owner its date; `docs/SECURITY_TESTS.md` has the last security test round with its commit; `docs/LAUNCH.md` has a verdict for every point once the product is public. Correct what differs.
 6. **`docs/HANDOVER.md` is rewritten**, not appended to:
-   - State: live version, branches, checks with numbers, open work, open security findings with their severity.
+   - State: live version, branches, checks with numbers, open work, the date and the commit of the last security test round, open security findings with their severity, and what the round did not cover. In a public repository an open finding is named by its number and severity, and the way to reproduce it stays in the story.
    - What this session did.
    - What waits for the owner, in the order they will need it, each with the exact steps and the story.
    - What is next for a session: stories that can start at once, and stories that need a decision first.

@@ -8,6 +8,20 @@ How the product is built and why this way. Written before building, and kept tru
 - The journey through every major function: `diagrams/journey` (a flowchart).
 - The main screens: `wireframe/index.html` (low fidelity, clickable). After the first release and before advanced features: a high-fidelity prototype.
 
+### Interface rules
+
+These hold for every screen. A rule that this product changes is listed in section 4 with the reason.
+
+- **A block that is a link reacts as a whole.** When a whole card or row is a link or a button, pointing at it and reaching it with the keyboard change the background of the entire block. An underline alone is not enough.
+  - Pressing it shows a pressed state.
+  - No hover effect stays stuck after a tap on a touch screen: the hover style applies only where the device can hover.
+  - The text keeps its contrast in every state: at least 4.5:1, or 3:1 for large text.
+  - Keyboard focus is visible on the block itself.
+  - With reduced motion switched on, the change happens without a transition.
+- **Sizes.** Tap targets are at least 24 by 24 CSS pixels (WCAG 2.2, criterion 2.5.8).
+- **Day and night.** Every screen works in both, and is looked at in both, in a phone width and a computer width.
+- <Rules of this product: spacing, type, colour, motion.>
+
 ## 2. Architecture
 
 - Dataflow and architecture, covering app, infrastructure and networking: `diagrams/architecture`.
@@ -37,7 +51,7 @@ Hooks and rules chosen for this project, and what each enforces: see `docs/PROCE
 
 ## 6. Security
 
-Filled by the security architect (`/security-architect`, section "Design") before code is written, and kept true afterwards.
+Filled by the security architect (`/security-architect`, section "Design") before code is written, and kept true afterwards. The lists of entry points, public names and outside hosts, what stands in front of the application, and the status of every control are in `docs/SECURITY.md`.
 
 ### Trust boundaries
 

@@ -1,6 +1,6 @@
 # claude-ready
 
-A working method for building software with Claude Code, packaged so that a first-time builder can start with the right structure and anyone can continue a project from a new computer. It holds the rules, settings, hooks, document skeletons and skills, for Linux, macOS, Windows, cloud sessions and chat, plus a plugin, `vibe-ready`, that sets all of it up. The skills are named after the roles of a software shop, from the project manager who runs the sprint to the security architect who builds security into every step.
+A working method for building software with Claude Code, packaged so that a first-time builder can start with the right structure and anyone can continue a project from a new computer. It holds the rules, settings, hooks, document skeletons and skills, for Linux, macOS, Windows, cloud sessions and chat, plus a plugin, `vibe-ready`, that sets all of it up. The skills are named after the roles of a software shop, from the project manager who runs the sprint to the security architect who writes the security specification and leads a dedicated security test round before every release.
 
 The stack it sets up and checks: GitHub, Vercel, Cloudflare, Supabase and Atlassian (Jira and Confluence).
 
@@ -47,7 +47,7 @@ The plugin's skills are the roles of a software shop. `build` is the command to 
 | `engineering-manager` | Says where the project stands at the start of a session and what is next. |
 | `project-manager` | The orchestrator: plans the sprint in the tracker and runs it through the fixed path, calling the other roles at their step. |
 | `product-manager` | Takes feedback in and turns it into stories with acceptance criteria and priorities. |
-| `security-architect` | Builds security into the specification, the design, the build, QA and the release. |
+| `security-architect` | Owns the security specification, builds security into every step, and leads the dedicated security test round before a release. |
 | `qa-analyst` | Runs the QA plan and keeps its record. |
 | `release-manager` | Releases after the owner's yes and verifies the live result. |
 | `technical-writer` | Rewrites the handover and keeps the documents true. |
@@ -62,10 +62,10 @@ With the plugin a role is typed as `/vibe-ready:<skill>`. The last seven are cop
 | **A preflight** | The DevOps engineer, `/vibe-ready:devops-engineer`, checks Git, Node, GitHub access, the connectors for Vercel, Supabase, Cloudflare and Atlassian, plugins, skills and settings, and says how to set up what is missing. |
 | **A structured start** | In a new project `/vibe-ready:build` asks the intake questions as multiple choice, creates the overview page, the epic and the first stories, the repository with `main` first, a wireframe before any code, hosting, database and domain. |
 | **A repository that explains itself** | `AGENTS.md` and `CLAUDE.md` at the root, settings and five hooks under `.claude/`, and documents under `docs/` that say where the project stands, how it is built, how it is checked and how it is released. |
-| **A fixed path for every change** | Plan, specification, design, build plan, build with tests, QA, release, handover. Seven roles carry it inside every project: `/engineering-manager`, `/project-manager`, `/product-manager`, `/security-architect`, `/qa-analyst`, `/release-manager`, `/technical-writer`. |
+| **A fixed path for every change** | Plan, specification, design, build plan, build with tests, QA, security test, release, handover. Seven roles carry it inside every project: `/engineering-manager`, `/project-manager`, `/product-manager`, `/security-architect`, `/qa-analyst`, `/release-manager`, `/technical-writer`. |
 | **A launch checklist** | Before the first public release eleven points get a verdict each: privacy policy, terms, refunds, cookies, consent banner, forms, data, third parties, dark patterns, fees, and one line on what the product costs and what it tracks. A point either applies, with the document that settles it, or does not apply, with the reason. Nothing is built for a point that does not apply. |
-| **Security in every step** | The security architect writes the threat model into the specification, the trust boundaries, secrets and row level security into the design, and runs a security pass before every release. A finding of severity high blocks the release. |
-| **Guards that do not rely on memory** | A push to the production branch asks first. AI attribution in commits is blocked. Uncommitted or unpushed work is reported at the end of a turn. |
+| **Security that is specified, built and tested** | A security baseline of controls that can each be checked: the essential ones for every product, and extended ones that cost money or need a product from outside and are decided with the owner. The security architect writes the project's security specification before code is written and reviews each feature against it. Before every release a dedicated security test round runs, by testers who did not write the code, with a confirmer who tries to refute each finding before it is fixed. A release with an open finding of severity critical or high, without a round, or with a record for another commit is refused. |
+| **Guards that do not rely on memory** | A push to the production branch asks first, and says so when no security test round covers the commit. AI attribution in commits is blocked. Uncommitted or unpushed work is reported at the end of a turn. |
 | **An existing project brought in line** | The CTO, `/vibe-ready:cto`, audits a repository against the checklist and changes nothing before you agree. `/vibe-ready:build` calls it by itself when the folder already holds a project. |
 
 ## Layout
@@ -124,7 +124,7 @@ Project hooks (Node, the same files on every system):
 | Hook | Event | What it does |
 | --- | --- | --- |
 | `session-start.mjs` | SessionStart | Installs dependencies in a cloud session when the lockfile changed; prints where the project stands |
-| `guard-push.mjs` | PreToolUse | A push to a production branch asks the owner first |
+| `guard-push.mjs` | PreToolUse | A push to a production branch asks the owner first, and says when `docs/SECURITY_TESTS.md` holds no security test round for the commit |
 | `block-attribution.mjs` | PreToolUse | Blocks AI attribution in commits, pull requests, issues and releases |
 | `check-text.mjs` | PostToolUse | Reports a house-style violation in the file that was just written |
 | `stop-check.mjs` | Stop | Says once when work is uncommitted or unpushed |
@@ -165,13 +165,13 @@ node --test setup/tests/installers.test.mjs
 claude plugin validate ./plugins/vibe-ready
 ```
 
-- Project hooks: 12 tests, run with Node 22 on Linux. All pass.
+- Project hooks: 15 tests, run with Node 22 on Linux. All pass.
 - User-level Bash hooks: 50 cases, each run with jq and with python3 only. All pass.
 - Bash installers: 24 tests, 12 for the Linux files and 12 for the macOS files, run against temporary home folders and repositories on Linux. All pass. They cover the dry run, a fresh install, an existing `settings.json` and `CLAUDE.md`, and unknown options.
 - User-level PowerShell hooks: the same 50 cases passed under PowerShell 7 on Linux at an earlier date. They, `install.ps1` and the project hooks have not been run on Windows itself; run the dry run first and check `/hooks` after installing.
 - PowerShell installers: changed on 22 December 2026 and not run since, on any system. They have no test.
 - The project hooks' exec form was proven to fire in a live Claude Code session on Linux.
-- The plugin `vibe-ready`, version 2.0.0, passes `claude plugin validate` and installs from a local marketplace with its ten skills. No session has typed `/vibe-ready:build` yet.
+- The plugin `vibe-ready`, version 2.1.0, passes `claude plugin validate` and installs from a local marketplace with its ten skills and six reference pages. No session has typed `/vibe-ready:build` yet, and no session has run the security test round from the skills.
 
 ## Licence
 

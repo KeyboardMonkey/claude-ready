@@ -29,7 +29,7 @@ Settings: copy `.env.example` to `.env.local` and fill in the values from <where
 <project>/
 ├── AGENTS.md, CLAUDE.md    the rules a session follows
 ├── .claude/                settings, hooks and skills for Claude Code
-├── docs/                   handover, process, development notes, QA; spec/ holds specification, design, build plan
+├── docs/                   handover, process, development notes, QA, security specification and tests; spec/ holds specification, design, build plan
 ├── scripts/                helpers that are run by hand
 └── src/                    the code, with tests beside it
 ```
@@ -49,7 +49,7 @@ Settings: copy `.env.example` to `.env.local` and fill in the values from <where
 
 - `main` is the one long-lived branch: default on the Git host, production on the hosting.
 - Work happens on a working branch, one per piece of work. The hosting builds a preview for every push to it.
-- A release is a fast-forward of `main` to a commit that passed the checks and the QA plan, with the owner's agreement. Afterwards: check that the deployment is ready and comes from that commit, open the live site, run the main checks against it, add a row below.
+- A release is a fast-forward of `main` to a commit that passed the checks, the QA plan and the security test round, with the owner's agreement. `docs/SECURITY_TESTS.md` names that commit. Afterwards: check that the deployment is ready and comes from that commit, open the live site, run the main checks and the live half of the security test round against it, add a row below.
 - Rolling back is promoting an earlier deployment on the hosting.
 - After the release the working branch is removed once the owner has agreed, by the owner if the session cannot.
 

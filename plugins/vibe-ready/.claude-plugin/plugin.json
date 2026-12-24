@@ -1,7 +1,7 @@
 {
   "name": "vibe-ready",
-  "version": "2.0.0",
-  "description": "A software shop in ten roles for one owner and a coding agent. /vibe-ready:build starts a project from the ground up or aligns an existing one: preflight for tools and connectors, intake, tracker, repository with rules, hooks and documents, security built into every step, spec-driven sprints, QA rounds, releases and handovers.",
+  "version": "2.1.0",
+  "description": "A software shop in ten roles for one owner and a coding agent. /vibe-ready:build starts a project from the ground up or aligns an existing one: preflight for tools and connectors, intake, tracker, repository with rules, hooks and documents, security built into every step, spec-driven sprints, QA rounds, a dedicated security test round before every release, releases and handovers.",
   "author": {
     "name": "Syed Ishaq B.",
     "url": "https://ishaqzafar.com"

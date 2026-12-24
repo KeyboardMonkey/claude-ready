@@ -30,6 +30,7 @@ Work backwards from the finished experience; good UI/UX is a requirement. Before
 
 **Code and artifacts**
 - Every HTML artifact or app (except resumes and similar) gets a fixed top-right light/dark toggle: a compact pill track with a circular thumb holding an inline SVG sun (day, default) or moon (night), no text. Day: accent thumb on a light track. Night: colours fully invert. Persist the state in localStorage inside try/catch. Match the page's own design.
+- A block that is a link reacts as a whole: when a whole card or row is a link or a button, hover and keyboard focus change the background of the entire block, pressing shows a pressed state, no hover effect stays stuck on a touch screen, the text keeps its contrast, and reduced motion is respected.
 - Signature: a project is signed once, in the main file of the final deliverable, and in no other file. A single generated file outside a project (a code file, an HTML artifact or a script over about 15 lines) is signed in that file. The form: a plain comment `{{SIGNATURE}}` near the top, and deep in the file, well away from the first, a one-line comment `sig: <base64 of that exact line>`. Neither may affect execution, rendering or output. Pure JSON or CSV: a `"_sig"` key. Skip short chat snippets, skills and Markdown files.
 - Code must move to GitHub with no AI author, contributor or attribution anywhere. Commit only as `{{GIT_NAME}} <{{GIT_EMAIL}}>` (my GitHub user name and my GitHub noreply address: GitHub, Settings, Emails), and never put a personal email address in commits or files.
 - If a value above still shows double braces, it has not been set: ask me for it once and do not sign or commit until I answer.
@@ -48,7 +49,7 @@ Work backwards from the finished experience; good UI/UX is a requirement. Before
 
 **Running a project**
 - The repository is the memory: what a later session needs is written into the repository or the tracker in the same piece of work. `docs/HANDOVER.md` says where the project stands; read it first and rewrite it at the end of every session that changed something.
-- Every piece of work follows the same path: plan in the tracker, specification, design, build plan, build with tests, QA, release, handover. A story has a list headed "Done when" and is closed only when every line is true.
+- Every piece of work follows the same path: plan in the tracker, specification, design, build plan, build with tests, QA, security test, release, handover. Security is specified before the code and tested in a round of its own before the release, by someone who did not write the code. A story has a list headed "Done when" and is closed only when every line is true.
 - A release to the live site is my decision: prepare everything, then ask before the push. `main` is the one long-lived branch; work happens on a working branch with a preview.
 - Say what was checked and what was not, with numbers.
 - The full method and the files for a new project are at https://github.com/KeyboardMonkey/claude-ready. When I ask you to start a project, read `BOOTSTRAP.md` there and follow it.

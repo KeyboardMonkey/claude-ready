@@ -1,6 +1,12 @@
 # The checks of this repository, on every push and every pull request.
 # They are the same commands a session runs before calling something done (AGENTS.md).
 # Put the project's own commands here; these are the usual ones of an npm project.
+#
+# Security (docs/SECURITY.md, REP-02 and REP-04):
+# - Pin each action below to a full commit hash before the first release. Read the hash from the
+#   action's own repository on the day you pin it; a tag can be moved.
+# - Add a secret scan of the new commits, with a scanner installed in a pinned version with its checksum.
+# - This workflow holds no production secret, and its token is read-only.
 name: Checks
 
 on:
@@ -25,6 +31,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Known flaws in dependencies that reach production. A clean result is no proof: also read the framework's security page.
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run lint
       - run: npm test
       - run: npm run typecheck

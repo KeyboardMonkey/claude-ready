@@ -1,6 +1,6 @@
 # vibe-ready
 
-A Claude Code plugin that starts a software project from the ground up, or aligns an existing one, and runs it with the roles of a software shop, so that any later session, on any computer, can continue it. It packages the working method of the claude-ready repository: a preflight for tools and connectors, a multiple-choice intake, a tracker with stories that say when they are done, a repository skeleton with rules, hooks and documents, spec-driven sprints with security built into every step, QA rounds with a written record, releases the owner agrees to, and a handover at the end of every session.
+A Claude Code plugin that starts a software project from the ground up, or aligns an existing one, and runs it with the roles of a software shop, so that any later session, on any computer, can continue it. It packages the working method of the claude-ready repository: a preflight for tools and connectors, a multiple-choice intake, a tracker with stories that say when they are done, a repository skeleton with rules, hooks and documents, spec-driven sprints with security built into every step, QA rounds with a written record, a dedicated security test round before every release, releases the owner agrees to, and a handover at the end of every session.
 
 The stack it sets up and checks: GitHub, Vercel, Cloudflare, Supabase and Atlassian (Jira and Confluence), with a documentation server for current framework docs.
 
@@ -44,7 +44,7 @@ The skills are named after the roles of a software shop:
 | `/vibe-ready:engineering-manager` | Engineering manager | Says where the project stands at the start of a session and what is next. |
 | `/vibe-ready:project-manager` | Project manager | The orchestrator: plans the sprint in the tracker and runs it through the fixed path, calling the other roles at their step. |
 | `/vibe-ready:product-manager` | Product manager | Takes feedback in and turns it into stories with acceptance criteria and priorities. |
-| `/vibe-ready:security-architect` | Security architect | Builds security into the specification, the design, the build, QA and the release. |
+| `/vibe-ready:security-architect` | Security architect | Owns the security specification, builds security into the specification, the design, the build, QA and the release, and leads the dedicated security test round. |
 | `/vibe-ready:qa-analyst` | QA analyst | Runs the QA plan and keeps its record. |
 | `/vibe-ready:release-manager` | Release manager | Releases after the owner's yes and verifies the live result. |
 | `/vibe-ready:technical-writer` | Technical writer | Rewrites the handover and keeps the documents true. |
@@ -62,12 +62,30 @@ vibe-ready/
     stack.md                    setting up and checking each service
     environments.md             terminal, desktop, cloud and chat; Windows, macOS, Linux
     launch-checklist.md         eleven points to settle before the first public release
+    security-baseline.md        the security controls: baseline, extended, typical failures, the origin lock
+    security-testing.md         the dedicated security test round before go-live
   templates/
     global/AGENTS.md            the user-level rules
     project/                    what a new repository gets: AGENTS.md, CLAUDE.md, .claude/, docs/
 ```
 
 The project hooks are Node scripts registered in exec form, so the same files run on Windows, macOS, Linux and in cloud sessions.
+
+## Security
+
+Security is specified, built and tested, in that order.
+
+- `references/security-baseline.md` is the catalogue: baseline controls that cost work and nothing else, extended controls that are decided with the owner, the ten failures typical of applications built with an assistant, and the origin lock for an application behind a proxy. It is written for any stack, with notes and sources for the default one.
+- Every project gets `docs/SECURITY.md`, the security specification the security architect writes before code is written, and `docs/SECURITY_TESTS.md`, the record of the security test rounds.
+- `references/security-testing.md` is the procedure of the dedicated round before go-live: rules of engagement, testers who did not write the code, a confirmer who tries to refute each finding before it is fixed, severity, tools, and what agents cannot conclude.
+- The release manager refuses a release with an open finding of severity critical or high, without a round, or with a record for another commit. The push guard says so in its question to the owner.
+
+## Versions
+
+| Version | What changed |
+| --- | --- |
+| 2.1.0 | The security baseline and the dedicated security test round. The path of a sprint has nine steps, with "Security test" between QA and the release. Two more documents in every project, `docs/SECURITY.md` and `docs/SECURITY_TESTS.md`. Severity has four levels. The push guard names a missing round. An interface rule: a block that is a link reacts as a whole. |
+| 2.0.0 | The plugin is called `vibe-ready`, and its skills are named after roles. |
 
 ## Name
 

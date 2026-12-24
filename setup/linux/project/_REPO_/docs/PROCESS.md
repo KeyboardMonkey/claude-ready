@@ -24,29 +24,32 @@ The rules are in `AGENTS.md`. This file gives the reasons and the detail. Change
 | `docs/spec/build-plan.md` | In which order is it built? | A milestone is reached or the plan changes. |
 | `docs/DEVELOPMENT.md` | How do I set it up, check it, release it; where is everything hosted? | A command, a branch rule or an identifier changes. |
 | `docs/QA.md` | What does a release have to pass, and what did each round find? | The plan changes, and after every QA round. |
+| `docs/SECURITY.md` | Which security controls does the product have, what did the owner decide, and how is each control proven? | At specification and design time, and when a control, a decision or a status changes. |
+| `docs/SECURITY_TESTS.md` | Under which rules is the product attacked before it goes live, and what did each security test round find? | The rules change, and after every security test round. |
 | `docs/LAUNCH.md` | What had to be settled before the product went public, and what was decided for each of the eleven points? | Before the first public release, and when data, third parties, sign-in, price or tracking change. |
 | `docs/PROCESS.md` (this file) | How is the work done? | The way of working changes. |
 
 ## 3. A sprint
 
-A sprint is one coherent piece of work that ends with a release. The project manager (`/project-manager`) runs it and calls the other roles at their step. Security is part of every step: the column "Security" says what the security architect (`/security-architect`) adds.
+A sprint is one coherent piece of work that ends with a release. The project manager (`/project-manager`) runs it and calls the other roles at their step. Security is part of every step, and it has a step of its own before the release: the column "Security" says what the security architect (`/security-architect`) adds.
 
 | Step | What happens | Security | Who | Written down in |
 | --- | --- | --- | --- | --- |
-| 1. Plan | Pick stories. Each has a "Done when" list. | Open findings are stories with a severity; high ones come first. | Project manager | Tracker |
-| 2. Specify | Add or change the numbered requirement. Mark the owner's decisions. | Threat model, data classification, sign-in and roles, what must never happen. | Project manager, security architect | `docs/spec/spec.md` |
-| 3. Design | Say how it will be built and what it touches, before building. For something visible: a wireframe or a prototype the owner has seen. | Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. | Project manager, security architect | `docs/spec/design.md` |
-| 4. Build plan | Steps that can each be checked, and how. | A test for each policy and each endpoint is in the plan. | Project manager | The story, `docs/spec/build-plan.md` |
-| 5. Build | Small commits on the working branch. Tests are written with the change. | Input validated at the boundary, parameterised queries, no secret in client code, dependency audit. | Project manager, security architect | Git |
-| 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | The security pass, area H. | QA analyst (`/qa-analyst`), security architect | `docs/QA.md` |
-| 7. Release | With the owner's agreement: bring `main` forward, check the deployment, check the live site. | The gate: no open finding of severity high. | Release manager (`/release-manager`) | `docs/DEVELOPMENT.md`, releases table |
-| 8. Hand over | Handover, stories, overview page. | Findings and what was not tested are in the handover. | Technical writer (`/technical-writer`) | `docs/HANDOVER.md`, tracker |
+| 1. Plan | Pick stories. Each has a "Done when" list. | Open findings are stories with a severity; critical and high ones come first. A story that touches identity, data, admin functions, a new outside service or a new entry point gets the label `security`. The security test round of the release is a story of its own. | Project manager | Tracker |
+| 2. Specify | Add or change the numbered requirement. Mark the owner's decisions. | Threat model, data classification, sign-in and roles, what must never happen. The controls that apply are chosen, and the extended ones are put to the owner. | Project manager, security architect | `docs/spec/spec.md`, `docs/SECURITY.md` |
+| 3. Design | Say how it will be built and what it touches, before building. For something visible: a wireframe or a prototype the owner has seen. | Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. Each control names where it is built. | Project manager, security architect | `docs/spec/design.md`, `docs/SECURITY.md` |
+| 4. Build plan | Steps that can each be checked, and how. | A test for each control, each policy and each entry point is in the plan. | Project manager | The story, `docs/spec/build-plan.md` |
+| 5. Build | Small commits on the working branch. Tests are written with the change. | Input validated at the boundary, parameterised queries, no secret in client code, dependency audit. A change with the label `security` is read as a full diff by a reader with fresh context. | Project manager, security architect | Git |
+| 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | The automated security set, area H. | QA analyst (`/qa-analyst`), security architect | `docs/QA.md` |
+| 7. Security test | The dedicated security test round on the commit that passed QA. The testers did not write the code, a confirmer tries to refute each finding before it is fixed, and someone else fixes. | A full round before the first go-live and when the change touches sign-in, data, admin functions, a new entry point, headers, the proxy or a new outside service. A short round otherwise. | Security architect, who leads it and does not fix its findings | `docs/SECURITY_TESTS.md` |
+| 8. Release | With the owner's agreement: bring `main` forward, check the deployment, check the live site. | The gate: a round recorded for the commit that is released, no open finding of severity critical or high, no control without a result. | Release manager (`/release-manager`) | `docs/DEVELOPMENT.md`, releases table |
+| 9. Hand over | Handover, stories, overview page. | Findings and what was not tested are in the handover. | Technical writer (`/technical-writer`) | `docs/HANDOVER.md`, tracker |
 
 A session starts with the engineering manager (`/engineering-manager`), who says where the project stands and what is next.
 
 Before the first public release the release manager also reads the launch checklist in `docs/LAUNCH.md`. Each of its eleven points has a verdict: "applies" with what settles it, or "does not apply" with the reason. A point that does not apply is not built.
 
-**Done means:** the checks pass; what is visible was looked at; the specification and the design describe the product as it now is; the work is committed and pushed; story, handover and overview page are current; the report says what was checked and what was not.
+**Done means:** the checks pass; what is visible was looked at; the security test round is recorded for the commit that was released, and its gate passed; the specification, the design and the security specification describe the product as it now is; the work is committed and pushed; story, handover and overview page are current; the report says what was checked and what was not.
 
 ## 4. Feedback
 
@@ -62,14 +65,14 @@ Feedback from the owner or a user is taken in by the product manager (`/product-
 | Hook | Event | What it does |
 | --- | --- | --- |
 | `session-start.mjs` | SessionStart | Installs dependencies in a cloud session when the lockfile changed; prints where the project stands. |
-| `guard-push.mjs` | PreToolUse, Bash | A push to a production branch asks the owner first. A dated approval in `.claude/release-approval.json` lifts this until it expires. |
+| `guard-push.mjs` | PreToolUse, Bash | A push to a production branch asks the owner first. A dated approval in `.claude/release-approval.json` lifts this until it expires. When `docs/SECURITY_TESTS.md` holds no security test round for the commit that is pushed, the question says so, and the approval does not lift it. |
 | `block-attribution.mjs` | PreToolUse, Bash | Blocks AI attribution in commits, pull requests, issues and releases. |
 | `check-text.mjs` | PostToolUse, Write and Edit | Reports a house-style violation in the file that was just written. |
 | `stop-check.mjs` | Stop | Says once when work is uncommitted or unpushed at the end of a turn. |
 
 A hook is tested by piping a sample event into it before it is registered, and it is never registered and bypassed in one step.
 
-On the Git host, `.github/workflows/checks.yml` runs the check commands for every push and every pull request. It is the same idea as a hook: a rule a program can check.
+On the Git host, `.github/workflows/checks.yml` runs the check commands and the dependency audit for every push and every pull request. It is the same idea as a hook: a rule a program can check.
 
 ## 6. Continuing from a new computer
 

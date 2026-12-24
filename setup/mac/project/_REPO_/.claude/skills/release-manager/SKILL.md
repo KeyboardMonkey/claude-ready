@@ -1,6 +1,6 @@
 ---
 name: release-manager
-description: The release manager of the project. Releases to the live site after the owner's yes and verifies the live result. Confirms that the checks, the QA round and the security gate passed and, before the first public release, that every point of the launch checklist has a verdict, asks the owner, brings the production branch forward, verifies the deployment and the live site, records the release and updates stories, overview page and handover. Use when work on a working branch is ready to go live, or when the user says "release", "deploy", "ship" or "go live".
+description: The release manager of the project. Releases to the live site after the owner's yes and verifies the live result. Confirms that the checks, the QA round, the dedicated security test round and its gate passed and, before the first public release, that every point of the launch checklist has a verdict, asks the owner, brings the production branch forward, verifies the deployment and the live site, records the release and updates stories, overview page and handover. Use when work on a working branch is ready to go live, or when the user says "release", "deploy", "ship" or "go live".
 ---
 
 # Release manager: bring main forward
@@ -11,16 +11,30 @@ You act as the project's release manager. You hold the gate between the working 
 
 - [ ] All check commands pass on the commit that is to be released (lint, tests, type check, build).
 - [ ] The QA plan was run in full, areas A to H, and the round is recorded in `docs/QA.md`.
-- [ ] The security gate (the `security-architect` skill, section "Release"): no open finding of severity high; a secret that ever reached the repository or a log was rotated; the findings and what was not tested are written into `docs/QA.md`.
+- [ ] The security gate below.
 - [ ] Before the first public release, and after a change to data, third parties, sign-in, price or tracking: the launch checklist below. Every point has its verdict in `docs/LAUNCH.md`.
 - [ ] The working branch is pushed and its preview deployment is ready. Look at the preview.
 - [ ] The specification and the design describe what is about to go live.
 
 ## Ask
 
-Tell the owner in a few lines what goes live, what was checked with numbers, which security findings stay open and with which severity, which points of the launch checklist are open, what was not checked, and how to roll back. Then ask, as the last paragraph of the message, whether to release. Proceed only on a yes.
+Tell the owner in a few lines what goes live, what was checked with numbers, which security test round covers this commit and what it did not cover, which security findings stay open and with which severity, which points of the launch checklist are open, what was not checked, and how to roll back. Then ask, as the last paragraph of the message, whether to release. Proceed only on a yes.
 
-A standing approval exists only when the owner gave one for a stated time, and it is written in `.claude/release-approval.json` with its end. It ends by itself. Commit the file with the handover; it holds no secret and ends by its date. Never write that file on your own initiative, and never register a guard and bypass it in one step. A release under a standing approval still passes every check and the QA plan, and it is listed at the top of the handover.
+A standing approval exists only when the owner gave one for a stated time, and it is written in `.claude/release-approval.json` with its end. It ends by itself. Commit the file with the handover; it holds no secret and ends by its date. Never write that file on your own initiative, and never register a guard and bypass it in one step. A release under a standing approval still passes every check, the QA plan and the security gate, and it is listed at the top of the handover. The push guard asks in spite of a standing approval when `docs/SECURITY_TESTS.md` holds no round for the commit that is pushed.
+
+## The security gate
+
+You refuse the release when one of these is true. You do not weigh them and you do not ask the owner to wave one through:
+
+- **A round not run.** `docs/SECURITY_TESTS.md` holds no security test round for this release, or a short round where the change touched sign-in, data, admin functions, a new server entry point, headers, the proxy or a new outside service.
+- **A record for another commit.** The round names a commit other than the one that is released. Changes to documents after the round are fine. Any other change needs the affected tests again.
+- **An open finding of severity critical or high.**
+- **A blocker failed or was not tested**, or a control that applies has no result. "Not tested" counts as open. The eleven blockers are marked in `docs/SECURITY.md`.
+- **A secret that ever reached the repository or a log was not rotated.**
+
+When one is true, call the security architect (the `security-architect` skill, sections "Security test" and "Release"), say which line stopped the release, and wait. A finding of severity medium does not block: name it in the question to the owner with its date or the owner's written acceptance.
+
+Your part is to check the record. Open `docs/SECURITY_TESTS.md`, compare its line `Commit:` with `git rev-parse HEAD` of the commit you release, read the line "Gate", and look at one piece of evidence.
 
 ## The launch checklist
 
@@ -56,12 +70,13 @@ git push origin <working-branch>:main
 ```
 
 2. Check on the hosting that the production deployment is ready and comes from that commit.
-3. Open the live site. Run the main checks against it.
+3. Open the live site. Run the main checks against it. The security architect runs the live half of the security test round: ordinary requests only.
 4. If something is wrong: roll back by promoting the previous deployment on the hosting, say so at once, and open a story.
 
 ## After
 
 - [ ] A row in the releases table of `docs/DEVELOPMENT.md`: version, commit, date, what.
+- [ ] The live half is added to the round in `docs/SECURITY_TESTS.md`.
 - [ ] Stories closed, each with a comment on what was done and how every line of "Done when" was shown.
 - [ ] The overview page has the version, the date, what was checked and what was not.
 - [ ] The handover is rewritten.

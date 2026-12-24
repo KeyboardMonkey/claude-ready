@@ -38,4 +38,4 @@ Claude Code lists skills by their `description`, so write it as "what it does, a
 
 | Skill | What it does | Tested on | Notes |
 | --- | --- | --- | --- |
-| `engineering-manager`, `project-manager`, `product-manager`, `security-architect`, `qa-analyst`, `release-manager`, `technical-writer` | The seven roles that run a project. They live in `plugins/vibe-ready/skills/` and are copied into a repository by `/vibe-ready:build` | Written from a project run in cloud sessions | Copy a folder from `plugins/vibe-ready/skills/` if you want one without the plugin |
+| `engineering-manager`, `project-manager`, `product-manager`, `security-architect`, `qa-analyst`, `release-manager`, `technical-writer` | The seven roles that run a project. They live in `plugins/vibe-ready/skills/` and are copied into a repository by `/vibe-ready:build`. `security-architect` points to two reference pages of the plugin, `references/security-baseline.md` and `references/security-testing.md` | Written from a project run in cloud sessions | Copy a folder from `plugins/vibe-ready/skills/` if you want one without the plugin |
