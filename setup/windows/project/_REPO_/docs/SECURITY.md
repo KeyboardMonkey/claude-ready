@@ -42,11 +42,11 @@ Trust boundaries, where secrets live, row level security per table, least privil
 
 ### Entry points and their audience (`AUT-01`)
 
-A test fails when an entry point exists that is missing here.
+The list is `docs/security/entry-points.json`: one entry per way into the server side, with what it does, its audience, where its check sits and the test that proves it. It is a file of its own so that a program can read it. A test derives the entry points from the source tree and fails when one is missing in the file, or is listed there and gone: <path of the test>. A new entry is written in the same commit as the code that adds it.
 
-| Entry point | Kind | Audience | Where the check sits | Test |
-| --- | --- | --- | --- | --- |
-| <Path, action, function, table, bucket> | <page, action, route, database function, table, bucket, scheduled job, webhook> | <anonymous, signed-in owner of the row, admin> | <File and function, or the row rule> | <Path of the test> |
+| Kind | Where the test finds them | How many today |
+| --- | --- | --- |
+| <page with private data, action, route, database function, table, view, bucket, scheduled job, webhook, routing layer> | <Folder, file pattern or migration> | <n> |
 
 ### Public names (`SEC-02`)
 
@@ -57,6 +57,8 @@ Only these values may carry the prefix that puts them into the client bundle: <l
 | Host | What for | Called from | In the policy header | In the privacy notice |
 | --- | --- | --- | --- | --- |
 | <host> | <Purpose> | <browser, server> | <yes, not needed> | <yes, not needed> |
+
+What each host receives, why and for how long is in `docs/PRIVACY_AUDIT.md`. A host that a proxy or the hosting adds by itself belongs in both lists.
 
 ### How each secret is replaced (`SEC-01`)
 
@@ -305,7 +307,7 @@ Only the owner accepts a risk, in writing, with an end date. A Critical or High 
 | Design | Which controls apply and where each check sits. New rows in the lists of section 2. The decisions of section 4. | `docs/spec/design.md`, this file |
 | Build | A control and its test in the same commit; the test was seen failing once. A reader with fresh context reads each change that carries the label. | Git |
 | Check | Area H of the QA plan: the automated security set. | `docs/QA.md` |
-| Security test | The dedicated round, by testers who did not write the code. | `docs/SECURITY_TESTS.md` |
+| Security test | The dedicated round, by testers who did not write the code. | `docs/SECURITY_TESTS.md`, `docs/security/last-round.json` |
 | Release | The gate: a round for the commit that is released, no open Critical or High finding, no control without a result. The live half after the release. | `docs/SECURITY_TESTS.md`, `docs/DEVELOPMENT.md` |
 | Operate | The table below. | `docs/HANDOVER.md` |
 

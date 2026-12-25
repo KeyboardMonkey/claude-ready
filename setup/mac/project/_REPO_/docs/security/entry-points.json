@@ -1,0 +1,18 @@
+{
+  "about": "Every way into the server side of this product, with who may use it and where that is checked (docs/SECURITY.md, control AUT-01). A test derives the entry points from the source tree and fails when one is missing here, or is listed here and gone. A new entry is written in the same commit as the code that adds it. The key form explains every field and is left as it is.",
+  "test": "",
+  "entries": [],
+  "form": {
+    "test": "The path of the test that compares this list with the source tree.",
+    "kinds": "page (one that shows private data), action, route, function (of the database), table, view, bucket, job (scheduled), webhook, proxy (the routing layer)",
+    "entries": [
+      {
+        "id": "The kind, a colon, and the path or the name. For example route:src/app/api/example/route.ts or table:public.example.",
+        "what": "What it does, in one sentence.",
+        "audience": "Who may use it: anybody, the signed-in owner of the row, an admin, a scheduler that sends its secret. And what everybody else gets.",
+        "check": "Where the check sits: the file and the function, or the row rule and its migration. Never only the routing layer, a layout or the browser.",
+        "proof": "The path of the test that shows the refusal, and the matching test in which the rightful caller gets through."
+      }
+    ]
+  }
+}

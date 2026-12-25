@@ -1,0 +1,50 @@
+{
+  "about": "The result of the last security test round, in a form a program can read. The confirmer writes this file at the end of every round (docs/SECURITY_TESTS.md, section 10). It says the same as the round's record in section 12 there, and never more. Until the first round is recorded, round is 0 and commit is empty, which means: there is no round yet, and the gate is closed. The key form explains every field and is left as it is.",
+  "round": 0,
+  "kind": "",
+  "date": "",
+  "commit": "",
+  "record": "docs/SECURITY_TESTS.md, section 12",
+  "reports": "",
+  "findings": [],
+  "accepted": [],
+  "failed": [],
+  "not_tested": [],
+  "owner_to_confirm": [],
+  "release": { "decision": "", "by": "", "on": "" },
+  "form": {
+    "round": "The number of the round, as in the record.",
+    "kind": "full or short",
+    "date": "YYYY-MM-DD, the day the round ended.",
+    "commit": "The full hash of the commit the round ended on: the one the retest ran on and the release takes. The same hash as the line that begins with Commit: in the record.",
+    "reports": "The folder with the reports as they were handed in, for example docs/security/round-1/.",
+    "findings": [
+      {
+        "id": "F-1",
+        "title": "What somebody can do, in one sentence. No step that repeats an open finding while the repository is public.",
+        "severity": "critical, high, medium, low or note",
+        "state": "open, awaiting retest, partly, closed, accepted or needs the owner. Only the retester writes closed.",
+        "fix": "The commit of the fix, or none with the reason.",
+        "proof": "The path of the test in the repository that failed before the fix.",
+        "retest": "The verdict, the date and the commit of the retest."
+      }
+    ],
+    "accepted": [
+      {
+        "finding": "F-1",
+        "until": "YYYY-MM-DD",
+        "by": "the owner",
+        "where": "The story or the message in which the owner said so, with its date."
+      }
+    ],
+    "failed": ["The ids of tests (T-AUT-01) and controls (AUT-04) that failed and are not fixed."],
+    "not_tested": ["The ids of tests and controls that apply and have no result. Each counts as open at the gate."],
+    "owner_to_confirm": ["The ids only the owner can confirm, until the owner has confirmed them with a date."],
+    "release": {
+      "decision": "yes or no",
+      "by": "Who decided.",
+      "on": "YYYY-MM-DD"
+    },
+    "gate": "A release is refused while a finding of severity critical or high has a state other than closed, while failed or not_tested holds an id, or while commit is not the commit that is released (changes to documents after it are fine). docs/SECURITY_TESTS.md, section 10, has the whole gate."
+  }
+}

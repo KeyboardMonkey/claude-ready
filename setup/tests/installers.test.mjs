@@ -18,6 +18,24 @@ const EMAIL = "1+tester@users.noreply.github.com";
 const SIGNATURE = "Test & Sons | site.example";
 const MARKER = "added by the claude-ready installer";
 
+// Every document a new project gets, as paths under docs/.
+const DOCUMENTS = [
+  "DEVELOPMENT.md",
+  "HANDOVER.md",
+  "LAUNCH.md",
+  "PERFORMANCE.md",
+  "PRIVACY_AUDIT.md",
+  "PROCESS.md",
+  "QA.md",
+  "SECURITY.md",
+  "SECURITY_TESTS.md",
+  "security/entry-points.json",
+  "security/last-round.json",
+  "spec/build-plan.md",
+  "spec/design.md",
+  "spec/spec.md",
+];
+
 const temp = (label) => mkdtempSync(join(tmpdir(), `ready-${label}-`));
 const read = (...parts) => readFileSync(join(...parts), "utf8");
 const count = (text, part) => text.split(part).length - 1;
@@ -210,6 +228,22 @@ for (const [system, mirror] of Object.entries(SYSTEMS)) {
     assert.match(out.text, /kept: .*AGENTS\.md exists and differs/);
     assert.equal(read(repo, "CLAUDE.md"), read(template, "CLAUDE.md"));
     assert.equal(read(repo, ".gitignore"), read(template, ".gitignore"));
+  });
+
+  test(`${system} project: an install delivers every document template, and the two records are valid JSON`, () => {
+    const repo = temp("repo");
+    const out = project([repo]);
+    assert.equal(out.status, 0, out.text);
+    // The list the READMEs, the playbook and the guide name. A template that is added or removed changes all of them.
+    assert.deepEqual(tree(join(repo, "docs")), [...DOCUMENTS].sort());
+    for (const file of DOCUMENTS.filter((name) => name.endsWith(".json"))) {
+      const data = JSON.parse(read(repo, "docs", file));
+      assert.equal(typeof data.about, "string", `${file} says what it is`);
+      assert.ok(data.form, `${file} explains its fields`);
+    }
+    const round = JSON.parse(read(repo, "docs", "security", "last-round.json"));
+    assert.equal(round.commit, "", "the skeleton names no commit, so it stands for no round");
+    assert.deepEqual(JSON.parse(read(repo, "docs", "security", "entry-points.json")).entries, []);
   });
 
   test(`${system} project: an unknown option or a missing path exits with 2 and changes nothing`, () => {

@@ -24,10 +24,16 @@ The rules are in `AGENTS.md`. This file gives the reasons and the detail. Change
 | `docs/spec/build-plan.md` | In which order is it built? | A milestone is reached or the plan changes. |
 | `docs/DEVELOPMENT.md` | How do I set it up, check it, release it; where is everything hosted? | A command, a branch rule or an identifier changes. |
 | `docs/QA.md` | What does a release have to pass, and what did each round find? | The plan changes, and after every QA round. |
+| `docs/PERFORMANCE.md` | How is loading time measured, which budgets does a release keep, and what did each piece of speed work find? | At the first release, when a change touches what pages load, and after every release that was measured. |
 | `docs/SECURITY.md` | Which security controls does the product have, what did the owner decide, and how is each control proven? | At specification and design time, and when a control, a decision or a status changes. |
-| `docs/SECURITY_TESTS.md` | Under which rules is the product attacked before it goes live, and what did each security test round find? | The rules change, and after every security test round. |
+| `docs/SECURITY_TESTS.md` | How is a security test round done here, under which rules is the product attacked before it goes live, and what did each round find? | The rules or the test plan change, and after every security test round. |
+| `docs/security/entry-points.json` | Which ways lead into the server side, who may use each, and where is that checked? | In the commit that adds or removes an entry point. |
+| `docs/security/last-round.json` | What did the last security test round end with, in a form a program can read? | At the end of every security test round. |
+| `docs/PRIVACY_AUDIT.md` | Where does the product store or send something, why and for how long, and which sentence of the privacy notice has to match? | In the commit that makes the product store or send something new, before the first public release, and after every browser run on the live address. |
 | `docs/LAUNCH.md` | What had to be settled before the product went public, and what was decided for each of the eleven points? | Before the first public release, and when data, third parties, sign-in, price or tracking change. |
 | `docs/PROCESS.md` (this file) | How is the work done? | The way of working changes. |
+| The tracker: <project, epic> | What is open, in which order, and when is each item done? | Work is found, started, finished. |
+| The overview page: <tool, title> | The overview for a reader outside the repository: status, story table, decision log. | After every release and every decision. |
 
 ## 3. A sprint
 
@@ -40,14 +46,14 @@ A sprint is one coherent piece of work that ends with a release. The project man
 | 3. Design | Say how it will be built and what it touches, before building. For something visible: a wireframe or a prototype the owner has seen. | Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. Each control names where it is built. | Project manager, security architect | `docs/spec/design.md`, `docs/SECURITY.md` |
 | 4. Build plan | Steps that can each be checked, and how. | A test for each control, each policy and each entry point is in the plan. | Project manager | The story, `docs/spec/build-plan.md` |
 | 5. Build | Small commits on the working branch. Tests are written with the change. | Input validated at the boundary, parameterised queries, no secret in client code, dependency audit. A change with the label `security` is read as a full diff by a reader with fresh context. | Project manager, security architect | Git |
-| 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | The automated security set, area H. | QA analyst (`/qa-analyst`), security architect | `docs/QA.md` |
-| 7. Security test | The dedicated security test round on the commit that passed QA. The testers did not write the code, a confirmer tries to refute each finding before it is fixed, and someone else fixes. | A full round before the first go-live and when the change touches sign-in, data, admin functions, a new entry point, headers, the proxy or a new outside service. A short round otherwise. | Security architect, who leads it and does not fix its findings | `docs/SECURITY_TESTS.md` |
+| 6. Check | The QA plan, in full for a release. Findings are fixed or become stories. | The automated security set, area H. | QA analyst (`/qa-analyst`), security architect | `docs/QA.md`; `docs/PERFORMANCE.md` when the change touches what pages load |
+| 7. Security test | The dedicated security test round on the commit that passed QA. The testers did not write the code, a confirmer tries to refute each finding before it is fixed, and someone else fixes. | A full round before the first go-live and when the change touches sign-in, data, admin functions, a new entry point, headers, the proxy or a new outside service. A short round otherwise. | Security architect, who leads it and does not fix its findings | `docs/SECURITY_TESTS.md`, `docs/security/last-round.json` |
 | 8. Release | With the owner's agreement: bring `main` forward, check the deployment, check the live site. | The gate: a round recorded for the commit that is released, no open finding of severity critical or high, no control without a result. | Release manager (`/release-manager`) | `docs/DEVELOPMENT.md`, releases table |
 | 9. Hand over | Handover, stories, overview page. | Findings and what was not tested are in the handover. | Technical writer (`/technical-writer`) | `docs/HANDOVER.md`, tracker |
 
 A session starts with the engineering manager (`/engineering-manager`), who says where the project stands and what is next.
 
-Before the first public release the release manager also reads the launch checklist in `docs/LAUNCH.md`. Each of its eleven points has a verdict: "applies" with what settles it, or "does not apply" with the reason. A point that does not apply is not built.
+Before the first public release the release manager also reads the launch checklist in `docs/LAUNCH.md`. Each of its eleven points has a verdict: "applies" with what settles it, or "does not apply" with the reason. A point that does not apply is not built. The facts behind the verdicts are in `docs/PRIVACY_AUDIT.md`, which changes in the same piece of work as anything the product stores or sends, and whose statements are checked against the running site after every release.
 
 **Done means:** the checks pass; what is visible was looked at; the security test round is recorded for the commit that was released, and its gate passed; the specification, the design and the security specification describe the product as it now is; the work is committed and pushed; story, handover and overview page are current; the report says what was checked and what was not.
 

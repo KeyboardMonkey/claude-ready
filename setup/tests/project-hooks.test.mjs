@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -108,6 +108,19 @@ test("guard-push accepts a round for the pushed commit, and documents changed si
   assert.match(reason(push()), /no security test round/, "code changed after the round");
   record(dir, git, `### Round 1\n\nCommit: ${tested}\n\n### Round 2\n\nCommit: \`${head(git).slice(0, 12)}\`\n`);
   assert.doesNotMatch(reason(push()), /security test round/, "a second round, named by a short hash");
+});
+
+test("guard-push reads the record template as it ships: no round until its block is filled in", () => {
+  const { dir, git } = repo();
+  const push = () => run("guard-push.mjs", bash("git push origin HEAD:main", dir), dir);
+  const template = readFileSync(join(hooks, "..", "..", "docs", "SECURITY_TESTS.md"), "utf8");
+  const line = "Commit: <full hash of the release candidate>";
+  assert.equal(template.split(line).length - 1, 1, "the block to copy has exactly one line for the commit");
+  const tested = head(git);
+  record(dir, git, template);
+  assert.match(reason(push()), /no security test round for commit [0-9a-f]{7}\./, "the template holds no round");
+  record(dir, git, template.replace(line, `Commit: ${tested}`));
+  assert.doesNotMatch(reason(push()), /security test round/, "the same block with the tested commit filled in");
 });
 
 test("guard-push asks in spite of a standing approval when the round is missing", () => {

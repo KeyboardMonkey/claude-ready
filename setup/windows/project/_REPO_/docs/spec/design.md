@@ -22,8 +22,19 @@ These hold for every screen. A rule that this product changes is listed in secti
 - **Day and night.** Every screen works in both, and is looked at in both, in a phone width and a computer width.
 - <Rules of this product: spacing, type, colour, motion.>
 
+### Speed rules
+
+Rules for new code that keep the budgets of `docs/PERFORMANCE.md`, section 3. A rule joins this list when a measurement showed its cause.
+
+- **What every page loads is counted, not assumed.** The shared layout and the header import nothing that a page of plain text does not need. One import there reaches every page.
+- **What only some visitors need is loaded when it is needed:** <for example the library of the account service, a heavy view, an editor>.
+- **Nothing is computed per visit that could be a finished file.** What depends on the visit is decided in the browser: <which pages are static, and what the exceptions are>.
+- **A page at rest is at rest.** Nothing is drawn again and again while it is off the screen.
+- <Rules of this product: how long files are kept, the size of pictures, fonts.>
+
 ## 2. Architecture
 
+- The central decision, in one or two sentences: <what the whole design follows from, and what it buys>.
 - Dataflow and architecture, covering app, infrastructure and networking: `diagrams/architecture`.
 
 | Part | Choice | Why |
@@ -83,6 +94,8 @@ Drawn into `diagrams/architecture`: <browser, hosting, database, each third part
 | --- | --- | --- |
 | <Service> | <What> | <Reason> |
 
+`docs/PRIVACY_AUDIT.md` has each of them with what it receives, when and for how long, and the sentence of the privacy notice it has to match.
+
 ### Security headers and content security policy
 
 <Which headers are sent and where they are set: `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`.>
@@ -95,9 +108,11 @@ Drawn into `diagrams/architecture`: <browser, hosting, database, each third part
 
 ## 7. Testing
 
-| What | How it is tested | Where |
-| --- | --- | --- |
-| <Part> | <Kind of test> | <Path> |
+One row per suite or script, so that a reader knows what a red test stands for.
+
+| What | How it is tested | Where | What it guards |
+| --- | --- | --- | --- |
+| <Part> | <Kind of test> | <Path> | <The rule that stays true while this passes> |
 
 ## 8. Known simplifications
 
