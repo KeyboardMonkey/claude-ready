@@ -62,8 +62,9 @@ Each role is a separate agent with fresh context, or a person. Where the environ
 | Tester B | Application, data and admin functions. | The same. | The same. |
 | Confirmer | Tries to **refute** each suspicion by reproducing it. Repeats about 10 % of the passed tests and every passed access test. Retests after the fix. | Only the claim and the steps. | Fixes. |
 | Fixer | Fixes confirmed findings, each with a test that failed before the fix. May be the builder. | The confirmed finding. | Closes the finding. Changes the test that proves a fix without a review. |
+| Retester | Repeats the original steps of each fixed finding on the final commit, looks for the same pattern elsewhere, and reads the fixes themselves for new flaws. The confirmer, or better a further agent with fresh context. | The findings, the fixes, the final commit. | Is the fixer. |
 
-A suspicion that the confirmer cannot reproduce is "unconfirmed" and is no finding. For sign-in, data and admin functions at least two independent passes run, because the same prompt gives different findings from run to run (section 9).
+A suspicion that the confirmer cannot reproduce is "unconfirmed" and is no finding. A fixer never closes a finding: it is closed only where the retester said so, and a fix made after the retest waits for a retest of its own. For sign-in, data and admin functions at least two independent passes run, because the same prompt gives different findings from run to run (section 9).
 
 This is a separation of roles and falls short of independence: the agents come from the same vendor, work for the same operator and may be the same model. The record says so, and names the model of each role. Use a different model for the confirmer where one is available.
 
@@ -87,7 +88,7 @@ The owner's own part takes about an hour (an estimate): confirm the rules and th
 
 ## 5. What a round tests
 
-Every baseline control that applies gets one result: pass, fail, not applicable, or not tested. The "Verify" cell of the control in `security-baseline.md` says how. Where a test runs: **L** local build or test database, where payloads are allowed. **P** live verification, never with payloads. **S** settings read. **R** reading the code.
+Every baseline control that applies gets one result: pass, fail, not applicable, or not tested. "Not tested" is a result of its own: it is written down with its reason and with what is needed to run the test, and it is never left out or folded into a pass. The "Verify" cell of the control in `security-baseline.md` says how. The project's `docs/SECURITY_TESTS.md` carries the areas below as a test plan with an id per test (`T-AUT-01`, `T-PLT-04`), so that a record can name what ran and what did not. Where a test runs: **L** local build or test database, where payloads are allowed. **P** live verification, never with payloads. **S** settings read. **R** reading the code.
 
 | Area | Controls | What the round adds to the "Verify" cells | Where |
 | --- | --- | --- | --- |
@@ -131,7 +132,11 @@ Secrets and personal data stay out. NIST counts the test data itself as sensitiv
 
 Plant one known flaw per scanner now and then, to see that the scanner still reports.
 
-The template of the record is `templates/project/docs/SECURITY_TESTS.md`.
+The reports of the testers, the confirmer and the retester are kept as they were handed in, in `docs/security/round-<n>/`, with machine paths and anything that names a person removed. What proves a finding closed is a test in the repository: a script in a scratch folder does not outlive its machine. A result against a stand-in says so, and the test against the real service stays "not tested".
+
+The confirmer also writes the result of the round into `docs/security/last-round.json`: the commit, every finding with its severity and state, the identifiers that failed and those without a result. It says the same as the record, in a form a program can read.
+
+The template is `templates/project/docs/SECURITY_TESTS.md`. It is one document that is ready to run: the rules of engagement, the roles, the phases, the test plan, the form of a finding, the gate, a list of what the rounds have taught, and the block to copy for a round. The places a project fills in are marked "Fill in". The skeletons of the two files under `docs/security/` are beside it.
 
 ## 7. Severity
 
@@ -236,7 +241,7 @@ The national cyber security centre of the United Kingdom takes the same line on 
 
 **Does not block:** a Medium finding with a date and a story, a Low finding, a note.
 
-A program holds part of the gate. In a project of this kit the push guard looks into `docs/SECURITY_TESTS.md` before a push to the production branch: when no round names the commit that is pushed, or a commit from which only documents changed since, the guard says so in its question to the owner, and a standing approval does not silence it. The rest of the gate is the release manager's checklist.
+A program holds part of the gate. In a project of this kit the push guard looks into `docs/SECURITY_TESTS.md` before a push to the production branch: when no round names the commit that is pushed, or a commit from which only documents changed since, the guard says so in its question to the owner, and a standing approval does not silence it. The rest of the gate is the release manager's checklist. `docs/security/last-round.json` holds the result of the last round in a form a program can read. The kit ships no program that reads it yet: the release manager compares it with the record, and a project that wants its workflow to hold more of the gate writes that check against this file.
 
 ## 11. On every push, and after go-live
 

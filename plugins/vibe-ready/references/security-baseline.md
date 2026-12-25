@@ -440,9 +440,9 @@ This section is general guidance. Its vendor details were not checked against do
 | Phase | What the controls produce | Where |
 | --- | --- | --- |
 | Specification | The threat model. The table of `PRI-01`. The misuse lines of `BUS-03`. The decision on each extended control. The list of controls that do not apply, with the reason. | `docs/spec/spec.md`, section "Security"; `docs/SECURITY.md` |
-| Design | The list of entry points with their audience (`AUT-01`). The list of public names (`SEC-02`). The list of outside hosts, which serves `HDR-01`, `OUT-01` and `PRI-03` at once. The origin lock, when `PLT-02` applies. | `docs/spec/design.md`, section "Security"; `docs/SECURITY.md` |
+| Design | The list of entry points with their audience (`AUT-01`). The list of public names (`SEC-02`). The list of outside hosts, which serves `HDR-01`, `OUT-01` and `PRI-03` at once. The origin lock, when `PLT-02` applies. | `docs/spec/design.md`, section "Security"; `docs/SECURITY.md`; `docs/security/entry-points.json` for the entry points, so that a test can read the list |
 | Build | A control and its automated test in the same commit. Each test is seen failing once with its control removed. | The code, the workflow on every push |
-| Dedicated test before go-live | Every "Verify" cell once, with result and evidence per identifier. | `docs/SECURITY_TESTS.md` |
+| Dedicated test before go-live | Every "Verify" cell once, with result and evidence per identifier. | `docs/SECURITY_TESTS.md`; `docs/security/last-round.json` for the result in a form a program can read |
 | Operation | `DEP-04` weekly. `DEV-01` at each change. The whole list again after a change to sign-in, the data model, admin functions or a major version of the framework. | `docs/SECURITY.md`, section on the way of working |
 
 This follows the four groups of the NIST Secure Software Development Framework in spirit: prepare, protect, produce, respond [SSDF].

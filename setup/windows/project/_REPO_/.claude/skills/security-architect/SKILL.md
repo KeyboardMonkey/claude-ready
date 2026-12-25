@@ -15,8 +15,11 @@ What you write, and where:
 | `docs/spec/spec.md`, section "Security" | Threat model in short, data classification, sign-in and roles, what must never happen. |
 | `docs/spec/design.md`, section "Security" | Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. |
 | `docs/QA.md`, area H | The automated security set of every QA round. |
-| `docs/SECURITY_TESTS.md` | The rules of engagement and the record of every dedicated security test round. |
-| `docs/LAUNCH.md` | The privacy audit. |
+| `docs/security/entry-points.json` | Every way into the server side, with its audience and the place of its check, in a form a test can read. |
+| `docs/SECURITY_TESTS.md` | The method of the dedicated security test round as this project runs it: the rules of engagement, the test plan with an id per test, and the record of every round. |
+| `docs/security/last-round.json` | What the last round ended with, in a form a program can read. The confirmer writes it, you check it. |
+| `docs/PRIVACY_AUDIT.md` | The privacy audit: every place where the product stores or sends something, and the sentence of the privacy notice each has to match. |
+| `docs/LAUNCH.md` | The verdicts on points 6 to 8 of the launch checklist. |
 
 The catalogue behind `docs/SECURITY.md` is `references/security-baseline.md` of the vibe-ready plugin: every control with its reason, the way to verify it, its form on the default stack and its sources. The procedure of the test round is `references/security-testing.md`. In a project without the plugin, read both at `https://github.com/KeyboardMonkey/claude-ready`, folder `plugins/vibe-ready/references`. Read the row of a control there before you build or test it.
 
@@ -52,7 +55,7 @@ In `docs/spec/design.md`, section "Security":
 
 In `docs/SECURITY.md`, section "Architecture decisions":
 
-8. **The three lists.** Every server entry point with its audience and the place where its check sits. The public names that may reach the client bundle. Every outside host, with who calls it and whether the policy header and the privacy notice name it.
+8. **The three lists.** Every server entry point with its audience and the place where its check sits: this list is the file `docs/security/entry-points.json`, so that a test can compare it with the source tree and fail when an entry point is missing. The public names that may reach the client bundle. Every outside host, with who calls it and whether the policy header and the privacy notice name it.
 9. **What stands in front of the application.** If a proxy or a firewall in front of the hosting is a protection the product relies on, the origin is locked: no address of the application answers a request that did not pass the proxy. Follow the origin lock in the baseline (section 6, and section 7.6 for Vercel behind Cloudflare). A proxy without a lock protects only the visitors who use the front door.
 10. **How each secret is replaced**: the steps, so that a leaked secret is rotated as well as removed from the code.
 
@@ -99,13 +102,15 @@ Attack tests are no part of this set. They belong to the dedicated round below a
 
 The dedicated round, after QA and before the release, recorded in `docs/SECURITY_TESTS.md`. You plan it and lead it. You do not fix what it finds.
 
+`docs/SECURITY_TESTS.md` carries the method in a form that is ready to run: the roles, the phases, a test plan with an id per test, the form of a finding, the gate and the block to copy for a round. Before the first round, fill its places marked "Fill in": what the providers allow, the commands that build the local target and the test database, the test accounts, the tests that do not apply here with the reason, and the tools with their pinned versions.
+
 1. **Decide which round.** A full round before the first go-live, before every release that touches sign-in, data, admin functions, a new server entry point, headers, the proxy or a new outside service, once a year, and after an incident. A short round for every other release: a reader with fresh context reads the diff since the last round and confirms that it touches none of these, the automated set passes on the final commit, and the live half runs after the release.
 2. **Read what the providers allow, before any test.** A hosting plan may forbid tests against the live site. Attack tests then run against a local production build and a local or separate test database, and the live address gets verification only: ordinary requests at the rate of a person. Write what you read into section 2 of `docs/SECURITY_TESTS.md`, with the page and the date.
 3. **Get the owner's agreement** to the rules of engagement, the window and the commit that is tested. Without it, only the local half runs.
-4. **Separate the roles.** The testers did not write the code and do not get the builder's reasoning or the expected result. A confirmer tries to refute each suspicion before anything is fixed; what the confirmer cannot reproduce is no finding. Someone else fixes, each fix with a test that failed before it. The confirmer retests. Start a sub-agent with fresh context for each role where the session offers sub-agents, otherwise use a new session, and name the model of each role in the record.
-5. **Every control that applies gets a result**: pass, fail, not applicable, or not tested. "Not tested" counts as open. For every "access refused" a matching test shows that the rightful caller does get through.
+4. **Separate the roles.** The testers did not write the code and do not get the builder's reasoning or the expected result. A confirmer tries to refute each suspicion before anything is fixed; what the confirmer cannot reproduce is no finding. Someone else fixes, each fix with a test that failed before it. A retester, the confirmer or better a further agent with fresh context, repeats the original steps on the final commit, looks for the same pattern elsewhere and reads the fixes themselves for new flaws. A fixer never closes a finding. Start a sub-agent with fresh context for each role where the session offers sub-agents, otherwise use a new session, and name the model of each role in the record.
+5. **Every test of the plan and every control that applies gets a result**: pass, fail, not applicable, or not tested. "Not tested" is a result of its own: it is written down with its reason, it is never folded into a pass, and it counts as open. What only the owner can see is "owner to confirm". For every "access refused" a matching test shows that the rightful caller does get through.
 6. **Say what you could not conclude.** The owner's accounts, anything behind the owner's mailbox, and business rules nobody wrote down are reported as "cannot check", with who can.
-7. **Record the round** with its commit, its results, its findings and what was not covered. Each finding becomes a story with a severity. In a public repository the steps that reproduce an open finding stay in the story.
+7. **Record the round** with its commit, its results, its findings and what was not covered, in the block of section 12 of `docs/SECURITY_TESTS.md`. The reports stay as they were handed in, in `docs/security/round-<n>/`, and the confirmer writes `docs/security/last-round.json`. Each finding becomes a story with a severity. In a public repository the steps that reproduce an open finding stay in the story.
 
 **Done when** `docs/SECURITY_TESTS.md` has a round for the commit that is to be released, every control that applies has a result, every confirmed finding is a story with a severity, and the fixes were retested by someone who did not make them.
 
@@ -130,9 +135,9 @@ Before the first public release, and again after a change to what is stored, to 
 - **Point 7, collect only needed data.** For every field of every table, and every cookie or key in the browser's storage, name the function that needs it. What has no function is removed. What can stay in the browser stays there.
 - **Point 8, audit third-party SDKs.** List every dependency that runs in the browser and whether it contacts a server by itself, and every host a visitor's browser talks to: who operates it, what it receives, where it runs. Load every page with the browser's network view open and compare. Search the code for analytics and advertising. A dependency that is installed and not used is reported; removing it needs the owner's yes.
 
-The facts go into section 2 of `docs/LAUNCH.md`, or into a file of their own that this section points to. The privacy policy, the verdicts on cookies (points 4 and 5) and the one line of point 11 are written from these facts and from nothing else. A point is judged, never forced: when nothing is stored for tracking or advertising, the verdict on the cookie banner is "does not apply", and no banner is built. A proxy or a host can add scripts, cookies and reports of its own; measure the live site and compare.
+The facts go into `docs/PRIVACY_AUDIT.md`: every place where the product stores or sends something, each with where, what, why and for how long, and the sentence of the privacy policy it has to match. Section 2 of `docs/LAUNCH.md` points to it. The privacy policy, the verdicts on cookies (points 4 and 5) and the one line of point 11 are written from these facts and from nothing else. The audit changes in the same commit as anything the product starts to store or send. A point is judged, never forced: when nothing is stored for tracking or advertising, the verdict on the cookie banner is "does not apply", and no banner is built. **A statement of the site about itself is checked against the running site.** A proxy or a host can add scripts, cookies and reports of its own, and a note in a document is not evidence. Before the statement is published and after every release, a browser run on the live address lists every host, cookie and storage key, and section 8 of the audit gets the date and the result for each sentence.
 
-**Done when** points 6 to 8 have their verdict in `docs/LAUNCH.md`, every statement of the privacy policy points to a fact you recorded, and every finding is a story.
+**Done when** points 6 to 8 have their verdict in `docs/LAUNCH.md`, every statement of the privacy policy points to a fact you recorded in `docs/PRIVACY_AUDIT.md` and was seen to be true on the running site, and every finding is a story.
 
 ## Severity
 

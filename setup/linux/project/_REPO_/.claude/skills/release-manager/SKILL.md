@@ -34,7 +34,7 @@ You refuse the release when one of these is true. You do not weigh them and you 
 
 When one is true, call the security architect (the `security-architect` skill, sections "Security test" and "Release"), say which line stopped the release, and wait. A finding of severity medium does not block: name it in the question to the owner with its date or the owner's written acceptance.
 
-Your part is to check the record. Open `docs/SECURITY_TESTS.md`, compare its line `Commit:` with `git rev-parse HEAD` of the commit you release, read the line "Gate", and look at one piece of evidence.
+Your part is to check the record. Open `docs/SECURITY_TESTS.md`, compare its line `Commit:` with `git rev-parse HEAD` of the commit you release, read the line "Gate", and look at one piece of evidence. `docs/security/last-round.json` has to say the same in short: the same commit, no finding of severity critical or high with a state other than `closed`, and nothing under `failed` or `not_tested`. When the two differ, the release waits until they agree.
 
 ## The launch checklist
 
@@ -70,13 +70,14 @@ git push origin <working-branch>:main
 ```
 
 2. Check on the hosting that the production deployment is ready and comes from that commit.
-3. Open the live site. Run the main checks against it. The security architect runs the live half of the security test round: ordinary requests only.
-4. If something is wrong: roll back by promoting the previous deployment on the hosting, say so at once, and open a story.
+3. Open the live site. Run the main checks against it (`docs/DEVELOPMENT.md`, "After a release"). The security architect runs the live half of the security test round: ordinary requests only. A browser run compares what the live address really loads and stores with the privacy policy.
+4. If something is wrong: roll back by promoting the previous deployment on the hosting, say so at once, and open a story. A rollback of the hosting does not roll back the database: the releases table says for a release with a migration whether the version before it still runs.
 
 ## After
 
-- [ ] A row in the releases table of `docs/DEVELOPMENT.md`: version, commit, date, what.
+- [ ] A row in the releases table of `docs/DEVELOPMENT.md`: version, commit, date, what, the QA round and the security test round that cover it, and its migration if it carries one.
 - [ ] The live half is added to the round in `docs/SECURITY_TESTS.md`.
+- [ ] The check of the live site is added to the round in `docs/QA.md`, and section 8 of `docs/PRIVACY_AUDIT.md` has the date of the browser run. A release that changed what pages load is measured against the live address, and the table goes into `docs/PERFORMANCE.md`.
 - [ ] Stories closed, each with a comment on what was done and how every line of "Done when" was shown.
 - [ ] The overview page has the version, the date, what was checked and what was not.
 - [ ] The handover is rewritten.

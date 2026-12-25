@@ -8,7 +8,7 @@ Project specifics first, the working rules after. Replace every `<...>` placehol
 
 1. `docs/HANDOVER.md`: where the project stands, what is next, what waits for the owner. Read it at the start of every session.
 2. `docs/DEVELOPMENT.md`: setup, commands, branches and releases, identifiers of the hosting, database and tracker projects. Read it before the first change.
-3. `docs/spec/spec.md` says what the product must do, `docs/spec/design.md` how it is built, `docs/QA.md` what a release has to pass, `docs/SECURITY.md` which security controls it has, `docs/SECURITY_TESTS.md` how it was attacked before it went live, `docs/LAUNCH.md` what was settled before the product went public, `docs/PROCESS.md` how the work is done.
+3. `docs/spec/spec.md` says what the product must do, `docs/spec/design.md` how it is built, `docs/QA.md` what a release has to pass, `docs/PERFORMANCE.md` how its speed is measured and which budgets a release keeps, `docs/SECURITY.md` which security controls it has, `docs/SECURITY_TESTS.md` how a security test round is done and what each found, `docs/PRIVACY_AUDIT.md` what the product stores and sends, `docs/LAUNCH.md` what was settled before the product went public, `docs/PROCESS.md` how the work is done and what each document is for.
 
 ### Overview
 
@@ -62,7 +62,7 @@ Run all of them before every commit that is pushed. For anything visible, look a
 | Path | What |
 | --- | --- |
 | `src` | <The code, with tests beside it.> |
-| `docs` | Handover, process, development notes, QA plan and record, security specification, security test record, launch checklist; `docs/spec` holds specification, design, build plan, diagrams and wireframe. |
+| `docs` | Handover, process, development notes, QA plan and record, speed, security specification, security test plan and record, privacy audit, launch checklist; `docs/spec` holds specification, design, build plan, diagrams and wireframe; `docs/security` holds the list of entry points and the result and reports of each security test round. |
 | `scripts` | <Helpers that are run by hand; each folder with a README.> |
 | `.claude` | Settings, hooks and skills for Claude Code. |
 

@@ -21,7 +21,7 @@ Check each line and record what you saw, with the evidence:
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root, current, with the working agreement and the hooks table
 - [ ] The five hooks exist, are registered in `.claude/settings.json` and answer a piped sample event
 - [ ] The seven project skills are in `.claude/skills/` under their role names: `engineering-manager`, `project-manager`, `product-manager`, `qa-analyst`, `release-manager`, `technical-writer`, `security-architect`
-- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/SECURITY.md`, `docs/SECURITY_TESTS.md`, `docs/LAUNCH.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`
+- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/PERFORMANCE.md`, `docs/SECURITY.md`, `docs/SECURITY_TESTS.md`, `docs/PRIVACY_AUDIT.md`, `docs/LAUNCH.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`, and the two records `docs/security/entry-points.json` and `docs/security/last-round.json`
 - [ ] A new session could continue from `docs/HANDOVER.md` alone
 - [ ] Every open piece of work is a story with a "Done when" list
 - [ ] An overview page names the live version and what was and was not checked

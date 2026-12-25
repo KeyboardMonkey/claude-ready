@@ -33,7 +33,7 @@ The eleven points settle what the product says and asks of people. Whether the p
 
 ## The facts come first
 
-Points 1, 4, 5, 6, 7 and 8 cannot be answered from memory. They are answered from an audit, which the security architect writes into the project (a file such as `docs/PRIVACY_AUDIT.md`, or a section of `docs/LAUNCH.md` for a small product). The audit reads the code and the settings and lists:
+Points 1, 4, 5, 6, 7 and 8 cannot be answered from memory. They are answered from an audit, which the security architect writes into the project as `docs/PRIVACY_AUDIT.md`; section 2 of `docs/LAUNCH.md` points to it. The template for that file is `templates/project/docs/PRIVACY_AUDIT.md` of this plugin. The audit reads the code and the settings, measures the running site, and lists:
 
 1. Every place data is stored in the browser: cookies, local storage, session storage, IndexedDB. For each: the key, what it holds, when it is written.
 2. Every request that leaves the browser, and to whom: the hosting, the database, a sign-in service, fonts, scripts, pictures, analytics, maps, video, payment.
@@ -42,7 +42,11 @@ Points 1, 4, 5, 6, 7 and 8 cannot be answered from memory. They are answered fro
 5. Every form, what it sends, and what the page says next to it.
 6. Where each service runs (country or region) and who operates it.
 
+For each of these the audit also says why it is needed, how long it is kept, and which sentence of the privacy notice it has to match.
+
 A statement in a privacy notice that the audit does not support is removed or the audit is extended. The notice and the audit change in the same piece of work as the code.
+
+**A statement of the site about itself is checked against the running site.** A proxy or a host adds scripts, cookies and reports that no line of the project's code shows, and a setting that somebody wrote down is not a setting somebody saw. Before a statement is published, and after every release, a browser run on the live address lists every host, cookie and storage key, and the audit records the date and the result for each sentence.
 
 ## The eleven points
 

@@ -67,16 +67,42 @@ vibe-ready/
   templates/
     global/AGENTS.md            the user-level rules
     project/                    what a new repository gets: AGENTS.md, CLAUDE.md, .claude/, docs/
+      docs/                     the document templates, listed below
 ```
 
 The project hooks are Node scripts registered in exec form, so the same files run on Windows, macOS, Linux and in cloud sessions.
+
+## The document templates
+
+Every document a project needs comes as a template that is ready to use, in `templates/project/docs/`. Each holds the method in full, and `<...>` marks what the project fills in. `/vibe-ready:build` copies all of them into the new repository in its step 5, to the same path under `docs/`. `/vibe-ready:cto` proposes each one that an existing project lacks. Without the plugin, the project installer of the claude-ready repository does the copying (`setup/<system>/project/install.sh <path to the repository>`).
+
+The steps are those of the sprint path: 1 Plan, 2 Specify, 3 Design, 4 Build plan, 5 Build, 6 Check, 7 Security test, 8 Release, 9 Hand over.
+
+| Template, and where it lands | What it is for | Written at which step | Kept by |
+| --- | --- | --- | --- |
+| `docs/HANDOVER.md` | Where the project stands, what is next, what waits for the owner. | 9: rewritten at the end of every session | Technical writer |
+| `docs/PROCESS.md` | How the work is done: principles, the documents, the nine steps, feedback, hooks. | At the start; changed when the way of working changes | Project manager |
+| `docs/spec/spec.md` | The specification: numbered requirements in groups, owner decisions marked with their date, constraints, security. | 2 | Project manager; security architect for section 6 |
+| `docs/spec/design.md` | The design: interface and speed rules, architecture, decisions, security, testing, known simplifications. | 3 | Project manager; security architect for section 6 |
+| `docs/spec/build-plan.md` | The milestones, the smallest releasable version first. | 4 | Project manager |
+| `docs/DEVELOPMENT.md` | Setup, commands, security checks, identifiers, branches, the releases table, rolling back. | 5 for commands and identifiers; 8 for the releases table | Whoever changes a command; release manager |
+| `docs/QA.md` | The QA plan with areas A to H, the rules that came out of findings, and the record of every round with what was checked and what was not. | 6 | QA analyst |
+| `docs/PERFORMANCE.md` | Speed: how loading time is measured (profiles, first and second visit, what is recorded), the budgets, before and after, root causes, what was done, what was not verified. | 6, when a change touches what pages load; 8 for the live measurement | QA analyst |
+| `docs/SECURITY.md` | The security specification: threat model, every baseline control with its status, the extended controls with the owner's decisions, accepted risks. | 2 and 3, before code is written | Security architect |
+| `docs/security/entry-points.json` | Every way into the server side, with its audience and the place of its check, for a test to read. | 3, and in the commit that adds an entry point | Security architect |
+| `docs/SECURITY_TESTS.md` | The dedicated security test round, ready to run: rules of engagement, the roles, the phases, a test plan with an id per test, severity, the form of a finding, the gate, and the block to copy for a round. | 7 | Security architect leads; the confirmer writes the record |
+| `docs/security/last-round.json` | What the last security test round ended with, in a form a program can read. | 7, at the end of the round | The confirmer |
+| `docs/PRIVACY_AUDIT.md` | Every place the product stores or sends something: where, what, why, how long, and the sentence of the privacy notice it has to match. | In the commit that stores or sends something new; 8 for the check against the running site | Security architect |
+| `docs/LAUNCH.md` | The launch checklist: eleven points, each with its verdict. | 8, before the first public release | Release manager |
+
+Inside a project the same list is `docs/PROCESS.md`, section 2, because a project's own skills cannot read this page.
 
 ## Security
 
 Security is specified, built and tested, in that order.
 
 - `references/security-baseline.md` is the catalogue: baseline controls that cost work and nothing else, extended controls that are decided with the owner, the ten failures typical of applications built with an assistant, and the origin lock for an application behind a proxy. It is written for any stack, with notes and sources for the default one.
-- Every project gets `docs/SECURITY.md`, the security specification the security architect writes before code is written, and `docs/SECURITY_TESTS.md`, the record of the security test rounds.
+- Every project gets `docs/SECURITY.md`, the security specification the security architect writes before code is written, and `docs/SECURITY_TESTS.md`, which holds the method of the security test round in a form that is ready to run, with a test plan and the record of every round. Two files under `docs/security/` hold the list of entry points and the result of the last round for a program to read.
 - `references/security-testing.md` is the procedure of the dedicated round before go-live: rules of engagement, testers who did not write the code, a confirmer who tries to refute each finding before it is fixed, severity, tools, and what agents cannot conclude.
 - The release manager refuses a release with an open finding of severity critical or high, without a round, or with a record for another commit. The push guard says so in its question to the owner.
 
@@ -84,6 +110,7 @@ Security is specified, built and tested, in that order.
 
 | Version | What changed |
 | --- | --- |
+| 2.2.0 | The document templates are complete and easy to find: a table of all of them in both READMEs, the playbook and the guide. Four new files in every project: `docs/PERFORMANCE.md`, `docs/PRIVACY_AUDIT.md`, `docs/security/entry-points.json` and `docs/security/last-round.json`. `docs/SECURITY_TESTS.md` now carries the whole method of a round: a retester among the roles, a test plan with an id per test, the form of a finding, "not tested" as a result of its own, and what the rounds have taught. The other templates gained what a first project had to invent: requirements in groups with the owner's decisions marked, speed rules, security checks, rolling back and the releases table with its rounds, and "what was not run, and why" in every QA round. |
 | 2.1.0 | The security baseline and the dedicated security test round. The path of a sprint has nine steps, with "Security test" between QA and the release. Two more documents in every project, `docs/SECURITY.md` and `docs/SECURITY_TESTS.md`. Severity has four levels. The push guard names a missing round. An interface rule: a block that is a link reacts as a whole. |
 | 2.0.0 | The plugin is called `vibe-ready`, and its skills are named after roles. |
 

@@ -341,7 +341,7 @@ Write the answers into docs/spec/spec.md (what and why), docs/spec/design.md (ex
 <tr><td><code>docs/spec/design.md</code></td><td>The experience, the architecture, the choices and their reasons, the guardrails.</td></tr>
 <tr><td><code>docs/spec/build-plan.md</code></td><td>The milestones, the smallest releasable version first.</td></tr>
 </tbody></table></div>
-<p>The specification has eight parts. Part 6, "Security", is filled by the security architect. Requirements are numbered and never renumbered. An owner decision is marked as one, with its date.</p>
+<p>The specification has eight parts. Part 6, "Security", is filled by the security architect. Requirements are numbered and never renumbered: a number is never reused, and a requirement that is dropped keeps its row. They stand in groups, one per function, among them a group for what the product says about itself and one for the speed budgets. An owner decision is marked as one, with its date.</p>
 <div class="cb" data-l="docs/spec/spec.md"><pre># &lt;Project&gt;: specification
 
 ## 1. Purpose
@@ -353,12 +353,22 @@ Write the answers into docs/spec/spec.md (what and why), docs/spec/design.md (ex
 | &lt;User&gt; | &lt;Job&gt; | &lt;Phone, computer&gt; |
 
 ## 3. Requirements
+One number per requirement, for good. A group per function. The owner's part is marked.
+
+### &lt;The core function&gt;
 | # | Requirement | Since | Status |
 | --- | --- | --- | --- |
-| 1 | &lt;The product ... A sentence that can be checked.&gt; | &lt;version&gt; | &lt;built, planned&gt; |
+| 1 | &lt;The product ... A sentence that can be checked.&gt; | &lt;version&gt; | &lt;built, planned, dropped in &lt;version&gt;: reason&gt; |
+| 2 | &lt;... *Owner decision* of &lt;date&gt;: &lt;the choice, and between which options&gt;.&gt; | &lt;version&gt; | |
+
+### What the product says about itself
+### Speed
 
 ## 4. Out of scope
 - &lt;What it will not do, and why.&gt;
+
+### Constraints
+- Hosting, data and region, address, money, and what it never does. Each an owner decision with its date.
 
 ## 5. Data
 | Data | Whose | Where it is stored | Who can read it |
@@ -467,8 +477,8 @@ Labels:  app-&lt;name&gt;, area-app | area-setup | area-deploy, agent-ready | ne
 <tr><td>3. Design</td><td>Say how it will be built and what it touches, before building. For anything a user sees, show a wireframe or a prototype first and wait for the owner's feedback.</td><td>Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. Each control names where it is built.</td><td><code>docs/spec/design.md</code>, <code>docs/SECURITY.md</code></td></tr>
 <tr><td>4. Build plan</td><td>Steps that can each be checked, and how each is checked.</td><td>A test for each control, each policy and each entry point is in the plan.</td><td>The story, <code>docs/spec/build-plan.md</code></td></tr>
 <tr><td>5. Build</td><td>Small commits on the working branch, each passing the checks. Tests are written with the change.</td><td>Input validated at the boundary, parameterised queries, no secret in client code, dependency audit. A change with the label <code>security</code> is read as a full diff by a reader with fresh context.</td><td>Git</td></tr>
-<tr><td>6. Check</td><td>The QA analyst runs the QA plan, in full for a release. Findings are fixed or become stories.</td><td>The automated security set, area H.</td><td><code>docs/QA.md</code></td></tr>
-<tr><td>7. Security test</td><td>The security architect leads the dedicated security test round on the commit that passed QA. The testers did not write the code, a confirmer tries to refute each finding before it is fixed, and someone else fixes.</td><td>A full round before the first go-live and when the change touches sign-in, data, admin functions, a new entry point, headers, the proxy or a new outside service. A short round otherwise.</td><td><code>docs/SECURITY_TESTS.md</code></td></tr>
+<tr><td>6. Check</td><td>The QA analyst runs the QA plan, in full for a release. Findings are fixed or become stories.</td><td>The automated security set, area H.</td><td><code>docs/QA.md</code>; <code>docs/PERFORMANCE.md</code> when the change touches what pages load</td></tr>
+<tr><td>7. Security test</td><td>The security architect leads the dedicated security test round on the commit that passed QA. The testers did not write the code, a confirmer tries to refute each finding before it is fixed, and someone else fixes.</td><td>A full round before the first go-live and when the change touches sign-in, data, admin functions, a new entry point, headers, the proxy or a new outside service. A short round otherwise.</td><td><code>docs/SECURITY_TESTS.md</code>, <code>docs/security/last-round.json</code></td></tr>
 <tr><td>8. Release</td><td>The release manager, with the owner's agreement: bring <code>main</code> forward, check the deployment, check the live site.</td><td>The gate: a round recorded for the commit that is released, no open finding of severity critical or high, no control without a result.</td><td><code>docs/DEVELOPMENT.md</code>, releases table</td></tr>
 <tr><td>9. Hand over</td><td>The technical writer: handover, stories, overview page.</td><td>Findings and what was not tested are in the handover.</td><td><code>docs/HANDOVER.md</code>, Jira, Confluence</td></tr>
 </tbody></table></div>
@@ -724,8 +734,14 @@ Show me each one and wait for my feedback. Change the wireframe until I say it i
 │   │   └── wireframe/      the clickable wireframe, later the prototype
 │   ├── DEVELOPMENT.md      setup, commands, branches and releases, hosting identifiers, releases table
 │   ├── QA.md               what a release has to pass; the record of every round
+│   ├── PERFORMANCE.md      how loading time is measured, the budgets, before and after, root causes
 │   ├── SECURITY.md         the security specification: threat model, controls with their status, the owner's decisions
-│   ├── SECURITY_TESTS.md   the dedicated security test round: rules of engagement and the record of every round
+│   ├── SECURITY_TESTS.md   the dedicated security test round: rules, roles, test plan, gate and the record of every round
+│   ├── security/
+│   │   ├── entry-points.json   every way into the server side, with its audience and its check
+│   │   ├── last-round.json     the result of the last security test round, for a program to read
+│   │   └── round-&lt;n&gt;/          the reports of a round as they were handed in
+│   ├── PRIVACY_AUDIT.md    every place the product stores or sends something, and the statement each has to match
 │   ├── LAUNCH.md           the launch checklist: eleven points, each with its verdict
 │   └── &lt;content records&gt;   for apps with content: its sources, its reviews, its bank
 ├── scripts/                helpers that are run by hand; each folder with a README
@@ -974,6 +990,8 @@ My feedback: &lt;your words, the address, the device, the screenshot&gt;</pre></
 <tr><th>F. Keyboard</th><td>Can it be used without a mouse, and is the focus visible?</td><td>Part of the flows.</td></tr>
 <tr><th>G. Build</th><td>Lint, types, production build.</td><td>The check commands.</td></tr>
 <tr><th>H. Security</th><td>Can a stranger, or a signed-in user, read or change what is not theirs? Does a secret leave the server?</td><td>The automated security set of the security architect: database advisor, a test per policy, refused requests, headers, secret scan, dependency audit.</td></tr>
+<tr><th>Speed, when a change touches what pages load</th><td>Does a page load more than its budget? Is the new build slower than the one that is live?</td><td>Bytes and counts against the budgets. Times only as a pair of two builds measured alternately in the same minutes. <code>docs/PERFORMANCE.md</code>.</td></tr>
+<tr><th>Statements, after every release</th><td>Is what the product says about itself what a browser meets on the live address?</td><td>A browser run that lists every host, cookie and storage key and compares them with the privacy notice. <code>docs/PRIVACY_AUDIT.md</code>, section 8.</td></tr>
 </tbody></table></div>
 <h3>Limits and timing</h3>
 <ul>
@@ -985,6 +1003,8 @@ My feedback: &lt;your words, the address, the device, the screenshot&gt;</pre></
   <li>Area H also runs after every change to sign-in, access rules or secrets.</li>
   <li>The dedicated security test round runs after the QA round, before every release.</li>
   <li>A fresh content read happens whenever the logic or a text template changes.</li>
+  <li>Speed is measured when a change touches what pages load: an import of the shared layout or header, a new page, a new dependency, anything a page computes on the server.</li>
+  <li>After every release the main checks, the statements and the speed measurement run against the live address.</li>
 </ul>
 <p>Areas C to F need a browser. The method uses Playwright with Chromium. Cloud sessions have both preinstalled. On a computer they are installed in the project as a development dependency.</p>
 <h3>A round</h3>
@@ -1015,15 +1035,16 @@ My feedback: &lt;your words, the address, the device, the screenshot&gt;</pre></
 <div class="tw"><table>
 <thead><tr><th>Round</th><th>When</th><th>What it holds</th></tr></thead>
 <tbody>
-<tr><td>Full</td><td>Before the first go-live. Before every release that touches sign-in, data, admin functions, a new server entry point, headers, the proxy or a new outside service. Once a year. After an incident.</td><td>Every control that applies gets a result: pass, fail, not applicable or not tested. Two testers, a confirmer, a retest.</td></tr>
+<tr><td>Full</td><td>Before the first go-live. Before every release that touches sign-in, data, admin functions, a new server entry point, headers, the proxy or a new outside service. Once a year. After an incident.</td><td>Every test of the plan and every control that applies gets a result: pass, fail, not applicable or not tested. "Not tested" is a result of its own, written down with its reason, and it counts as open. Two testers, a confirmer, a fixer, a retest.</td></tr>
 <tr><td>Short</td><td>Every other release.</td><td>A reader with fresh context reads the diff since the last round and confirms that it touches none of the triggers. The automated set passes on the final commit. The live half runs after the release.</td></tr>
 </tbody></table></div>
 <ul>
   <li><strong>Read the provider's rules first.</strong> A hosting plan may forbid tests against the live site. Attack tests then run against a local production build and a local or separate test database. The live address gets verification only: ordinary requests at the rate of a person.</li>
   <li><strong>The owner agrees in writing</strong> to the rules of engagement, the window and the commit that is tested.</li>
-  <li><strong>The roles are separate.</strong> The testers did not write the code and do not get the builder's reasoning or the expected result. A confirmer tries to refute each suspicion before anything is fixed. What the confirmer cannot reproduce is no finding. Someone else fixes, each fix with a test that failed before it. The confirmer retests.</li>
+  <li><strong>The roles are separate.</strong> The testers did not write the code and do not get the builder's reasoning or the expected result. A confirmer tries to refute each suspicion before anything is fixed. What the confirmer cannot reproduce is no finding. Someone else fixes, each fix with a test that failed before it. The confirmer retests, or better a further agent with fresh context, who also reads the fixes for new flaws. A fixer never closes a finding.</li>
   <li><strong>A refusal needs a control.</strong> For every "access refused" a matching test shows that the rightful caller does get through. An empty answer from a broken query looks the same as good security.</li>
   <li><strong>The record names its limits.</strong> The commit that was tested, what was not covered, and which model or person held each role. The agents come from one vendor and may be the same model, so this is a separation of roles.</li>
+  <li><strong>The template is ready to run.</strong> <code>docs/SECURITY_TESTS.md</code> comes with the rules of engagement, the roles, the phases, a test plan with an id per test, the form of a finding, the gate and the block to copy for a round. A project fills in the places marked "Fill in". The confirmer also writes the result into <code>docs/security/last-round.json</code>, in a form a program can read.</li>
 </ul>
 <div class="tw"><table>
 <thead><tr><th>Severity</th><th>Meaning</th><th>Before a release</th></tr></thead>
@@ -1067,14 +1088,14 @@ Number your findings.
 <p>Every plan has this table: what is not covered, why, who can check it, and the story that tracks it.</p>
 <div class="cb" data-l="docs/QA.md, section 3"><pre>| Not covered | Why | Who can check it | Story |
 | --- | --- | --- | --- |
-| Speed and heat on a real device | A headless browser with software rendering says nothing about speed. | The owner, on a phone and a computer | &lt;Key&gt; |
+| Speed and heat on a real device | A headless browser with software rendering says nothing about speed. docs/PERFORMANCE.md, section 7. | The owner, on a phone and a computer | &lt;Key&gt; |
 | Other browsers | &lt;Which are not run&gt; | &lt;Who&gt; | &lt;Key&gt; |
 | Screen reader output | Needs a person with the tool | &lt;Who&gt; | &lt;Key&gt; |
+| Anything behind the owner's mailbox or phone: a real sign-in, a mail that arrives, a second factor | A session has neither | The owner | &lt;Key&gt; |
 | Professional sign-off of content | Needs a qualified person | &lt;Who&gt; | &lt;Key&gt; |
 | A test by a security professional | The security test round is run by agents, who report what they covered and miss part of what a person finds | A security professional, when docs/SECURITY.md says it is proportionate | &lt;Key&gt; |</pre></div>
-<p>Anything that needs the owner's mailbox belongs in the same table.</p>
 <h3>The record of a round</h3>
-<p>Each round is added to <code>docs/QA.md</code>: date, version, the commit, one line per area A to H with its numbers, the findings with what was done about each, what was not tested, and the check of the live site.</p>
+<p>Each round is added to <code>docs/QA.md</code>: date, version, the commit, one line per area A to H with its numbers, what was looked at, the findings with what was done about each, what was not run and why, what a session cannot check, and the check of the live site. A round for a small change may run less than the whole plan when it names the areas it left out and why the change cannot touch them.</p>
 <div class="cb" data-l="docs/QA.md, section 4"><pre>### Round &lt;n&gt;, &lt;date&gt;, version &lt;x&gt;, commit &lt;hash&gt;
 
 | Area | Result |
@@ -1087,12 +1108,27 @@ Number your findings.
 | F. Keyboard | &lt;result&gt; |
 | G. Build | &lt;result&gt; |
 | H. Security | &lt;advisor result, n of n policy tests, n of n entry points refused, headers, secret scan, dependency audit; findings by severity&gt; |
+| Speed | &lt;budgets kept or broken, the pair in docs/PERFORMANCE.md; or "not run: the change touches nothing a page loads"&gt; |
+| Looked at | &lt;Which screens, in which widths, by day and by night&gt; |
 | Security test round | &lt;round n in docs/SECURITY_TESTS.md, full or short, its gate&gt; |
-| Live site after release | &lt;what was run, result&gt; |
+| Live site after release | &lt;what was run, result; the statements against the privacy notice&gt; |
 
 Findings: &lt;numbered, each with what was done: fixed in commit, or story key and reason; security findings with their severity&gt;.
 
-Not tested in this round: &lt;what, and why&gt;.</pre></div>
+Not run in this round, and why: &lt;the areas or scripts, and why the change cannot touch them&gt;.
+
+Cannot be checked by a session, and who can: &lt;what, who, story&gt;.
+
+Found on the way: &lt;a check that was wrong, a second defect, a thing seen and not changed&gt;.</pre></div>
+<h3>Speed</h3>
+<p>Loading time is measured, never felt. <code>docs/PERFORMANCE.md</code> holds the method, the budgets and every measurement.</p>
+<ul>
+  <li><strong>Two profiles, two visits.</strong> A slowed phone and a computer. A first visit with an empty cache and a second visit. Per page: the first byte, the first and the largest paint, the time the page blocks, the time until every control answers, the processor time of the main thread, requests and bytes by kind, and what is not the site's own. The median of several runs.</li>
+  <li><strong>Budgets are bytes and counts.</strong> They do not depend on the machine, so a program can check them. They are requirements of the specification.</li>
+  <li><strong>A time is only compared within a pair.</strong> The old build runs on one port and the new one on another, and they are measured alternately in the same minutes. On a shared machine a time on the clock can differ by half from one minute to the next.</li>
+  <li><strong>The document says what the numbers cannot say:</strong> a machine far from the users, an older protocol on a local server, the browser's throttling, software rendering, no network in front of a local build.</li>
+  <li><strong>A cause is something that was counted.</strong> Each root cause is written down with the number that showed it, what was done, what that cost, what was examined and found fine, and what only the owner can change.</li>
+</ul>
 <h3>Tests in daily work</h3>
 <ul>
   <li>Tests are written with the change.</li>
@@ -1163,12 +1199,14 @@ supabase link --project-ref &lt;id&gt;</pre></div>
 </ul>
 <div class="cb" data-l="docs/DEVELOPMENT.md, where it is hosted"><pre>| What | Where | Identifier |
 | --- | --- | --- |
+| Live site | &lt;address&gt; | &lt;alternative addresses under which the hosting serves it&gt; |
 | Repository | &lt;Git host&gt; | &lt;owner/name&gt; |
 | Hosting | &lt;Provider&gt; | &lt;project id, team id&gt; |
 | Database | &lt;Provider, region&gt; | &lt;project reference&gt; |
-| Domain | &lt;DNS provider&gt; | &lt;address, record type and target&gt; |
+| Domain | &lt;DNS provider&gt; | &lt;address, record type and target; proxied or not, as seen on &lt;date&gt;&gt; |
 | Tracker | &lt;Tool&gt; | &lt;project key, epic&gt; |
 | Overview page | &lt;Tool&gt; | &lt;page title, id&gt; |</pre></div>
+<p>A row is written from what was seen, with the date, never from what was intended. A setting nobody looked at says "not read". The same file lists the settings of the hosting project by name, the security checks with what each proves, and the commands that run against the live address after a release.</p>
 <h3>A release, step by step</h3>
 <p>A release is a fast-forward of <code>main</code> to a commit that passed the checks, the QA plan and the security test round, with the owner's agreement. Everything before the push is prepared without asking.</p>
 <h4>Before</h4>
@@ -1186,24 +1224,26 @@ supabase link --project-ref &lt;id&gt;</pre></div>
 <ol>
   <li>Fast-forward the production branch to the checked commit.</li>
   <li>Check on the hosting that the production deployment is ready and comes from that commit.</li>
-  <li>Open the live site. Run the main checks against it, and the live half of the security test round: ordinary requests only.</li>
+  <li>Open the live site. Run the main checks against it, and the live half of the security test round: ordinary requests only. A browser run compares what the live address loads and stores with the privacy notice.</li>
   <li>If something is wrong, roll back, say so at once, and open a story.</li>
 </ol>
 <div class="cb" data-l="Terminal"><pre>git push origin &lt;working-branch&gt;:main</pre></div>
 <h4>After</h4>
 <ul>
-  <li>A row in the releases table of <code>docs/DEVELOPMENT.md</code>: version, commit, date, what.</li>
+  <li>A row in the releases table of <code>docs/DEVELOPMENT.md</code>: version, commit, date, what, the QA round and the security test round that cover it, and its migration if it carries one.</li>
   <li>The live half is added to the round in <code>docs/SECURITY_TESTS.md</code>.</li>
+  <li>The check of the live site is added to the round in <code>docs/QA.md</code>, and section 8 of <code>docs/PRIVACY_AUDIT.md</code> has the date of the browser run. A release that changed what pages load is measured against the live address, and the table goes into <code>docs/PERFORMANCE.md</code>.</li>
   <li>Stories closed, each with a comment on what was done and how every line of "Done when" was shown.</li>
   <li>The overview page has the version, the date, what was checked and what was not.</li>
   <li>The handover is rewritten.</li>
   <li>The session asks the owner whether the working branch may be removed and whether to set a release tag. On a yes it does both. A session that cannot delete a branch or push a tag writes the exact clicks into the handover for the owner.</li>
 </ul>
-<div class="cb" data-l="docs/DEVELOPMENT.md, releases table"><pre>| Version | Commit | Date | What |
-| --- | --- | --- | --- |
-| &lt;1.0&gt; | &lt;hash&gt; | &lt;date&gt; | &lt;first release&gt; |</pre></div>
+<div class="cb" data-l="docs/DEVELOPMENT.md, releases table"><pre>| Version | Commit | Date | What | QA round, security test round | Migration |
+| --- | --- | --- | --- | --- | --- |
+| &lt;1.0&gt; | &lt;hash&gt; | &lt;date&gt; | &lt;first release&gt; | &lt;round 1, round 1 (full)&gt; | &lt;none, or its name and whether the version before runs with it&gt; |</pre></div>
 <h3>Rolling back</h3>
-<p>Rolling back is promoting an earlier deployment on the hosting. The releases table says which commit is which version.</p>
+<p>Rolling back is promoting an earlier deployment on the hosting. The releases table says which commit is which version. A rollback of the hosting does not roll back the database: for a release with a migration the table says whether the version before it still runs.</p>
+<p>A change that can lock every user out, such as an access rule at the edge, a redirect or a policy header, is released in two steps: first it only observes and reports, then it enforces.</p>
 <h3>The standing approval file</h3>
 <p>The push guard asks the owner before every push to production. For an unattended night the owner can give an approval that expires. It is written into one file:</p>
 <div class="cb" data-l=".claude/release-approval.json"><pre>{"until": "2030-01-31T12:00:00+01:00", "by": "owner", "note": "why"}</pre></div>
@@ -1238,7 +1278,7 @@ supabase link --project-ref &lt;id&gt;</pre></div>
 <tr><td>10</td><td>No hidden fees</td><td>Nothing is sold. The product then says that it is free.</td></tr>
 <tr><td>11</td><td>Say what the product costs and what it tracks, in one line, where people see it</td><td>It always applies to a public product.</td></tr>
 </tbody></table></div>
-<p>The intake asks who is responsible for the product, how people reach them and whether anything is sold. The security architect answers points 6 to 8 from the code and the project settings and writes the facts down with file references; the privacy policy says nothing those facts do not support. The product manager writes the one line of point 11. The release manager holds the gate: no verdict is missing before the first public release. The checklist is run again after a change to what is stored, to who receives data, to the sign-in, to a price or to tracking. The full text is <code>references/launch-checklist.md</code> of the plugin. It is not legal advice.</p>
+<p>The intake asks who is responsible for the product, how people reach them and whether anything is sold. The security architect answers points 6 to 8 from the code and the project settings and writes the facts into <code>docs/PRIVACY_AUDIT.md</code>, with file references: every place where the product stores or sends something, with where, what, why and for how long, and the sentence of the privacy policy it has to match. The privacy policy says nothing those facts do not support. A statement of the site about itself is checked against the running site, before it is published and after every release: a proxy or a host adds scripts and cookies of its own, and a note in a document is not evidence. The product manager writes the one line of point 11. The release manager holds the gate: no verdict is missing before the first public release. The checklist is run again after a change to what is stored, to who receives data, to the sign-in, to a price or to tracking. The full text is <code>references/launch-checklist.md</code> of the plugin. It is not legal advice.</p>
 </section>
 
 <!-- ===================================================================== 10 -->
@@ -1289,7 +1329,7 @@ Do not delete anything. Give me the list and wait for my yes on each branch. If 
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered in <code>.claude/settings.json</code> and answer a piped sample event</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The seven project skills are in <code>.claude/skills/</code> under their role names: <code>engineering-manager</code>, <code>project-manager</code>, <code>product-manager</code>, <code>qa-analyst</code>, <code>release-manager</code>, <code>technical-writer</code>, <code>security-architect</code></span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/SECURITY.md</code>, <code>docs/SECURITY_TESTS.md</code>, <code>docs/LAUNCH.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/PERFORMANCE.md</code>, <code>docs/SECURITY.md</code>, <code>docs/SECURITY_TESTS.md</code>, <code>docs/PRIVACY_AUDIT.md</code>, <code>docs/LAUNCH.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code>, and the two records <code>docs/security/entry-points.json</code> and <code>docs/security/last-round.json</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with a "Done when" list</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>An overview page names the live version and what was and was not checked</span></label></li>
@@ -1329,12 +1369,17 @@ Do not delete anything. Give me the list and wait for my yes on each branch. If 
 <tr><td><code>docs/spec/build-plan.md</code></td><td>In which order is it built?</td><td>A milestone is reached or the plan changes.</td></tr>
 <tr><td><code>docs/DEVELOPMENT.md</code></td><td>How do I set it up, check it, release it? Where is everything hosted?</td><td>A command, a branch rule or an identifier changes.</td></tr>
 <tr><td><code>docs/QA.md</code></td><td>What does a release have to pass, and what did each round find?</td><td>The plan changes, and after every QA round.</td></tr>
+<tr><td><code>docs/PERFORMANCE.md</code></td><td>How is loading time measured, which budgets does a release keep, and what did each piece of speed work find?</td><td>At the first release, when a change touches what pages load, and after every release that was measured.</td></tr>
 <tr><td><code>docs/SECURITY.md</code></td><td>Which security controls does the product have, what did the owner decide, and how is each control proven?</td><td>At specification and design time, and when a control, a decision or a status changes.</td></tr>
-<tr><td><code>docs/SECURITY_TESTS.md</code></td><td>Under which rules is the product attacked before it goes live, and what did each security test round find?</td><td>The rules change, and after every security test round.</td></tr>
+<tr><td><code>docs/SECURITY_TESTS.md</code></td><td>How is a security test round done here, under which rules is the product attacked before it goes live, and what did each round find?</td><td>The rules or the test plan change, and after every security test round.</td></tr>
+<tr><td><code>docs/security/entry-points.json</code></td><td>Which ways lead into the server side, who may use each, and where is that checked?</td><td>In the commit that adds or removes an entry point.</td></tr>
+<tr><td><code>docs/security/last-round.json</code></td><td>What did the last security test round end with, in a form a program can read?</td><td>At the end of every security test round.</td></tr>
+<tr><td><code>docs/PRIVACY_AUDIT.md</code></td><td>Where does the product store or send something, why and for how long, and which sentence of the privacy notice has to match?</td><td>In the commit that makes the product store or send something new, before the first public release, and after every browser run on the live address.</td></tr>
 <tr><td><code>docs/LAUNCH.md</code></td><td>What had to be settled before the product went public, and what was decided for each of the eleven points?</td><td>Before the first public release, and when data, third parties, sign-in, price or tracking change.</td></tr>
 <tr><td><code>docs/PROCESS.md</code></td><td>How is the work done?</td><td>The way of working changes.</td></tr>
 </tbody></table></div>
 <p>Two more records live outside the repository: the stories in Jira and the overview page in Confluence. The overview page is for a reader who never opens the repository.</p>
+<p>Every document under <code>docs/</code> comes as a template that is ready to use: it holds the method, and <code>&lt;...&gt;</code> marks what the project fills in. The templates are in <code>plugins/vibe-ready/templates/project/docs/</code> of the claude-ready repository. <code>/vibe-ready:build</code> copies them into a new repository in its step 5. Without the plugin the project installer does the same: <code>setup/&lt;system&gt;/project/install.sh &lt;path to the repository&gt;</code>. The README of the repository lists each template with the step of the path at which it is written.</p>
 <h3>Short files and long files</h3>
 <ul>
   <li><code>AGENTS.md</code> and <code>CLAUDE.md</code> are short, because they are read into every session.</li>
@@ -1363,12 +1408,15 @@ Last updated: &lt;date&gt;, &lt;which session&gt;.
 | --- | --- |
 | Live site | &lt;address and version, or "not released yet"&gt; |
 | Branches | `main` is default and production. &lt;Working branches and what each is for.&gt; |
-| Checks | &lt;Which checks pass, with numbers. Which QA round was the last.&gt; |
+| Checks | &lt;Which checks pass, with numbers. Which QA round was the last. What was not checked.&gt; |
+| Database | &lt;Which migrations are on the live project, and which wait for a release. Or "no database".&gt; |
 | Open work | &lt;Tracker project and epic. What is done, what is in progress.&gt; |
+| Security | &lt;Date, kind and commit of the last security test round. Open findings with their severity, or "none open". What the round did not cover.&gt; |
+| Release approval | &lt;"The owner is asked before every release." Or: the standing approval, when it ends, and the releases that went out under it.&gt; |
 
 ## 2. What the last sessions did
 
-- &lt;One line per thing that changed, newest first. Name the story.&gt;
+- &lt;One line per thing that changed, newest first. Name the story, the version and the commit of a release.&gt;
 
 ## 3. Waiting for the owner
 
@@ -1396,7 +1444,9 @@ Stories that start with a specification or a decision: &lt;keys&gt;.
   <li><strong>Specification:</strong> requirements are numbered and never renumbered. An owner decision is marked as one, with its date.</li>
   <li><strong>Design:</strong> written before building and kept true afterwards.</li>
   <li><strong>Development notes:</strong> every identifier of hosting, database, domain and tracker is recorded here. Identifiers are names. Secrets never go into this file.</li>
-  <li><strong>QA:</strong> the round is added to the record with numbers, and with the table of what the checks cannot tell.</li>
+  <li><strong>QA:</strong> the round is added to the record with numbers, with what was not run and why, and with the table of what the checks cannot tell.</li>
+  <li><strong>Speed:</strong> <code>docs/PERFORMANCE.md</code> names the machine, the commits and the date of every measurement, and says what the numbers cannot say.</li>
+  <li><strong>Privacy audit:</strong> <code>docs/PRIVACY_AUDIT.md</code> changes in the same commit as anything the product starts to store or send. Each sentence the product says about itself has the date it was last seen to be true on the running site.</li>
   <li><strong>Security:</strong> <code>docs/SECURITY.md</code> gives every control its current status and every decision of the owner its date. <code>docs/SECURITY_TESTS.md</code> names the commit of every round. Neither holds a secret, personal data, or the steps that reproduce an open finding while the repository is public.</li>
   <li><strong>Language:</strong> full sentences, the thing named by its name, no filler. No em dashes.</li>
   <li><strong>Secrets:</strong> none in the repository, in a hook, in a story or on a page.</li>
@@ -1637,7 +1687,7 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <li><label><input type="checkbox" autocomplete="off"><span>Repository created; first commit on <code>main</code>; <code>main</code> pushed first</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root; the project section of <code>AGENTS.md</code> has its ten parts</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.claude/settings.json</code>: attribution off, allow list, five hooks registered; each hook tested by pipe</span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span><code>docs/</code> with HANDOVER, PROCESS, DEVELOPMENT, QA, SECURITY, SECURITY_TESTS, LAUNCH, and <code>docs/spec/</code> with spec, design, build plan</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span><code>docs/</code> with HANDOVER, PROCESS, DEVELOPMENT, QA, PERFORMANCE, SECURITY, SECURITY_TESTS, PRIVACY_AUDIT, LAUNCH, <code>docs/spec/</code> with spec, design, build plan, and <code>docs/security/</code> with the list of entry points and the result of the last round</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>.claude/skills/</code> with the seven roles: engineering-manager, project-manager, product-manager, security-architect, qa-analyst, release-manager, technical-writer</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The sections "Security" of <code>docs/spec/spec.md</code> and <code>docs/spec/design.md</code> are filled, and <code>docs/QA.md</code> has area H</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span><code>docs/SECURITY.md</code> marks every baseline control "applies" or "does not apply", and the owner decided on the extended controls</span></label></li>
@@ -1653,7 +1703,7 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <li><label><input type="checkbox" autocomplete="off"><span><code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root, current, with the working agreement and the hooks table</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The five hooks exist, are registered in <code>.claude/settings.json</code> and answer a piped sample event</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>The seven project skills are in <code>.claude/skills/</code> under their role names: <code>engineering-manager</code>, <code>project-manager</code>, <code>product-manager</code>, <code>qa-analyst</code>, <code>release-manager</code>, <code>technical-writer</code>, <code>security-architect</code></span></label></li>
-<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/SECURITY.md</code>, <code>docs/SECURITY_TESTS.md</code>, <code>docs/LAUNCH.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code></span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>The documents exist and describe the product as it is today: <code>docs/HANDOVER.md</code>, <code>docs/PROCESS.md</code>, <code>docs/DEVELOPMENT.md</code>, <code>docs/QA.md</code>, <code>docs/PERFORMANCE.md</code>, <code>docs/SECURITY.md</code>, <code>docs/SECURITY_TESTS.md</code>, <code>docs/PRIVACY_AUDIT.md</code>, <code>docs/LAUNCH.md</code>, <code>docs/spec/spec.md</code>, <code>docs/spec/design.md</code>, <code>docs/spec/build-plan.md</code>, and the two records <code>docs/security/entry-points.json</code> and <code>docs/security/last-round.json</code></span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>A new session could continue from <code>docs/HANDOVER.md</code> alone</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Every open piece of work is a story with a "Done when" list</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>An overview page names the live version and what was and was not checked</span></label></li>
@@ -1685,6 +1735,7 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <li><label><input type="checkbox" autocomplete="off"><span><code>main</code> brought forward</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Deployment ready and from the right commit</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Live site opened and checked; the live half of the security test round added to the record</span></label></li>
+<li><label><input type="checkbox" autocomplete="off"><span>What the live address loads and stores was compared with the privacy notice, and <code>docs/PRIVACY_AUDIT.md</code> has the date</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Row in the releases table</span></label></li>
 <li><label><input type="checkbox" autocomplete="off"><span>Stories closed, Confluence page updated, handover rewritten</span></label></li>
 </ul></div>
@@ -1710,6 +1761,9 @@ Shall I release? I will push to main only on a yes.</pre></div>
 <tr><td>After a new build, the server that was still running served the old files and answered errors for the new ones. A dozen browser checks failed and looked like bugs in the page.</td><td>Stop the server by its process, start it again, wait until it answers. When many checks fail at once, suspect the setup before the code.</td></tr>
 <tr><td>A learning section in a foreign language passed every automated check with wrong advice in eleven places and nine faulty sentences.</td><td>Content in a language is read in full by independent reviewers who check facts against sources and words against a dictionary. Each finding is verified before a change. Nothing is added from memory: every entry names the page it was taken from.</td></tr>
 <tr><td>The view switch that was added to a picture lay over a sign on a phone.</td><td>Whatever is laid over a picture gets a rule and a test for what may never be under it.</td></tr>
+<tr><td>A document said that a setting of a service was off. Nobody had looked, and it was on.</td><td>What the product says about itself is checked against the running site, before it is published and after every release. A note is not evidence.</td></tr>
+<tr><td>Every page carried the heaviest part of the product for several versions, because one shared file imported it. Nothing showed it until the bytes were counted.</td><td>What a page loads is counted, and a release keeps budgets in bytes and requests.</td></tr>
+<tr><td>Two builds measured one after the other on a busy machine differed by half, with no change between them.</td><td>A time is compared only within a pair of builds measured alternately in the same minutes.</td></tr>
 <tr><td>The owner went to sleep and wanted the work to go on.</td><td>Ask every open question before, as choices. Record a release approval as a dated file that ends by itself. Park a blocker in the handover and go on with what does not depend on it.</td></tr>
 </tbody></table></div>
 <h3>Two habits that mattered more than any tool</h3>

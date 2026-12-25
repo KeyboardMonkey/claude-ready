@@ -41,7 +41,7 @@ The files that hold the method, all under `plugins/vibe-ready/`:
 | `references/launch-checklist.md` | The eleven points to settle before the first public release, each with when it applies and when it does not. |
 | `references/security-baseline.md` | The security controls every product has to meet, each with its reason and the way to verify it; the extended controls that are decided with the owner; the ten failures typical of applications built with an assistant; the origin lock for an application behind a proxy. |
 | `references/security-testing.md` | The dedicated security test round before go-live: rules of engagement, separate roles, phases, tools, severity, the release gate. |
-| `templates/project/` | The files a new repository gets, in the folders where they belong. |
+| `templates/project/` | The files a new repository gets, in the folders where they belong. Under `templates/project/docs/` are the document templates: handover, process, specification, design, build plan, development notes, QA, speed, security specification, security tests, privacy audit and launch checklist, each with its method written out and `<...>` for what the project fills in. The README of this repository, section "The document templates", lists them with the step at which each is written. |
 
 ## Step 3: run the preflight
 
@@ -100,7 +100,7 @@ A chat assistant has no user-level files: fill the identity into the text of `se
 - A new project: follow `skills/build/SKILL.md` from its step 2. The identity you asked for in step 4 answers its questions 1 and 2.
 - An existing repository (it has commits, source files or the kit's own files): follow `skills/cto/SKILL.md`. Compare first, show the user the differences as a table (what exists, what is missing, what differs, what you propose), and change or overwrite a file only after the user agreed to that file.
 
-The project files go exactly where `setup/<system>/project/_REPO_/` shows them: `AGENTS.md` and `CLAUDE.md` at the root of the repository, settings, hooks and the seven skills under `.claude/`, documents under `docs/` and `docs/spec/`, among them the security specification `docs/SECURITY.md` and the record of the security test rounds `docs/SECURITY_TESTS.md`. The project installer copies them without overwriting anything. Run it with a dry run first. Linux:
+The project files go exactly where `setup/<system>/project/_REPO_/` shows them: `AGENTS.md` and `CLAUDE.md` at the root of the repository, settings, hooks and the seven skills under `.claude/`, documents under `docs/`, `docs/spec/` and `docs/security/`, among them the security specification `docs/SECURITY.md`, the method and the record of the security test rounds `docs/SECURITY_TESTS.md`, the speed measurements `docs/PERFORMANCE.md` and the privacy audit `docs/PRIVACY_AUDIT.md`. Every one of them is a template that is ready to use: do not write such a document from nothing. The project installer copies them without overwriting anything. Run it with a dry run first. Linux:
 
 ```bash
 setup/linux/project/install.sh --dry-run /path/to/repo

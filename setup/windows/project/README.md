@@ -22,19 +22,26 @@ project/
       skills/
         engineering-manager/ project-manager/ product-manager/ security-architect/
         qa-analyst/ release-manager/ technical-writer/              each with a SKILL.md
-    docs/
+    docs/                         the document templates: each holds its method, <...> marks what you fill in
       HANDOVER.md                 where the project stands, what is next, what waits for the owner
       PROCESS.md                  how the work is done
-      DEVELOPMENT.md              setup, commands, branches and releases, identifiers
+      DEVELOPMENT.md              setup, commands, security checks, identifiers, branches, releases, rolling back
       QA.md                       what a release has to pass, and the record of every round
+      PERFORMANCE.md              how loading time is measured, the budgets, before and after, root causes
       SECURITY.md                 the security specification: controls, their status, the owner's decisions
-      SECURITY_TESTS.md           the dedicated security test round: rules and the record of every round
+      SECURITY_TESTS.md           the dedicated security test round: rules, roles, test plan, gate, the record of every round
+      PRIVACY_AUDIT.md            every place the product stores or sends something, and the statement each has to match
       LAUNCH.md                   the launch checklist: eleven points, each with its verdict
+      security/
+        entry-points.json         every way into the server side, with its audience and its check
+        last-round.json           the result of the last security test round, for a program to read
       spec/
         spec.md                   what the product must do
         design.md                 how it is built and why
         build-plan.md             the milestones
 ```
+
+The README at the root of the claude-ready repository, section "The document templates", says for each of them what it is for and at which step of the work it is written.
 
 These are the files to commit in any repository you open in cloud sessions on claude.ai/code, because cloud sessions read only what is committed.
 

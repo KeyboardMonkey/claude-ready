@@ -146,8 +146,14 @@ Write the specification and the design for the smallest version worth releasing,
 │   │   └── wireframe/      the clickable wireframe, later the prototype
 │   ├── DEVELOPMENT.md      setup, commands, branches and releases, hosting identifiers, releases table
 │   ├── QA.md               what a release has to pass; the record of every round
+│   ├── PERFORMANCE.md      how loading time is measured, the budgets, before and after, root causes
 │   ├── SECURITY.md         the security specification: threat model, controls with their status, the owner's decisions
-│   ├── SECURITY_TESTS.md   the dedicated security test round: rules of engagement and the record of every round
+│   ├── SECURITY_TESTS.md   the dedicated security test round: rules, roles, test plan, gate and the record of every round
+│   ├── security/
+│   │   ├── entry-points.json   every way into the server side, with its audience and its check
+│   │   ├── last-round.json     the result of the last security test round, for a program to read
+│   │   └── round-<n>/          the reports of a round as they were handed in
+│   ├── PRIVACY_AUDIT.md    every place the product stores or sends something, and the statement each has to match
 │   ├── LAUNCH.md           the launch checklist: eleven points, each with its verdict
 │   └── <content records>   for apps with content: its sources, its reviews, its bank (section 10.4)
 ├── scripts/                helpers that are run by hand; each folder with a README
@@ -158,6 +164,27 @@ Write the specification and the design for the smallest version worth releasing,
 ```
 
 Not in the repository, on purpose: `.env.local`, personal Claude settings (`.claude/settings.local.json`), screenshots, conversation history, access to hosting, database and tracker (those are connectors of the owner's Claude account).
+
+### The documents, and when each is written
+
+Every file under `docs/` comes as a template that is ready to use: it holds the method, and `<...>` marks what the project fills in. They are in `templates/project/docs/` of the plugin. `build` copies them in its step 5, and the project installer of the repository (`setup/<system>/project/install.sh`) does the same without the plugin.
+
+| Document | What it is for | Written at which step | Kept by |
+|---|---|---|---|
+| `docs/HANDOVER.md` | Where the project stands, what is next, what waits for the owner. | 9, Hand over: rewritten at the end of every session. | Technical writer |
+| `docs/PROCESS.md` | How the work is done here: principles, the documents, the path, the hooks. | At the start; changed when the way of working changes. | Project manager |
+| `docs/spec/spec.md` | What the product must do: numbered requirements, owner decisions marked with their date. | 2, Specify. | Project manager, security architect for section 6 |
+| `docs/spec/design.md` | How it is built and why: interface and speed rules, architecture, decisions, testing. | 3, Design. | Project manager, security architect for section 6 |
+| `docs/spec/build-plan.md` | The milestones, the smallest releasable version first. | 4, Build plan. | Project manager |
+| `docs/DEVELOPMENT.md` | Setup, commands, security checks, identifiers, branches, the releases table, rolling back. | 5, Build, for commands and identifiers; 8, Release, for the releases table. | Whoever changes a command; release manager |
+| `docs/QA.md` | The QA plan, areas A to H, the rules that came out of findings, and the record of every round with what was not run. | 6, Check. | QA analyst |
+| `docs/PERFORMANCE.md` | How loading time is measured, the budgets a release keeps, before and after, root causes, what was not verified. | 6, Check, when a change touches what pages load; 8, Release, for the live measurement. | QA analyst |
+| `docs/SECURITY.md` | The security specification: threat model, every control with its status, the owner's decisions. | 2 and 3, before code is written; kept true with every change. | Security architect |
+| `docs/security/entry-points.json` | Every way into the server side, with its audience and the place of its check, for a test to read. | 3, Design, and in the commit that adds an entry point. | Security architect |
+| `docs/SECURITY_TESTS.md` | The dedicated security test round: rules of engagement, roles, a test plan with an id per test, the form of a finding, the gate, and the record of every round. | 7, Security test. | Security architect leads, the confirmer writes the record |
+| `docs/security/last-round.json` | What the last round ended with, in a form a program can read. | 7, Security test, at the end of the round. | The confirmer |
+| `docs/PRIVACY_AUDIT.md` | Every place the product stores or sends something: where, what, why, how long, and the sentence of the privacy notice it has to match. | In the commit that stores or sends something new; before the first public release; after every release for the check against the running site. | Security architect |
+| `docs/LAUNCH.md` | The launch checklist: eleven points, each with its verdict. | 8, Release, before the first public one. | Release manager |
 
 ### Where CLAUDE.md and AGENTS.md live
 
@@ -275,8 +302,8 @@ The project manager (`project-manager`) runs the sprint and calls the other role
 | 3. Design | Say how it will be built and what it touches, before building. A paragraph is enough for a small change; none is skipped. | Trust boundaries, secrets, row level security, least privilege, third parties, headers, rate limits. Each control names where it is built. | `docs/spec/design.md`, `docs/SECURITY.md` |
 | 4. Build plan | Steps that can each be checked, and how each is checked. | A test for each control, each policy and each entry point is in the plan. | The story, `docs/spec/build-plan.md` |
 | 5. Build | Small commits on the working branch. Tests are written with the change. | Input validated at the boundary, parameterised queries, no secret in client code, dependency audit. A change with the label `security` is read as a full diff by a reader with fresh context. | Git |
-| 6. Check | The QA analyst runs the QA plan, in full for a release. Findings are fixed or become stories. | The automated security set, area H. | `docs/QA.md` |
-| 7. Security test | The security architect leads the dedicated security test round on the commit that passed QA. The testers did not write the code, a confirmer tries to refute each finding before it is fixed, and someone else fixes. | A full round before the first go-live and when the change touches sign-in, data, admin functions, a new entry point, headers, the proxy or a new outside service. A short round otherwise. | `docs/SECURITY_TESTS.md` |
+| 6. Check | The QA analyst runs the QA plan, in full for a release. Findings are fixed or become stories. | The automated security set, area H. | `docs/QA.md`; `docs/PERFORMANCE.md` when the change touches what pages load |
+| 7. Security test | The security architect leads the dedicated security test round on the commit that passed QA. The testers did not write the code, a confirmer tries to refute each finding before it is fixed, and someone else fixes. | A full round before the first go-live and when the change touches sign-in, data, admin functions, a new entry point, headers, the proxy or a new outside service. A short round otherwise. | `docs/SECURITY_TESTS.md`, `docs/security/last-round.json` |
 | 8. Release | The release manager, with the owner's agreement: bring `main` forward, check the deployment, check the live site. | The gate: a round recorded for the commit that is released, no open finding of severity critical or high, no control without a result. | `docs/DEVELOPMENT.md`, releases table |
 | 9. Hand over | The technical writer: handover, stories, Confluence page. | Findings and what was not tested are in the handover. | `docs/HANDOVER.md`, Jira, Confluence |
 
@@ -323,6 +350,8 @@ Two habits that shaped the first project more than any tool:
 | F. Keyboard | Can it be used without a mouse, is the focus visible? | Part of the flows. |
 | G. Build | Lint, types, production build. | The check commands. |
 | H. Security | Can a stranger, or a signed-in user, read or change what is not theirs? Does a secret leave the server? | The automated security set of the security architect (13.1): database advisor, a test per policy, refused requests, headers, secret scan, dependency audit. |
+| Speed, when a change touches what pages load | Does a page load more than its budget? Is the new build slower than the one that is live? | Bytes and counts against the budgets. Times only as a pair of two builds measured alternately in the same minutes (10.6). |
+| Statements, after every release | Is what the product says about itself what a browser meets on the live address? | A browser run that lists every host, cookie and storage key and compares them with the privacy notice (13.2). |
 
 Limits: tap targets at least 24 by 24 CSS pixels, text contrast at least 4.5:1, or 3:1 for large text (WCAG 2.2, criteria 2.5.8 and 1.4.3). A block that is a link reacts as a whole (section 9): areas E and F check hover, keyboard focus and the pressed state on every card or row that is a link or a button.
 
@@ -342,6 +371,8 @@ Every plan has this table: what is not covered, why, who can check it, and the s
 4. What stays open gets a story and a line in the record with the reason.
 5. After the release, run the main checks again against the live site and record that too.
 
+Every record says what was not run and why, and what a session cannot check at all. A round for a small change may run less than the whole plan when it names the areas it left out and why the change cannot touch them.
+
 In the first project the first round found a wrong answer key in 9 of 234 generated questions that all automated tests had passed. Tests check what someone thought of; a read finds what nobody thought of.
 
 ### 10.4 A written record of generated content
@@ -357,13 +388,25 @@ Lessons that cost time:
 - Content that arrives after the frame is not there at "load". Wait for the element that proves it.
 - A restarted server needs a moment. Wait until it answers.
 - A headless browser with software rendering says nothing about speed.
+- A note in a document is not evidence. What the product says about itself is looked at on the live address.
+
+### 10.6 Speed
+
+Loading time is measured, never felt. `docs/PERFORMANCE.md` holds the method, the budgets and every measurement.
+
+- **Two profiles, two visits.** A slowed phone and a computer; a first visit with an empty cache and a second visit. Per page: the first byte, the first and the largest paint, the time the page blocks, the time until every control answers, the processor time of the main thread, requests and bytes by kind, and what is not the site's own. The median of several runs.
+- **Budgets are bytes and counts.** They do not depend on the machine, so a program can check them, and they are requirements of the specification.
+- **A time is only compared within a pair:** the old build on one port and the new one on another, measured alternately in the same minutes. On a shared machine a time on the clock can differ by half from one minute to the next.
+- **The document says what the numbers cannot say:** a machine far from the users, an older protocol on a local server, the browser's throttling, software rendering, no network in front of a local build.
+- **A cause is something that was counted.** Each root cause is written down with the number that showed it, what was done, what that cost, what was examined and found fine, and what only the owner can change.
 
 ## 11. Branches, releases, deployment
 
 - **`main` is the one long-lived branch**: default on GitHub, production on the hosting.
 - **Work happens on a working branch**, short-lived, one per piece of work. A cloud session is given one. The hosting builds a preview for every push to it.
-- **A release** is a fast-forward of `main` to a commit that passed the checks, the QA plan and the security test round, with the owner's agreement. Then: check that the deployment is ready and comes from that commit, open the live site, run the main checks against it, add a row to the releases table (version, commit, what).
-- **Rolling back** is promoting an earlier deployment on the hosting. The releases table says which commit is which version.
+- **A release** is a fast-forward of `main` to a commit that passed the checks, the QA plan and the security test round, with the owner's agreement. Then: check that the deployment is ready and comes from that commit, open the live site, run the main checks against it, add a row to the releases table (version, commit, date, what, the QA round and the security test round that cover it, a migration if it carries one).
+- **Rolling back** is promoting an earlier deployment on the hosting. The releases table says which commit is which version. A rollback of the hosting does not roll back the database: for a release with a migration the table says whether the version before it still runs.
+- **A change that can lock every user out** (an access rule at the edge, a redirect, a policy header) is released in two steps: first it only observes and reports, then it enforces.
 - **After the release** the working branch is removed once the owner has agreed, by the owner if the session cannot.
 - **No other branch is kept.** A branch without a purpose is listed for the owner to delete.
 - **Dependency updates** proposed by a bot are applied on the working branch, checked like any change, and released with the next release. The bot closes its own pull requests and removes its branches once the base has the versions; tell the owner beforehand, because that is a removal.
@@ -430,7 +473,7 @@ Before a product is shown to the public for the first time, eleven points are se
 | 10 | No hidden fees | Nothing is sold. The product then says that it is free. |
 | 11 | Say what the product costs and what it tracks, in one line, where people see it | It always applies to a public product. |
 
-Who does what: the intake asks who is responsible for the product, how people reach them and whether anything is sold (`build`, questions 6 and 14). The security architect answers points 6 to 8 from the code and the project settings and writes the facts down with file references; the privacy policy says nothing those facts do not support. The product manager writes the one line of point 11 and keeps it true. The release manager holds the gate: no verdict is missing before the first public release, and a point that could not be judged is named in the question to the owner.
+Who does what: the intake asks who is responsible for the product, how people reach them and whether anything is sold (`build`, questions 6 and 14). The security architect answers points 6 to 8 from the code and the project settings and writes the facts into `docs/PRIVACY_AUDIT.md`, with file references: every place where the product stores or sends something, with where, what, why and for how long, and the sentence of the privacy policy it has to match. The privacy policy says nothing those facts do not support, and the audit changes in the same commit as anything the product starts to store or send. A statement of the site about itself is checked against the running site, before it is published and after every release: a proxy or a host adds scripts and cookies of its own, and a note in a document is not evidence. The product manager writes the one line of point 11 and keeps it true. The release manager holds the gate: no verdict is missing before the first public release, and a point that could not be judged is named in the question to the owner.
 
 The checklist is run again after a change to what is stored, to who receives data, to the sign-in, to a price or to tracking. The full text, with what to produce and how to check each point, is `references/launch-checklist.md` of the plugin. It is not legal advice: where a verdict rests on a reading of the law, the record says so and the owner decides whether a lawyer reads it.
 
@@ -446,11 +489,11 @@ Security is specified, built and tested, in that order, and the test is a step o
 
 **The dedicated round.** After QA and before the release, the security architect leads a security test round along `references/security-testing.md`. Its rules:
 
-- The testers did not write the code and do not get the builder's reasoning. A confirmer tries to refute each finding before it is fixed. Someone else fixes, and the confirmer retests. The security architect does not fix its own findings.
+- The testers did not write the code and do not get the builder's reasoning. A confirmer tries to refute each finding before it is fixed. Someone else fixes, and the confirmer retests, or better a further agent with fresh context, who also reads the fixes for new flaws. A fixer never closes a finding. The security architect does not fix its own findings.
 - A hosting plan may forbid tests against the live site. Attack tests then run against a local production build and a test database, and the live address gets verification only.
-- Every control that applies gets a result. "Not tested" counts as open.
+- Every control that applies gets a result. "Not tested" is a result of its own, written down with its reason, and it counts as open.
 - A full round runs before the first go-live, before every release that touches sign-in, data, admin functions, a new entry point, headers, the proxy or a new outside service, once a year and after an incident. Every other release gets a short round: a fresh read of the diff, the automated set, and the live half after the release.
-- The record, `docs/SECURITY_TESTS.md`, names the commit that was tested, what was not covered, and which model or person held each role.
+- `docs/SECURITY_TESTS.md` is ready to run as it comes: the rules of engagement, the roles, a test plan with an id per test, the form of a finding, the gate and the block to copy for a round. A project fills in the places marked "Fill in". The record names the commit that was tested, what was not covered, and which model or person held each role. The confirmer writes the result into `docs/security/last-round.json` as well, in a form a program can read.
 
 **The gate.** The release manager refuses a release with an open finding of severity critical or high, with a round that was not run, with a record for another commit, or with a blocker that failed or was not tested. The push guard says so in its question when the record holds no round for the commit that is pushed.
 
@@ -474,7 +517,7 @@ Security is specified, built and tested, in that order, and the test is a step o
 - [ ] Repository created; first commit on `main`; `main` pushed first
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root; the project section of `AGENTS.md` has its ten parts
 - [ ] `.claude/settings.json`: attribution off, allow list, five hooks registered; each hook tested by pipe
-- [ ] `docs/` with HANDOVER, PROCESS, DEVELOPMENT, QA, SECURITY, SECURITY_TESTS, LAUNCH, and `docs/spec/` with spec, design, build plan
+- [ ] `docs/` with HANDOVER, PROCESS, DEVELOPMENT, QA, PERFORMANCE, SECURITY, SECURITY_TESTS, PRIVACY_AUDIT, LAUNCH, `docs/spec/` with spec, design, build plan, and `docs/security/` with the list of entry points and the result of the last round
 - [ ] `.claude/skills/` with the seven roles: engineering-manager, project-manager, product-manager, security-architect, qa-analyst, release-manager, technical-writer
 - [ ] The sections "Security" of `docs/spec/spec.md` and `docs/spec/design.md` are filled, and `docs/QA.md` has area H
 - [ ] `docs/SECURITY.md` marks every baseline control "applies" or "does not apply", and the owner decided on the extended controls
@@ -490,7 +533,7 @@ Security is specified, built and tested, in that order, and the test is a step o
 - [ ] `AGENTS.md` and `CLAUDE.md` at the root, current, with the working agreement and the hooks table
 - [ ] The five hooks exist, are registered in `.claude/settings.json` and answer a piped sample event
 - [ ] The seven project skills are in `.claude/skills/` under their role names: `engineering-manager`, `project-manager`, `product-manager`, `qa-analyst`, `release-manager`, `technical-writer`, `security-architect`
-- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/SECURITY.md`, `docs/SECURITY_TESTS.md`, `docs/LAUNCH.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`
+- [ ] The documents exist and describe the product as it is today: `docs/HANDOVER.md`, `docs/PROCESS.md`, `docs/DEVELOPMENT.md`, `docs/QA.md`, `docs/PERFORMANCE.md`, `docs/SECURITY.md`, `docs/SECURITY_TESTS.md`, `docs/PRIVACY_AUDIT.md`, `docs/LAUNCH.md`, `docs/spec/spec.md`, `docs/spec/design.md`, `docs/spec/build-plan.md`, and the two records `docs/security/entry-points.json` and `docs/security/last-round.json`
 - [ ] A new session could continue from `docs/HANDOVER.md` alone
 - [ ] Every open piece of work is a story with a "Done when" list
 - [ ] An overview page names the live version and what was and was not checked
@@ -522,6 +565,7 @@ Security is specified, built and tested, in that order, and the test is a step o
 - [ ] `main` brought forward
 - [ ] Deployment ready and from the right commit
 - [ ] Live site opened and checked; the live half of the security test round added to the record
+- [ ] What the live address loads and stores was compared with the privacy notice, and `docs/PRIVACY_AUDIT.md` has the date
 - [ ] Row in the releases table
 - [ ] Stories closed, Confluence page updated, handover rewritten
 
@@ -541,6 +585,9 @@ Security is specified, built and tested, in that order, and the test is a step o
 | After a new build, the server that was still running served the old files and answered errors for the new ones. A dozen browser checks failed and looked like bugs in the page. | Stop the server by its process, start it again, wait until it answers. When many checks fail at once, suspect the setup before the code. |
 | A learning section in a foreign language passed every automated check with wrong advice in eleven places and nine faulty sentences. | Content in a language is read in full by independent reviewers who check facts against sources and words against a dictionary. Each finding is verified before a change. Nothing is added from memory: every entry names the page it was taken from. |
 | The view switch that was added to a picture lay over a sign on a phone. | Whatever is laid over a picture gets a rule and a test for what may never be under it. |
+| A document said that a setting of a service was off. Nobody had looked, and it was on. | What the product says about itself is checked against the running site, before it is published and after every release. A note is not evidence. |
+| Every page carried the heaviest part of the product for several versions, because one shared file imported it. Nothing showed it until the bytes were counted. | What a page loads is counted, and a release keeps budgets in bytes and requests (10.6). |
+| Two builds measured one after the other on a busy machine differed by half, with no change between them. | A time is compared only within a pair of builds measured alternately in the same minutes. |
 | The owner went to sleep and wanted the work to go on. | Ask every open question before, as choices. Record a release approval as a dated file that ends by itself. Park a blocker in the handover and go on with what does not depend on it. |
 
 Credits: Syed Ishaq B. | ishaqzafar.com

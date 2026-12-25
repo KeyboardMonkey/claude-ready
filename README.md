@@ -54,6 +54,46 @@ The plugin's skills are the roles of a software shop. `build` is the command to 
 
 With the plugin a role is typed as `/vibe-ready:<skill>`. The last seven are copied into every project, where they are typed without the prefix.
 
+## The document templates
+
+Every document a project needs comes as a template that is ready to use. Each holds the method in full, and `<...>` marks what your project fills in. The sources are in [`plugins/vibe-ready/templates/project/docs/`](./plugins/vibe-ready/templates/project/docs/), and each lands at the same path in the new repository.
+
+| Template | What it is for | Written at which step of the path |
+| --- | --- | --- |
+| [`docs/HANDOVER.md`](./plugins/vibe-ready/templates/project/docs/HANDOVER.md) | Where the project stands, what is next, what waits for the owner. Read first in every session. | 9, Hand over: rewritten at the end of every session |
+| [`docs/PROCESS.md`](./plugins/vibe-ready/templates/project/docs/PROCESS.md) | How the work is done: principles, the documents, the nine steps, feedback, hooks. | At the start; changed when the way of working changes |
+| [`docs/spec/spec.md`](./plugins/vibe-ready/templates/project/docs/spec/spec.md) | The specification: numbered requirements in groups, owner decisions marked with their date, constraints, security. | 2, Specify |
+| [`docs/spec/design.md`](./plugins/vibe-ready/templates/project/docs/spec/design.md) | The design: interface and speed rules, architecture, decisions, security, testing, known simplifications. | 3, Design |
+| [`docs/spec/build-plan.md`](./plugins/vibe-ready/templates/project/docs/spec/build-plan.md) | The milestones, the smallest releasable version first. | 4, Build plan |
+| [`docs/DEVELOPMENT.md`](./plugins/vibe-ready/templates/project/docs/DEVELOPMENT.md) | Setup, commands, security checks, identifiers of hosting and database, branches, the releases table, rolling back. | 5, Build, for commands and identifiers; 8, Release, for the releases table |
+| [`docs/QA.md`](./plugins/vibe-ready/templates/project/docs/QA.md) | The QA plan with areas A to H, the rules that came out of findings, and the record of every round with what was checked and what was not. | 6, Check |
+| [`docs/PERFORMANCE.md`](./plugins/vibe-ready/templates/project/docs/PERFORMANCE.md) | Speed: how loading time is measured (profiles, first and second visit, what is recorded), the budgets, before and after, root causes, what was done, what was not verified. | 6, Check, when a change touches what pages load; 8, Release, for the live measurement |
+| [`docs/SECURITY.md`](./plugins/vibe-ready/templates/project/docs/SECURITY.md) | The security specification: threat model, every baseline control with its status, the extended controls with the owner's decisions, accepted risks. | 2 and 3, before code is written |
+| [`docs/security/entry-points.json`](./plugins/vibe-ready/templates/project/docs/security/entry-points.json) | Every way into the server side, with its audience and the place of its check, for a test to read. | 3, Design, and in the commit that adds an entry point |
+| [`docs/SECURITY_TESTS.md`](./plugins/vibe-ready/templates/project/docs/SECURITY_TESTS.md) | The dedicated security test round, ready to run: rules of engagement, the roles, the phases, a test plan with an id per test, severity, the form of a finding, the gate, and the block to copy for a round. | 7, Security test |
+| [`docs/security/last-round.json`](./plugins/vibe-ready/templates/project/docs/security/last-round.json) | What the last security test round ended with, in a form a program can read. | 7, Security test, at the end of the round |
+| [`docs/PRIVACY_AUDIT.md`](./plugins/vibe-ready/templates/project/docs/PRIVACY_AUDIT.md) | Every place the product stores or sends something: where, what, why, how long, and the sentence of the privacy notice it has to match. | In the commit that stores or sends something new; 8, Release, for the check against the running site |
+| [`docs/LAUNCH.md`](./plugins/vibe-ready/templates/project/docs/LAUNCH.md) | The launch checklist: eleven points, each with its verdict. | 8, Release, before the first public one |
+
+The same folder holds the rest of what a repository gets: `AGENTS.md` and `CLAUDE.md`, `.claude/` with settings, five hooks and the seven role skills, `.github/workflows/checks.yml`, `.env.example` and `.gitignore`.
+
+**How a new project gets them.** Three ways, and each delivers all of them:
+
+- **With the plugin:** `/vibe-ready:build`. Its step 5 copies everything from `templates/project/` into the new repository and fills in what the intake answered.
+- **Without the plugin:** the project installer, from a clone of this repository. It copies every file and never overwrites one that exists. On Windows it is `setup\windows\project\install.ps1 -Repo <path>`.
+
+```bash
+setup/linux/project/install.sh --dry-run /path/to/your/repo
+```
+
+```bash
+setup/linux/project/install.sh /path/to/your/repo
+```
+
+- **In a project that already exists:** `/vibe-ready:cto` compares the repository with this list and proposes each missing document. It changes a file only after you agreed to it.
+
+The role skills name each template by the path above, so a session finds the right one at its step. Inside a project, `docs/PROCESS.md`, section 2, is the same list.
+
 ## What you get
 
 | | |
@@ -61,7 +101,7 @@ With the plugin a role is typed as `/vibe-ready:<skill>`. The last seven are cop
 | **One command** | `/vibe-ready:build` checks the prerequisites first and walks you through what is missing, one step at a time. In an empty folder it then starts the project from the ground up. In a folder that already holds a project it compares the project with the operating model, shows you the differences as a table and changes a file only after you agreed to it. |
 | **A preflight** | The DevOps engineer, `/vibe-ready:devops-engineer`, checks Git, Node, GitHub access, the connectors for Vercel, Supabase, Cloudflare and Atlassian, plugins, skills and settings, and says how to set up what is missing. |
 | **A structured start** | In a new project `/vibe-ready:build` asks the intake questions as multiple choice, creates the overview page, the epic and the first stories, the repository with `main` first, a wireframe before any code, hosting, database and domain. |
-| **A repository that explains itself** | `AGENTS.md` and `CLAUDE.md` at the root, settings and five hooks under `.claude/`, and documents under `docs/` that say where the project stands, how it is built, how it is checked and how it is released. |
+| **A repository that explains itself** | `AGENTS.md` and `CLAUDE.md` at the root, settings and five hooks under `.claude/`, and documents under `docs/` that say where the project stands, how it is built, how it is checked and how it is released. Each document comes as a template that holds its method: see "The document templates" above. |
 | **A fixed path for every change** | Plan, specification, design, build plan, build with tests, QA, security test, release, handover. Seven roles carry it inside every project: `/engineering-manager`, `/project-manager`, `/product-manager`, `/security-architect`, `/qa-analyst`, `/release-manager`, `/technical-writer`. |
 | **A launch checklist** | Before the first public release eleven points get a verdict each: privacy policy, terms, refunds, cookies, consent banner, forms, data, third parties, dark patterns, fees, and one line on what the product costs and what it tracks. A point either applies, with the document that settles it, or does not apply, with the reason. Nothing is built for a point that does not apply. |
 | **Security that is specified, built and tested** | A security baseline of controls that can each be checked: the essential ones for every product, and extended ones that cost money or need a product from outside and are decided with the owner. The security architect writes the project's security specification before code is written and reviews each feature against it. Before every release a dedicated security test round runs, by testers who did not write the code, with a confirmer who tries to refute each finding before it is fixed. A release with an open finding of severity critical or high, without a round, or with a record for another commit is refused. |
@@ -80,12 +120,13 @@ claude-ready/
   docs/PLAYBOOK.md          the method as one Markdown file
   plugins/
     vibe-ready/             the plugin: ten skills, references, templates
+      templates/project/    what a new repository gets, the document templates among them
     _template/              start of a new plugin
   setup/
     linux/
       global/home/_USER_/     = /home/<you>: .claude/CLAUDE.md, AGENTS.md, settings.json, hooks/; .codex/AGENTS.md
       global/install.sh
-      project/_REPO_/         = <repo>: AGENTS.md, CLAUDE.md, .claude/, docs/, .env.example, .gitignore
+      project/_REPO_/         = <repo>: AGENTS.md, CLAUDE.md, .claude/, docs/ with the document templates, .env.example, .gitignore
       project/install.sh
     mac/                    the same for /Users/<you>
     windows/                the same for C:\Users\<you>, with PowerShell hooks and installers
@@ -165,13 +206,13 @@ node --test setup/tests/installers.test.mjs
 claude plugin validate ./plugins/vibe-ready
 ```
 
-- Project hooks: 15 tests, run with Node 22 on Linux. All pass.
+- Project hooks: 16 tests, run with Node 22 on Linux. All pass. One of them reads the template of `docs/SECURITY_TESTS.md` as it ships and holds that the push guard finds no round in it until its block is filled in.
 - User-level Bash hooks: 50 cases, each run with jq and with python3 only. All pass.
-- Bash installers: 24 tests, 12 for the Linux files and 12 for the macOS files, run against temporary home folders and repositories on Linux. All pass. They cover the dry run, a fresh install, an existing `settings.json` and `CLAUDE.md`, and unknown options.
+- Bash installers: 26 tests, 13 for the Linux files and 13 for the macOS files, run against temporary home folders and repositories on Linux. All pass. They cover the dry run, a fresh install, an existing `settings.json` and `CLAUDE.md`, unknown options, and that a project install delivers every document template.
 - User-level PowerShell hooks: the same 50 cases passed under PowerShell 7 on Linux at an earlier date. They, `install.ps1` and the project hooks have not been run on Windows itself; run the dry run first and check `/hooks` after installing.
 - PowerShell installers: changed on 22 December 2026 and not run since, on any system. They have no test.
 - The project hooks' exec form was proven to fire in a live Claude Code session on Linux.
-- The plugin `vibe-ready`, version 2.1.0, passes `claude plugin validate` and installs from a local marketplace with its ten skills and six reference pages. No session has typed `/vibe-ready:build` yet, and no session has run the security test round from the skills.
+- The plugin `vibe-ready`, version 2.2.0, passes `claude plugin validate` and installs from a local marketplace with its ten skills, six reference pages and the project template. The copy step of `/vibe-ready:build` was carried out by hand from the installed plugin into an empty repository on 25 December 2026 and delivered all fourteen files under `docs/`. No session has typed `/vibe-ready:build` itself yet, and no session has run the security test round from the skills.
 
 ## Licence
 
